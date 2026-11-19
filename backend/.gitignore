@@ -1,0 +1,19 @@
+# Python Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Local files
+temp_uploads/
+DEBUG_COORDINATES_MAP.jpg
+markwise.db
+
+# Secrets
+.env
+.env.local
+
+# Logs
+*.log
