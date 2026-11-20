@@ -47,7 +47,7 @@ export default function Sidebar({
   const formatLimit = (num) => (num >= 1000 ? `${num / 1000}k` : num);
 
   const getNavStyle = ({ isActive }) =>
-    `flex h-10 w-full items-center md:h-9 rounded-md text-xs font-medium transition-colors ${
+    `flex h-10 w-full items-center md:h-9 rounded-control text-xs font-medium transition-colors ${
       isActive
         ? "bg-primary-subtle text-primary"
         : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
@@ -87,7 +87,7 @@ export default function Sidebar({
             type="button"
             onClick={onCloseMobile}
             aria-label="Close navigation"
-            className="-mr-2 ml-auto grid h-10 w-10 place-items-center rounded-md text-stone-500 hover:bg-stone-100 hover:text-stone-800"
+            className="-mr-2 ml-auto grid h-10 w-10 place-items-center rounded-control text-stone-500 hover:bg-stone-100 hover:text-stone-800"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -137,7 +137,7 @@ export default function Sidebar({
                 return (
                   <div
                     key={cls.id}
-                    className={`group flex w-full items-center justify-between rounded-md px-2.5 py-1 text-left md:py-2 transition-colors ${
+                    className={`group flex w-full items-center justify-between rounded-control px-2.5 py-1 text-left md:py-2 transition-colors ${
                       isActiveClassroom ? "bg-stone-100" : "hover:bg-stone-50"
                     }`}
                   >
@@ -159,7 +159,7 @@ export default function Sidebar({
 
                     <button
                       // Touch screens have no hover: keep it visible below md.
-                      className="grid h-10 w-10 shrink-0 place-items-center rounded text-stone-400 transition hover:bg-danger-subtle hover:text-danger md:h-auto md:w-auto md:p-1 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+                      className="grid h-10 w-10 shrink-0 place-items-center rounded-control text-stone-400 transition hover:bg-danger-subtle hover:text-danger md:h-auto md:w-auto md:p-1 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
                       onClick={(e) => {
                         e.preventDefault();
                         handleDeleteClassroom(cls.id);
@@ -228,7 +228,7 @@ export default function Sidebar({
             className="flex justify-center cursor-help"
             title={`Storage usage:\n${storageTooltipMessage}`}
           >
-            <div className="grid h-7 w-7 place-items-center rounded-md bg-stone-50 text-stone-400">
+            <div className="grid h-7 w-7 place-items-center rounded-control bg-stone-50 text-stone-400">
               <Database size={14} />
             </div>
           </div>

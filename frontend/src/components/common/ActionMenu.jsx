@@ -137,7 +137,7 @@ export default function ActionMenu({
         }}
         onKeyDown={onTriggerKeyDown}
         className={cn(
-          "grid h-8 w-8 place-items-center rounded-md text-stone-400 transition-colors max-md:h-10 max-md:w-10",
+          "grid h-8 w-8 place-items-center rounded-control text-stone-400 transition-colors max-md:h-10 max-md:w-10",
           "hover:bg-stone-100 hover:text-stone-700",
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
           open && "bg-stone-100 text-stone-700",
@@ -162,7 +162,7 @@ export default function ActionMenu({
               left: pos?.left,
               right: pos?.right,
             }}
-            className="z-[9000] min-w-44 rounded-md border border-stone-200 bg-white py-1 shadow-lg"
+            className="z-[9000] min-w-44 rounded-control border border-stone-200 bg-white py-1 shadow-lg"
           >
             {visible.map((item) => (
               <button

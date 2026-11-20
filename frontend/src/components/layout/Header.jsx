@@ -87,7 +87,7 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
             aria-label="Toggle navigation"
             aria-controls="app-sidebar"
             aria-expanded={!!navExpanded}
-            className="grid h-10 w-10 place-items-center rounded-md text-stone-500 hover:bg-stone-100 hover:text-stone-700 md:h-auto md:w-auto md:p-1.5 md:text-stone-400"
+            className="grid h-10 w-10 place-items-center rounded-control text-stone-500 hover:bg-stone-100 hover:text-stone-700 md:h-auto md:w-auto md:p-1.5 md:text-stone-400"
           >
             <Menu
               size={18}
@@ -101,7 +101,7 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
             aria-label="Markwise home"
             className="flex h-10 items-center gap-2 md:hidden"
           >
-            <span className="grid h-7 w-7 place-items-center rounded-md bg-primary text-white">
+            <span className="grid h-7 w-7 place-items-center rounded-control bg-primary text-white">
               <CheckCircle2 size={15} aria-hidden="true" />
             </span>
             <span className="text-sm font-semibold tracking-[-0.02em] text-stone-900 sm:hidden">

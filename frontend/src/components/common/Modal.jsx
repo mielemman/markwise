@@ -42,7 +42,7 @@ export default function Modal({
   // body scrolls, so actions are always reachable.
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-end justify-center bg-black/50 md:items-center md:p-4"
+      className="fixed inset-0 z-[9999] flex items-end justify-center bg-stone-950/40 md:items-center md:p-4"
       onClick={onClose}
     >
       <div
@@ -54,12 +54,12 @@ export default function Modal({
         className={cn(
           "flex w-full flex-col",
           "max-h-[calc(100dvh-1.5rem)] md:max-h-[80vh] md:max-w-(--modal-max-w)",
-          "rounded-t-xl md:rounded-lg",
+          "rounded-t-card md:rounded-card",
           "bg-white",
           "shadow-xl",
         )}
       >
-        <div className="mx-4 flex shrink-0 items-center justify-between gap-3 border-b border-stone-100 pb-3 pt-4 md:mx-6 md:mb-5 md:pt-6">
+        <div className="mx-4 flex shrink-0 items-center justify-between gap-3 border-b border-stone-200 pb-3 pt-4 md:mx-6 md:mb-5 md:pt-6">
           <h2 id={titleId} className="type-section-title min-w-0 text-stone-900">
             {title}
           </h2>
@@ -77,7 +77,7 @@ export default function Modal({
         </div>
 
         {footer && (
-          <div className="flex shrink-0 justify-end gap-3 border-t border-stone-100 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 max-md:[&>*]:flex-1 md:mt-6 md:border-t-0 md:px-6 md:pb-6 md:pt-0">
+          <div className="flex shrink-0 justify-end gap-3 border-t border-stone-200 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 max-md:[&>*]:flex-1 md:mt-6 md:border-t-0 md:px-6 md:pb-6 md:pt-0">
             {footer}
           </div>
         )}

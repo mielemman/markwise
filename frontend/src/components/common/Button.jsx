@@ -3,22 +3,22 @@ import { cn } from "../../lib/cn";
 
 const variants = {
   primary:
-    "bg-primary text-white font-semibold hover:bg-primary-hover focus:ring-primary/30",
+    "bg-primary text-white font-semibold hover:bg-primary-hover",
   secondary:
-    "border border-stone-200 bg-white text-stone-700 font-medium hover:bg-stone-50 focus:ring-stone-200",
+    "border border-stone-300 bg-white text-stone-800 font-medium hover:bg-stone-50",
   ghost:
-    "bg-transparent text-stone-600 font-medium hover:bg-stone-100 hover:text-stone-900 focus:ring-stone-200",
+    "bg-transparent text-stone-600 font-medium hover:bg-stone-100 hover:text-stone-900",
   danger:
-    "bg-danger text-white font-semibold hover:bg-danger-emphasis focus:ring-danger/30",
+    "bg-danger text-white font-semibold hover:bg-danger-emphasis",
   warning:
-    "bg-warning text-white font-semibold hover:bg-warning-emphasis focus:ring-warning/30",
+    "bg-warning text-white font-semibold hover:bg-warning-emphasis",
 };
 
 // max-md:h-10 keeps every button a 40px tap target on phones without
 // changing the desktop sizes (and survives a caller's own h-* override).
 const sizes = {
   sm: "h-8 px-3 text-[11px] max-md:h-10",
-  md: "h-9 px-3 text-xs max-md:h-10", // Updated to Figma standard
+  md: "h-9 px-3 text-xs max-md:h-10",
   lg: "h-10 px-5 text-sm",
 };
 
@@ -41,9 +41,9 @@ export default function Button({
       disabled={disabled || loading}
       className={cn(
         "inline-flex items-center justify-center gap-1.5",
-        "rounded-md",
+        "rounded-control",
         "transition-colors duration-150",
-        "focus:outline-none focus:ring-2",
+        "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
         "disabled:pointer-events-none disabled:opacity-50",
         variants[variant],
         sizes[size],

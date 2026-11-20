@@ -89,7 +89,7 @@ export default function RegisterForm({ setMode }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {apiError && (
-        <div className="p-3 text-sm text-danger bg-danger-subtle rounded-lg">
+        <div className="p-3 text-sm text-danger bg-danger-subtle rounded-card">
           {apiError}
         </div>
       )}
@@ -137,7 +137,7 @@ export default function RegisterForm({ setMode }) {
             type="button"
             onClick={() => setShowPass(!showPass)}
             aria-label={showPass ? "Hide password" : "Show password"}
-            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded text-stone-400 md:right-3 md:h-auto md:w-auto"
+            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-400 md:right-3 md:h-auto md:w-auto"
           >
             {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
@@ -171,7 +171,7 @@ export default function RegisterForm({ setMode }) {
       </div>
 
       {/* Live Requirement Checklist */}
-      <div className="bg-stone-50 p-3 rounded-lg space-y-1.5 mt-2">
+      <div className="bg-stone-50 p-3 rounded-card space-y-1.5 mt-2">
         <ReqItem met={isNameValid} text="Username provided" />
         <ReqItem met={isProviderValid} text="Standard or .edu email provider" />
         <ReqItem met={isPassValid} text="At least 8 characters long" />

@@ -132,7 +132,7 @@ export default function ItemAnalysis({ templateId }) {
         </SecondaryButton>
       </div>
 
-      <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-stone-200 bg-white lg:grid-cols-4">
+      <div className="grid grid-cols-2 overflow-hidden rounded-card border border-stone-200 bg-white lg:grid-cols-4">
         <StatCard
           title="Items"
           value={sortedItems.length}

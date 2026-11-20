@@ -121,7 +121,7 @@ export default function TemplateLibrary({
           {templates.map((template) => (
             <div
               key={template.id}
-              className={`flex min-h-44 cursor-pointer flex-col rounded-lg border bg-white p-5 transition ${
+              className={`flex min-h-44 cursor-pointer flex-col rounded-card border bg-white p-5 transition ${
                 selectedTemplateId === template.id
                   ? "border-primary shadow-sm"
                   : "border-stone-200 hover:border-stone-300 hover:shadow-sm"

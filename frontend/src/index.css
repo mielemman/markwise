@@ -89,6 +89,7 @@
 
   /* Typography & spacing rhythm */
   --font-sans: var(--font-family-base);
+  --font-mono: var(--font-family-mono);
 
   --spacing-page: var(--space-page);
   --spacing-page-lg: var(--space-page-lg);
@@ -105,6 +106,12 @@
 
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);
+}
+
+/* Numbers (IDs, scores, item numbers, percentages): system mono, even widths */
+@utility type-num {
+  font-family: var(--font-family-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Type scale: see --type-* tokens in styles/variables.css */
@@ -186,6 +193,18 @@ textarea {
 
 button {
   cursor: pointer;
+}
+
+/* Keyboard focus uses the brand color. In the base layer so any
+   component's own focus utilities still win. */
+@layer base {
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [role="menuitem"]:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
 }
 
 a {

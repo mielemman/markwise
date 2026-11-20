@@ -15,7 +15,7 @@ export default function ClassroomOverview({ classroom }) {
   return (
     <div className="mx-auto grid max-w-7xl gap-5 xl:grid-cols-[minmax(0,1.55fr)_340px]">
       <div className="space-y-5">
-        <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-stone-200 bg-white lg:grid-cols-4">
+        <div className="grid grid-cols-2 overflow-hidden rounded-card border border-stone-200 bg-white lg:grid-cols-4">
           <StatCard
             title="Students"
             value={classroom.total_students}

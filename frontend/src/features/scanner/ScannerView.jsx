@@ -294,7 +294,7 @@ export default function ScannerView({
         <Card padding="none">
           <div className="p-4 sm:p-8">
             {quotaExceeded ? (
-              <div className="flex h-64 flex-col items-center justify-center rounded-xl border-2 border-dashed border-danger-line bg-danger-subtle p-6 text-center transition-all">
+              <div className="flex h-64 flex-col items-center justify-center rounded-card border-2 border-dashed border-danger-line bg-danger-subtle p-6 text-center transition-all">
                 <div className="mb-3 grid h-12 w-12 place-items-center rounded-full bg-danger-muted text-danger shadow-sm">
                   <XCircle size={24} />
                 </div>
@@ -338,7 +338,7 @@ export default function ScannerView({
         <div className="mt-2 space-y-4 pb-2 md:space-y-6">
           <BatchSummary batchSession={batchSession} overview={overview} />
 
-          <div className="flex flex-col items-center justify-center rounded-lg border border-success-line bg-success-subtle p-4 text-center shadow-sm md:p-6">
+          <div className="flex flex-col items-center justify-center rounded-card border border-success-line bg-success-subtle p-4 text-center shadow-sm md:p-6">
             <h3 className="type-section-title text-success-strong">
               ✓ Papers Saved Successfully
             </h3>

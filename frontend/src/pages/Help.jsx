@@ -194,7 +194,7 @@ export default function Help() {
           <details
             key={section.id}
             open={index === 0}
-            className="group overflow-hidden rounded-lg border border-stone-200 bg-white"
+            className="group overflow-hidden rounded-card border border-stone-200 bg-white"
           >
             <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-stone-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/30 [&::-webkit-details-marker]:hidden">
               <span
@@ -241,7 +241,7 @@ export default function Help() {
                       <p className="type-caption text-stone-500">{step.note}</p>
                     )}
                     {step.warning && (
-                      <div className="flex items-start gap-2.5 rounded-md border border-warning-line bg-warning-subtle p-3 type-caption text-warning-strong">
+                      <div className="flex items-start gap-2.5 rounded-control border border-warning-line bg-warning-subtle p-3 type-caption text-warning-strong">
                         <AlertTriangle
                           size={15}
                           aria-hidden="true"
@@ -259,7 +259,7 @@ export default function Help() {
                         {step.tips.map((tip) => (
                           <div
                             key={tip.title}
-                            className="rounded-md border border-stone-100 bg-stone-50 p-3"
+                            className="rounded-control border border-stone-100 bg-stone-50 p-3"
                           >
                             <p className="flex items-center gap-1.5 type-label font-semibold text-stone-900">
                               <CheckCircle2

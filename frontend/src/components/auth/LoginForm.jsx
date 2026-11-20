@@ -40,7 +40,7 @@ export default function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       {error && (
-        <div className="p-3 text-sm text-danger bg-danger-subtle rounded-lg">
+        <div className="p-3 text-sm text-danger bg-danger-subtle rounded-card">
           {error}
         </div>
       )}
@@ -78,7 +78,7 @@ export default function LoginForm() {
             type="button"
             aria-label={showPass ? "Hide password" : "Show password"}
             onClick={() => setShowPass(!showPass)}
-            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded text-stone-400 md:right-3 md:h-auto md:w-auto hover:text-stone-600"
+            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-400 md:right-3 md:h-auto md:w-auto hover:text-stone-600"
             tabIndex={-1}
           >
             {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -91,7 +91,7 @@ export default function LoginForm() {
           <input
             type="checkbox"
             defaultChecked
-            className="accent-primary h-4 w-4 rounded border-stone-300"
+            className="accent-primary h-4 w-4 rounded-control border-stone-300"
           />
           Keep me signed in
         </label>

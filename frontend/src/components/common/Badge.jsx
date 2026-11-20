@@ -18,7 +18,7 @@ export default function Badge({
     <span
       className={cn(
         "inline-flex items-center justify-center",
-        "rounded px-2 py-0.5",
+        "rounded-control px-2 py-0.5",
         "text-[11px] font-medium ring-1 ring-inset",
         variants[variant] ?? variants.primary,
         className,

@@ -110,6 +110,10 @@
   --font-family-base:
     "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
     Arial, sans-serif;
+  /* Numbers only (type-num / font-mono): the system monospace stack */
+  --font-family-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
 
   --type-page-title-size: 1.25rem; /* 20px: one per page */
   --type-page-title-leading: 1.75rem;

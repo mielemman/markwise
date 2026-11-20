@@ -76,7 +76,7 @@ export default function CreateClassroom({
               <button
                 type="button"
                 onClick={onCancel}
-                className="w-full rounded-md border border-stone-200 px-4 py-2 text-sm font-semibold text-stone-600 transition-colors hover:bg-stone-50"
+                className="w-full rounded-control border border-stone-200 px-4 py-2 text-sm font-semibold text-stone-600 transition-colors hover:bg-stone-50"
               >
                 Cancel
               </button>

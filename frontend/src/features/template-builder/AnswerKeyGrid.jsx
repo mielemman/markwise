@@ -128,7 +128,7 @@ export default function AnswerKeyGrid({
 
       {status.message && (
         <div
-          className={`mb-4 rounded-md px-3 py-2 text-xs font-medium ${
+          className={`mb-4 rounded-control px-3 py-2 text-xs font-medium ${
             status.error
               ? "bg-danger-subtle text-danger border border-danger-line"
               : "bg-success-subtle text-success-emphasis border border-success-line"
@@ -141,7 +141,7 @@ export default function AnswerKeyGrid({
       <div
         // Below md: one item per row, full height (the inline grid rows and
         // 400px cap only apply from md up).
-        className="grid auto-cols-max auto-flow-col gap-x-8 gap-y-3 overflow-x-auto rounded-md border border-stone-200 bg-stone-50 p-4 max-md:flex max-md:max-h-none! max-md:flex-col max-md:gap-2 max-md:p-3"
+        className="grid auto-cols-max auto-flow-col gap-x-8 gap-y-3 overflow-x-auto rounded-control border border-stone-200 bg-stone-50 p-4 max-md:flex max-md:max-h-none! max-md:flex-col max-md:gap-2 max-md:p-3"
         style={{
           gridTemplateRows: `repeat(${numRows}, auto)`,
           maxHeight: "400px",
@@ -160,7 +160,7 @@ export default function AnswerKeyGrid({
                   <div
                     key={choice}
                     onClick={() => handleBubbleClick(index, choice)}
-                    className={`flex h-6 w-6 cursor-pointer items-center justify-center rounded border text-[10px] font-semibold transition-colors max-md:h-10 max-md:w-10 max-md:text-sm ${
+                    className={`flex h-6 w-6 cursor-pointer items-center justify-center rounded-control border text-[10px] font-semibold transition-colors max-md:h-10 max-md:w-10 max-md:text-sm ${
                       isSelected
                         ? "border-primary bg-primary-subtle text-primary"
                         : "border-stone-200 bg-white text-stone-500 hover:border-primary/40 hover:bg-stone-50"

@@ -549,7 +549,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                           <div className="flex items-center justify-end gap-1">
                             <button
                               type="button"
-                              className={`rounded px-2 py-1 text-xs font-semibold hover:underline ${
+                              className={`rounded-control px-2 py-1 text-xs font-semibold hover:underline ${
                                 scan.status === "Needs Review"
                                   ? "text-warning-emphasis"
                                   : "text-primary"
@@ -609,7 +609,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
           <div className="mt-2 grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-[2fr_1fr]">
             {/* LEFT COLUMN: The Visual Paper */}
             {/* Container only; AnnotationViewer brings its own frame. */}
-            <div className="overflow-hidden rounded-lg border-stone-200 md:border md:bg-stone-50">
+            <div className="overflow-hidden rounded-card border-stone-200 md:border md:bg-stone-50">
               {selectedScan.original_image_url ? (
                 <AnnotationViewer
                   imageUrl={selectedScan.original_image_url}
@@ -630,7 +630,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
             {/* RIGHT COLUMN: The Control Panel */}
             <div className="flex flex-col gap-3">
               {/* Paper summary */}
-              <section className="rounded-lg border border-stone-200 bg-white p-4">
+              <section className="rounded-card border border-stone-200 bg-white p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="type-caption text-stone-500">Current score</p>
@@ -663,7 +663,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
 
               {/* Identity Resolution Card */}
               {selectedScan.status === "Needs Review" && (
-                <section className="rounded-lg border border-warning-line bg-warning-subtle p-4">
+                <section className="rounded-card border border-warning-line bg-warning-subtle p-4">
                   <div className="mb-1.5 flex items-center gap-2">
                     <AlertTriangle
                       size={15}
@@ -709,7 +709,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
               )}
 
               {/* Score Override Card */}
-              <section className="rounded-lg border border-stone-200 bg-white p-4">
+              <section className="rounded-card border border-stone-200 bg-white p-4">
                 <h3 className="type-card-title text-stone-900">
                   Override score
                 </h3>

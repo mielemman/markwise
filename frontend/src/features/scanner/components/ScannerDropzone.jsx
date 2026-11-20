@@ -35,7 +35,7 @@ export default function ScannerDropzone({
 
       {/* NEW: Quota Exceeded Warning Banner */}
       {quotaExceeded && (
-        <div className="mb-3 flex items-center gap-2 rounded-md border border-danger-line bg-danger-subtle p-3 text-xs text-danger-emphasis">
+        <div className="mb-3 flex items-center gap-2 rounded-control border border-danger-line bg-danger-subtle p-3 text-xs text-danger-emphasis">
           <AlertTriangle size={16} className="text-danger shrink-0" />
           <span>
             <strong>Storage Limit Reached:</strong> You have hit your maximum
@@ -55,7 +55,7 @@ export default function ScannerDropzone({
             fileInputRef.current?.click();
           }
         }}
-        className={`flex min-h-[14rem] w-full flex-col items-center justify-center rounded-md border border-dashed px-5 text-center transition ${
+        className={`flex min-h-[14rem] w-full flex-col items-center justify-center rounded-control border border-dashed px-5 text-center transition ${
           quotaExceeded
             ? "border-danger-line bg-danger-subtle/20 cursor-not-allowed opacity-75"
             : dragActive
@@ -129,7 +129,7 @@ export default function ScannerDropzone({
               <h4 className="type-label font-semibold text-stone-700">Preview</h4>
               <button
                 type="button"
-                className="-mr-2 inline-flex h-10 items-center rounded px-2 text-xs text-stone-500 hover:text-stone-700 hover:underline md:mr-0 md:h-auto md:px-0 md:text-stone-400"
+                className="-mr-2 inline-flex h-10 items-center rounded-control px-2 text-xs text-stone-500 hover:text-stone-700 hover:underline md:mr-0 md:h-auto md:px-0 md:text-stone-400"
                 onClick={() => fileInputRef.current?.click()}
               >
                 Change file
@@ -139,7 +139,7 @@ export default function ScannerDropzone({
             <img
               src={previewUrl}
               alt="Exam Preview"
-              className="mb-4 max-h-[60dvh] w-full rounded border border-stone-200 bg-white object-contain md:max-h-[300px]"
+              className="mb-4 max-h-[60dvh] w-full rounded-control border border-stone-200 bg-white object-contain md:max-h-[300px]"
             />
 
             <PrimaryButton

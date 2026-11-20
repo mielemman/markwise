@@ -27,7 +27,7 @@ export default function EmptyState({
         "flex flex-col items-center justify-center px-6 text-center",
         bare
           ? "py-10"
-          : "rounded-lg border border-dashed border-stone-300 bg-stone-50 py-14",
+          : "rounded-card border border-dashed border-stone-300 bg-stone-50 py-14",
         className,
       )}
     >

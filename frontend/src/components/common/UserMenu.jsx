@@ -44,7 +44,7 @@ export default function UserMenu() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-9 z-40 w-44 overflow-hidden rounded-md border border-stone-200 bg-white py-1 shadow-lg">
+        <div className="absolute right-0 top-9 z-40 w-44 overflow-hidden rounded-control border border-stone-200 bg-white py-1 shadow-lg">
           <button className="flex w-full items-center gap-2 px-3 py-3 text-left text-xs text-stone-700 hover:bg-stone-50 md:py-2">
             <GraduationCap size={14} /> Profile
           </button>

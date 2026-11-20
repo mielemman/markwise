@@ -5,7 +5,7 @@ export default function StatusBanner({ status }) {
 
   return (
     <div
-      className={`mt-4 flex items-center justify-center rounded-md border px-3 py-2 text-xs font-medium ${
+      className={`mt-4 flex items-center justify-center rounded-control border px-3 py-2 text-xs font-medium ${
         status.error
           ? "border-danger-line bg-danger-subtle text-danger"
           : "border-success-line bg-success-subtle text-success-emphasis"

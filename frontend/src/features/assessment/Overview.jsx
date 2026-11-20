@@ -43,7 +43,7 @@ export default function Overview({ templateId }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-stone-200 bg-white lg:grid-cols-5">
+      <div className="grid grid-cols-2 overflow-hidden rounded-card border border-stone-200 bg-white lg:grid-cols-5">
         <StatCard
           title="Average"
           value={show(performance.average_raw)}
@@ -86,7 +86,7 @@ export default function Overview({ templateId }) {
           <div className="flex min-w-0 items-center gap-3">
             <div
               aria-hidden="true"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-md bg-primary-subtle text-primary"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-control bg-primary-subtle text-primary"
             >
               <KeyRound size={16} />
             </div>
@@ -138,7 +138,7 @@ export default function Overview({ templateId }) {
         onClose={() => setShowAnswerKey(false)}
         width="500px"
       >
-        <div className="overflow-x-auto rounded-md border border-stone-200">
+        <div className="overflow-x-auto rounded-control border border-stone-200">
           <table className="w-full border-collapse text-left text-sm">
             <thead className="bg-stone-50/60">
               <tr>

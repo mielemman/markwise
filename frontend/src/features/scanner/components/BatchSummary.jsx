@@ -60,7 +60,7 @@ export default function BatchSummary({ batchSession, overview }) {
       )}
 
       <div
-        className={`mt-5 rounded bg-stone-50 px-3 py-2 text-xs font-semibold ${
+        className={`mt-5 rounded-control bg-stone-50 px-3 py-2 text-xs font-semibold ${
           batchSession.failed === 0 ? "text-success-emphasis" : "text-warning-emphasis"
         }`}
       >
