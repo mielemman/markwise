@@ -96,7 +96,7 @@ export default function AnswerKeyGrid({
   const numRows = Math.ceil(template.num_items / numColumns);
 
   return (
-    <div className="mt-5 border-t border-stone-200 pt-5">
+    <div className="mt-5">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           {/* 2. Add the Back Button here */}
