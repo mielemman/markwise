@@ -177,7 +177,7 @@ export default function ItemAnalysis({ templateId }) {
             </ul>
           </div>
           <Select
-            className="h-8 w-auto"
+            className="h-8 w-full sm:w-auto"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
             aria-label="Sort items"
@@ -187,7 +187,58 @@ export default function ItemAnalysis({ templateId }) {
           </Select>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Below md: one row card per item instead of the table. */}
+        <ul className="divide-y divide-gray-100 md:hidden">
+          {sortedItems.map((item) => {
+            const level = levelFor(item.correct_percentage);
+            const pct = Math.max(0, Math.min(100, item.correct_percentage));
+            return (
+              <li
+                key={item.item_number}
+                className={`px-4 py-3 ${
+                  level === DIFFICULTY.hard ? "bg-danger-subtle/30" : ""
+                }`}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5">
+                    <span className="text-sm font-semibold tabular-nums text-gray-800">
+                      Item {item.item_number}
+                    </span>
+                    <span
+                      className="grid h-6 w-6 place-items-center rounded-full border border-gray-300 text-xs font-semibold text-gray-800"
+                      title="Correct answer"
+                    >
+                      {item.correct_answer}
+                    </span>
+                  </div>
+                  <Badge variant={level.badge}>{level.label}</Badge>
+                </div>
+                <div className="mt-2 flex items-center gap-3">
+                  <div
+                    aria-hidden="true"
+                    className="h-2 flex-1 overflow-hidden rounded-full bg-gray-100"
+                  >
+                    <div
+                      className={`h-full rounded-full ${level.bar}`}
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                  <span
+                    className={`w-11 text-right text-sm font-semibold tabular-nums ${level.text}`}
+                  >
+                    {item.correct_percentage}%
+                  </span>
+                </div>
+                <p className="mt-1 type-caption tabular-nums text-gray-500">
+                  {item.correct_count} correct ·{" "}
+                  {analysis.summary.valid_scans - item.correct_count} wrong
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="hidden overflow-x-auto md:block">
           <table className="w-full min-w-[640px] text-left">
             <thead className="bg-gray-50/60">
               <tr>
@@ -275,6 +326,13 @@ export default function ItemAnalysis({ templateId }) {
       </Card>
     </div>
   );
+}
+
+// Same thresholds as the table rows below md; styling only.
+function levelFor(percentage) {
+  if (percentage < 50) return DIFFICULTY.hard;
+  if (percentage >= 90) return DIFFICULTY.easy;
+  return DIFFICULTY.moderate;
 }
 
 // Same thresholds as the logic above (<50% difficult, >=90% easy); styling only.
