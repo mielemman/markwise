@@ -24,7 +24,7 @@ export default function CreateClassroom({
           <form onSubmit={handleCreateClass} className="flex flex-col gap-4">
             <label className="block">
               <span className="mb-1.5 block text-xs font-medium text-gray-700">
-                Class Name <span className="text-red-500">*</span>
+                Class Name <span className="text-danger">*</span>
               </span>
               <Input
                 placeholder="e.g. Section A"
@@ -41,7 +41,7 @@ export default function CreateClassroom({
 
             <label className="block">
               <span className="mb-1.5 block text-xs font-medium text-gray-700">
-                Subject <span className="text-red-500">*</span>
+                Subject <span className="text-danger">*</span>
               </span>
               <Input
                 placeholder="e.g. Math 101"

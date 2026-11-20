@@ -54,7 +54,7 @@ export default function UserMenu() {
 
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-red-600 hover:bg-red-50"
+            className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-gray-700 hover:bg-gray-50"
           >
             <LogOut size={14} /> Logout
           </button>

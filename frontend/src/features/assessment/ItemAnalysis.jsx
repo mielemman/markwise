@@ -200,7 +200,7 @@ export default function ItemAnalysis({ templateId }) {
                     </td>
                     <td
                       className={`px-5 py-3 text-sm font-semibold ${
-                        isHard ? "text-red-600" : "text-gray-900"
+                        isHard ? "text-danger" : "text-gray-900"
                       }`}
                     >
                       {item.correct_percentage}%

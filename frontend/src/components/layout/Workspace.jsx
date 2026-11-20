@@ -360,7 +360,7 @@ export default function Workspace({
                 </div>
 
                 <button
-                  className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 transition-colors hover:text-red-600"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 transition-colors hover:text-danger"
                   onClick={handleCancelWizard}
                   disabled={isSaving}
                 >

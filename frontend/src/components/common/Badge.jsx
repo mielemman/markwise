@@ -4,7 +4,7 @@ const variants = {
   primary: "bg-info-subtle text-info-emphasis ring-info-line",
   success: "bg-success-subtle text-success-emphasis ring-success-line",
   warning: "bg-warning-subtle text-warning-emphasis ring-warning-line",
-  danger: "bg-red-50 text-primary ring-red-200",
+  danger: "bg-danger-subtle text-danger ring-danger-line",
   neutral: "bg-gray-100 text-gray-600 ring-gray-200",
 };
 
