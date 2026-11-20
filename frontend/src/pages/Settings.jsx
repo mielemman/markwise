@@ -54,27 +54,23 @@ export default function Settings() {
           Profile Details
         </h3>
 
-        <div className="space-y-4 max-w-md">
-          <label className="block">
-            <span className="mb-field block type-label text-gray-700">
-              Username
-            </span>
-            <Input defaultValue={user?.full_name || "Faculty Member"} />
-          </label>
-          <label className="block">
-            <span className="mb-field block type-label text-gray-700">
-              Email
-            </span>
-            <Input
-              defaultValue={user?.email || "faculty@university.edu"}
-              disabled
-              className="bg-gray-50 text-gray-500"
-            />
-          </label>
-          <div className="pt-2">
-            <PrimaryButton>Save Changes</PrimaryButton>
+        <dl className="max-w-md divide-y divide-gray-100">
+          <div className="grid grid-cols-[8rem_1fr] gap-3 py-2.5">
+            <dt className="type-label text-gray-500">Username</dt>
+            <dd className="type-body font-medium text-gray-900 break-words">
+              {user?.full_name || "—"}
+            </dd>
           </div>
-        </div>
+          <div className="grid grid-cols-[8rem_1fr] gap-3 py-2.5">
+            <dt className="type-label text-gray-500">Email</dt>
+            <dd className="type-body font-medium text-gray-900 break-all">
+              {user?.email || "—"}
+            </dd>
+          </div>
+        </dl>
+        <p className="mt-3 type-caption text-gray-500">
+          Profile details can't be edited here.
+        </p>
       </Card>
       <Card className="p-6">
         <h3 className="type-card-title mb-4 border-b border-gray-100 pb-2 text-gray-900">
