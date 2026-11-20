@@ -63,69 +63,81 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {activeClassrooms.map((c) => (
-          <article
-            key={c.id}
-            className="group relative flex min-h-44 flex-col rounded-lg border border-gray-200 bg-white transition-all focus-within:border-gray-300 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-sm"
-          >
-            <div className="flex items-start justify-between gap-3 px-5 pt-5">
-              <div className="min-w-0">
-                {c.code && (
-                  <p className="type-caption font-semibold uppercase tracking-[0.12em] text-primary">
-                    {c.code}
+        {activeClassrooms.map((c) => {
+          // The list endpoint sends student_count/assessment_count; after a
+          // classroom is opened the store holds its detail payload, which
+          // names the same numbers total_students/total_exams.
+          const students = c.student_count ?? c.total_students ?? 0;
+          const assessments = c.assessment_count ?? c.total_exams ?? 0;
+          return (
+            <article
+              key={c.id}
+              className="group relative flex min-h-44 flex-col rounded-lg border border-gray-200 bg-white transition-all focus-within:border-gray-300 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-sm"
+            >
+              <div className="flex items-start justify-between gap-3 px-5 pt-5">
+                <div className="min-w-0">
+                  {c.code && (
+                    <p className="type-caption font-semibold uppercase tracking-[0.12em] text-primary">
+                      {c.code}
+                    </p>
+                  )}
+                  <h2 className="type-section-title mt-1 truncate text-gray-900">
+                    <Link
+                      to={`/classrooms/${c.id}`}
+                      className="rounded-sm after:absolute after:inset-0 after:rounded-lg after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary/30"
+                    >
+                      {c.name}
+                    </Link>
+                  </h2>
+                  <p className="mt-1 truncate type-caption text-gray-500">
+                    {[c.subject_name, c.academic_term]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </p>
-                )}
-                <h2 className="type-section-title mt-1 truncate text-gray-900">
-                  <Link
-                    to={`/classrooms/${c.id}`}
-                    className="rounded-sm after:absolute after:inset-0 after:rounded-lg after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary/30"
-                  >
-                    {c.name}
-                  </Link>
-                </h2>
-                <p className="mt-1 truncate type-caption text-gray-500">
-                  {[c.subject_name, c.academic_term].filter(Boolean).join(" · ")}
-                </p>
+                </div>
+                <ActionMenu
+                  className="relative z-10 -mr-2 -mt-1"
+                  label={`Actions for ${c.name}`}
+                  items={[
+                    {
+                      label: "Delete classroom",
+                      icon: Trash2,
+                      variant: "danger",
+                      onSelect: () => handleDeleteClassroom(c.id),
+                    },
+                  ]}
+                />
               </div>
-              <ActionMenu
-                className="relative z-10 -mr-2 -mt-1"
-                label={`Actions for ${c.name}`}
-                items={[
-                  {
-                    label: "Delete classroom",
-                    icon: Trash2,
-                    variant: "danger",
-                    onSelect: () => handleDeleteClassroom(c.id),
-                  },
-                ]}
-              />
-            </div>
 
-            <div className="mt-auto flex items-center justify-between gap-3 border-t border-gray-100 px-5 py-3">
-              <div className="flex items-center gap-4 type-caption text-gray-600">
-                <span className="inline-flex items-center gap-1.5">
-                  <Users size={14} className="text-gray-400" aria-hidden="true" />
-                  {c.student_count ?? 0}{" "}
-                  {c.student_count === 1 ? "student" : "students"}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <ClipboardList
-                    size={14}
-                    className="text-gray-400"
-                    aria-hidden="true"
-                  />
-                  {c.assessment_count ?? 0}{" "}
-                  {c.assessment_count === 1 ? "assessment" : "assessments"}
-                </span>
+              <div className="mt-auto flex items-center justify-between gap-3 border-t border-gray-100 px-5 py-3">
+                <div className="flex items-center gap-4 type-caption text-gray-600">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Users
+                      size={14}
+                      className="text-gray-400"
+                      aria-hidden="true"
+                    />
+                    {students} {students === 1 ? "student" : "students"}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <ClipboardList
+                      size={14}
+                      className="text-gray-400"
+                      aria-hidden="true"
+                    />
+                    {assessments}{" "}
+                    {assessments === 1 ? "assessment" : "assessments"}
+                  </span>
+                </div>
+                <ChevronRight
+                  size={16}
+                  aria-hidden="true"
+                  className="text-gray-300 transition-colors group-hover:text-primary"
+                />
               </div>
-              <ChevronRight
-                size={16}
-                aria-hidden="true"
-                className="text-gray-300 transition-colors group-hover:text-primary"
-              />
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
 
         {activeClassrooms.length === 0 &&
           (search ? (
