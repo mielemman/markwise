@@ -6,13 +6,17 @@ import Card from "../../components/common/Card";
 import EmptyState from "../../components/common/EmptyState";
 import Select from "../../components/common/Select";
 import Badge from "../../components/common/Badge";
-import { Download } from "lucide-react";
+import { BarChart3, Camera, Download } from "lucide-react";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import StatCard from "../../components/common/StatCard";
+import PrimaryButton from "../../components/common/PrimaryButton";
+import LoadingState from "../../components/common/LoadingState";
+import { useNavigate } from "react-router-dom";
 
 export default function ItemAnalysis({ templateId }) {
   const [analysis, setAnalysis] = useState(null);
   const [sortBy, setSortBy] = useState("item");
+  const navigate = useNavigate();
 
   async function fetchAnalysis() {
     try {
@@ -59,20 +63,23 @@ export default function ItemAnalysis({ templateId }) {
   };
 
   if (!analysis) {
-    return (
-      <EmptyState
-        title="Loading Item Analysis"
-        description="Analyzing assessment statistics..."
-      />
-    );
+    return <LoadingState label="Analyzing assessment statistics..." />;
   }
 
   if (analysis.summary.valid_scans === 0) {
     return (
-      <Card className="flex min-h-[300px] items-center justify-center p-10">
+      <Card padding="none">
         <EmptyState
-          title="No Item Analysis Available"
-          description="Grade at least one paper to generate item statistics."
+          bare
+          icon={BarChart3}
+          tone="primary"
+          title="No item analysis yet"
+          description="Grade at least one paper to see how each question performed."
+          action={
+            <PrimaryButton onClick={() => navigate("../scanner")}>
+              <Camera size={14} aria-hidden="true" /> Grade papers
+            </PrimaryButton>
+          }
         />
       </Card>
     );
@@ -126,49 +133,75 @@ export default function ItemAnalysis({ templateId }) {
       </div>
 
       <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-gray-200 bg-white lg:grid-cols-4">
-        {/* Changed 'label' to 'title' to fix the missing text issue */}
-        <StatCard title="Items" value={sortedItems.length} color="primary" />
-        <StatCard title="High mastery" value={highMasteryCount} />
-        <StatCard title="Need review" value={needsReviewCount} />
-        <StatCard title="Avg. success" value={`${avgSuccess}%`} />
+        <StatCard
+          title="Items"
+          value={sortedItems.length}
+          color="primary"
+          subtitle="questions analyzed"
+        />
+        <StatCard
+          title="Easy"
+          value={highMasteryCount}
+          color="success"
+          subtitle="90%+ answered correctly"
+        />
+        <StatCard
+          title="Difficult"
+          value={needsReviewCount}
+          color={needsReviewCount > 0 ? "danger" : "neutral"}
+          subtitle="under 50% correct"
+        />
+        <StatCard
+          title="Avg. success"
+          value={`${avgSuccess}%`}
+          subtitle="across all items"
+        />
       </div>
 
       <Card padding="none">
-        <div className="flex items-center justify-between border-b border-gray-100 px-5 py-3">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-gray-100 px-5 py-3">
           <div>
             <h2 className="type-card-title text-gray-900">
               Per-item results
             </h2>
-            <p className="mt-0.5 text-xs text-gray-500">
-              Difficulty is based on the share of correct responses.
-            </p>
+            <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 type-caption text-gray-500">
+              {Object.values(DIFFICULTY).map((d) => (
+                <li key={d.label} className="inline-flex items-center gap-1.5">
+                  <span
+                    aria-hidden="true"
+                    className={`h-2 w-2 rounded-full ${d.bar}`}
+                  />
+                  {d.label} · {d.range}
+                </li>
+              ))}
+            </ul>
           </div>
           <Select
-            className="w-auto h-8"
+            className="h-8 w-auto"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
+            aria-label="Sort items"
           >
             <option value="item">Sort: Item number</option>
-            <option value="lowest">Sort: Success rate</option>
+            <option value="lowest">Sort: Lowest success first</option>
           </Select>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full min-w-[820px] text-left">
+          <table className="w-full min-w-[640px] text-left">
             <thead className="bg-gray-50/60">
               <tr>
                 {[
-                  "Item number",
-                  "Correct answer",
-                  "Number correct",
-                  "Number wrong",
-                  "Success rate",
-                  "Difficulty",
-                  "Insight",
-                ].map((h) => (
+                  ["Item", ""],
+                  ["Answer", ""],
+                  ["Correct", "text-right"],
+                  ["Wrong", "text-right"],
+                  ["Success rate", "w-[34%]"],
+                  ["Difficulty", ""],
+                ].map(([h, cls]) => (
                   <th
                     key={h}
-                    className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500"
+                    className={`border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500 ${cls}`}
                   >
                     {h}
                   </th>
@@ -179,53 +212,59 @@ export default function ItemAnalysis({ templateId }) {
               {sortedItems.map((item) => {
                 const isHard = item.correct_percentage < 50;
                 const isEasy = item.correct_percentage >= 90;
-
-                let difficulty = "Moderate";
-                if (isHard) difficulty = "Difficult";
-                if (isEasy) difficulty = "Easy";
+                const level = isHard
+                  ? DIFFICULTY.hard
+                  : isEasy
+                    ? DIFFICULTY.easy
+                    : DIFFICULTY.moderate;
+                const pct = Math.max(
+                  0,
+                  Math.min(100, item.correct_percentage),
+                );
 
                 return (
-                  <tr key={item.item_number} className="hover:bg-gray-50">
-                    <td className="px-5 py-3 text-sm font-semibold text-gray-800">
+                  <tr
+                    key={item.item_number}
+                    className={
+                      isHard
+                        ? "bg-danger-subtle/30 hover:bg-danger-subtle/50"
+                        : "hover:bg-gray-50"
+                    }
+                  >
+                    <td className="px-5 py-2.5 text-sm font-semibold tabular-nums text-gray-800">
                       {item.item_number}
                     </td>
-                    <td className="px-5 py-3 text-sm font-semibold text-gray-900">
-                      {item.correct_answer}
+                    <td className="px-5 py-2.5">
+                      <span className="grid h-6 w-6 place-items-center rounded-full border border-gray-300 text-xs font-semibold text-gray-800">
+                        {item.correct_answer}
+                      </span>
                     </td>
-                    <td className="px-5 py-3 text-sm text-gray-700">
+                    <td className="px-5 py-2.5 text-right text-sm tabular-nums text-gray-700">
                       {item.correct_count}
                     </td>
-                    <td className="px-5 py-3 text-sm text-gray-700">
+                    <td className="px-5 py-2.5 text-right text-sm tabular-nums text-gray-700">
                       {analysis.summary.valid_scans - item.correct_count}
                     </td>
-                    <td
-                      className={`px-5 py-3 text-sm font-semibold ${
-                        isHard ? "text-danger" : "text-gray-900"
-                      }`}
-                    >
-                      {item.correct_percentage}%
+                    <td className="px-5 py-2.5">
+                      <div className="flex items-center gap-3">
+                        <div
+                          aria-hidden="true"
+                          className="h-2 flex-1 overflow-hidden rounded-full bg-gray-100"
+                        >
+                          <div
+                            className={`h-full rounded-full ${level.bar}`}
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                        <span
+                          className={`w-11 text-right text-sm font-semibold tabular-nums ${level.text}`}
+                        >
+                          {item.correct_percentage}%
+                        </span>
+                      </div>
                     </td>
-                    <td className="px-5 py-3">
-                      <Badge
-                        variant={
-                          difficulty === "Easy"
-                            ? "success"
-                            : difficulty === "Difficult"
-                              ? "danger"
-                              : "warning"
-                        }
-                      >
-                        {difficulty}
-                      </Badge>
-                    </td>
-                    <td className="px-5 py-3">
-                      {isHard ? (
-                        <Badge variant="danger">Needs Review</Badge>
-                      ) : isEasy ? (
-                        <Badge variant="success">High Mastery</Badge>
-                      ) : (
-                        <span className="text-sm text-gray-300">—</span>
-                      )}
+                    <td className="px-5 py-2.5">
+                      <Badge variant={level.badge}>{level.label}</Badge>
                     </td>
                   </tr>
                 );
@@ -237,3 +276,28 @@ export default function ItemAnalysis({ templateId }) {
     </div>
   );
 }
+
+// Same thresholds as the logic above (<50% difficult, >=90% easy); styling only.
+const DIFFICULTY = {
+  easy: {
+    label: "Easy",
+    range: "90%+",
+    badge: "success",
+    bar: "bg-success",
+    text: "text-success-emphasis",
+  },
+  moderate: {
+    label: "Moderate",
+    range: "50–89%",
+    badge: "warning",
+    bar: "bg-warning",
+    text: "text-gray-900",
+  },
+  hard: {
+    label: "Difficult",
+    range: "under 50%",
+    badge: "danger",
+    bar: "bg-danger",
+    text: "text-danger",
+  },
+};
