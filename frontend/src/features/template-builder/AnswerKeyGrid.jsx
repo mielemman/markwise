@@ -129,7 +129,7 @@ export default function AnswerKeyGrid({
         <div
           className={`mb-4 rounded-control px-3 py-2 text-xs font-medium ${
             status.error
-              ? "bg-danger-subtle text-danger border border-danger-line"
+              ? "bg-danger-subtle text-danger-emphasis border border-danger-line"
               : "bg-success-subtle text-success-emphasis border border-success-line"
           }`}
         >

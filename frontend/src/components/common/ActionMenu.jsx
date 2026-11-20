@@ -137,7 +137,7 @@ export default function ActionMenu({
         }}
         onKeyDown={onTriggerKeyDown}
         className={cn(
-          "grid h-8 w-8 place-items-center rounded-control text-stone-400 transition-colors max-md:h-10 max-md:w-10",
+          "grid h-8 w-8 place-items-center rounded-control text-stone-500 transition-colors max-md:h-10 max-md:w-10",
           "hover:bg-stone-100 hover:text-stone-700",
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
           open && "bg-stone-100 text-stone-700",
@@ -179,7 +179,7 @@ export default function ActionMenu({
                   "flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-medium transition-colors max-md:min-h-11 max-md:text-sm",
                   "focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
                   item.variant === "danger"
-                    ? "text-danger hover:bg-danger-subtle focus:bg-danger-subtle"
+                    ? "text-danger-emphasis hover:bg-danger-subtle focus:bg-danger-subtle"
                     : "text-stone-700 hover:bg-stone-50 focus:bg-stone-50",
                 )}
               >

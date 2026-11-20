@@ -95,11 +95,17 @@
   --border-strong: var(--stone-300);
   --border-focus: var(--primary);
 
+  /* Contrast (WCAG 2.x, checked): white on primary 11.5:1, primary on
+     white 11.5:1, primary on primary-subtle 9.8:1, stone-500 on paper
+     4.59:1. stone-500 drops below 4.5:1 on stone-100 and primary-subtle,
+     so use stone-600 for small text there. */
+
   /* ---------- Text ---------- */
   --text-main: var(--stone-900);
   --text-body: var(--stone-700);
   --text-secondary: var(--stone-500);
-  --text-muted: var(--stone-400);
+  /* AA floor for text on paper (4.59:1); stone-400 is for borders/icons only */
+  --text-muted: var(--stone-500);
   --text-inverse: #ffffff;
 
   /* ---------- Typography (Inter) ----------

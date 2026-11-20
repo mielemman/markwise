@@ -128,7 +128,7 @@ export default function ScannerDropzone({
               <h4 className="type-label font-semibold text-stone-700">Preview</h4>
               <button
                 type="button"
-                className="-mr-2 inline-flex h-10 items-center rounded-control px-2 text-xs text-stone-500 hover:text-stone-700 hover:underline md:mr-0 md:h-auto md:px-0 md:text-stone-400"
+                className="-mr-2 inline-flex h-10 items-center rounded-control px-2 text-xs text-stone-500 hover:text-stone-700 hover:underline md:mr-0 md:h-auto md:px-0 md:text-stone-500"
                 onClick={() => fileInputRef.current?.click()}
               >
                 Change file

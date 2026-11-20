@@ -87,7 +87,7 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
             aria-label="Toggle navigation"
             aria-controls="app-sidebar"
             aria-expanded={!!navExpanded}
-            className="grid h-10 w-10 place-items-center rounded-control text-stone-500 hover:bg-stone-100 hover:text-stone-700 md:h-auto md:w-auto md:p-1.5 md:text-stone-400"
+            className="grid h-10 w-10 place-items-center rounded-control text-stone-500 hover:bg-stone-100 hover:text-stone-700 md:h-auto md:w-auto md:p-1.5 md:text-stone-500"
           >
             <Menu
               size={18}

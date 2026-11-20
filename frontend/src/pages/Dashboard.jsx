@@ -44,7 +44,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
         <div className="relative flex-1 sm:max-w-md">
           <Search
             size={14}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500"
           />
           <Input
             value={search}
@@ -107,7 +107,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                   <span className="inline-flex items-center gap-1.5">
                     <Users
                       size={14}
-                      className="text-stone-400"
+                      className="text-stone-500"
                       aria-hidden="true"
                     />
                     {students} {students === 1 ? "student" : "students"}
@@ -115,7 +115,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                   <span className="inline-flex items-center gap-1.5">
                     <ClipboardList
                       size={14}
-                      className="text-stone-400"
+                      className="text-stone-500"
                       aria-hidden="true"
                     />
                     {assessments}{" "}

@@ -11,7 +11,8 @@ const variants = {
   danger:
     "bg-danger text-white font-semibold hover:bg-danger-emphasis",
   warning:
-    "bg-warning text-white font-semibold hover:bg-warning-emphasis",
+    // -emphasis, not base: white on the base amber is only 3.2:1.
+    "bg-warning-emphasis text-white font-semibold hover:bg-warning-strong",
 };
 
 // max-md:h-10 keeps every button a 40px tap target on phones without

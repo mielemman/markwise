@@ -348,10 +348,10 @@ export default function Workspace({
                   </h2>
                   <div className="flex items-center gap-2 text-sm">
                     <span
-                      className={`flex items-center gap-1 whitespace-nowrap ${wizardStep >= 1 ? "text-primary font-semibold" : "text-stone-400"}`}
+                      className={`flex items-center gap-1 whitespace-nowrap ${wizardStep >= 1 ? "text-primary font-semibold" : "text-stone-500"}`}
                     >
                       <div
-                        className={`h-5 w-5 rounded-full flex items-center justify-center text-xs text-white ${wizardStep >= 1 ? "bg-primary" : "bg-stone-300"}`}
+                        className={`h-5 w-5 rounded-full flex items-center justify-center text-xs text-white ${wizardStep >= 1 ? "bg-primary" : "bg-stone-500"}`}
                       >
                         1
                       </div>
@@ -359,10 +359,10 @@ export default function Workspace({
                     </span>
                     <div className="h-px w-4 shrink-0 bg-stone-300 sm:w-8"></div>
                     <span
-                      className={`flex items-center gap-1 whitespace-nowrap ${wizardStep >= 2 ? "text-primary font-semibold" : "text-stone-400"}`}
+                      className={`flex items-center gap-1 whitespace-nowrap ${wizardStep >= 2 ? "text-primary font-semibold" : "text-stone-500"}`}
                     >
                       <div
-                        className={`h-5 w-5 rounded-full flex items-center justify-center text-xs text-white ${wizardStep >= 2 ? "bg-primary" : "bg-stone-300"}`}
+                        className={`h-5 w-5 rounded-full flex items-center justify-center text-xs text-white ${wizardStep >= 2 ? "bg-primary" : "bg-stone-500"}`}
                       >
                         2
                       </div>

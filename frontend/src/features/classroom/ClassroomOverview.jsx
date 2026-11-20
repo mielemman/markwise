@@ -100,7 +100,7 @@ export default function ClassroomOverview({ classroom }) {
                       <ChevronRight
                         size={15}
                         aria-hidden="true"
-                        className="text-stone-400 group-hover:text-primary"
+                        className="text-stone-500 group-hover:text-primary"
                       />
                     </div>
                   </button>

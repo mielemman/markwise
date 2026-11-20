@@ -154,14 +154,18 @@ export default function Sidebar({
                       >
                         {cls.name}
                       </p>
-                      <p className="mt-0.5 truncate text-[11px] text-stone-500">
+                      <p
+                        className={`mt-0.5 truncate text-[11px] ${
+                          isActiveClassroom ? "text-stone-600" : "text-stone-500"
+                        }`}
+                      >
                         {cls.subject_name}
                       </p>
                     </Link>
 
                     <button
                       // Touch screens have no hover: keep it visible below md.
-                      className="grid h-10 w-10 shrink-0 place-items-center rounded-control text-stone-400 transition hover:bg-danger-subtle hover:text-danger md:h-auto md:w-auto md:p-1 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+                      className="grid h-10 w-10 shrink-0 place-items-center rounded-control text-stone-500 transition hover:bg-danger-subtle hover:text-danger md:h-auto md:w-auto md:p-1 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
                       onClick={(e) => {
                         e.preventDefault();
                         handleDeleteClassroom(cls.id);
@@ -192,7 +196,7 @@ export default function Sidebar({
                   </span>
                   <span className="whitespace-nowrap type-num text-[11px] font-medium text-stone-700">
                     {usage.scans.current}{" "}
-                    <span className="font-normal text-stone-400">
+                    <span className="font-normal text-stone-500">
                       / {formatLimit(usage.scans.limit)}
                     </span>
                   </span>
@@ -211,7 +215,7 @@ export default function Sidebar({
                   </span>
                   <span className="whitespace-nowrap type-num text-[11px] font-medium text-stone-700">
                     {usage.records.current}{" "}
-                    <span className="font-normal text-stone-400">
+                    <span className="font-normal text-stone-500">
                       / {formatLimit(usage.records.limit)}
                     </span>
                   </span>
@@ -230,7 +234,7 @@ export default function Sidebar({
             className="flex justify-center cursor-help"
             title={`Storage:\n${storageTooltipMessage}`}
           >
-            <div className="grid h-7 w-7 place-items-center rounded-control bg-stone-50 text-stone-400">
+            <div className="grid h-7 w-7 place-items-center rounded-control bg-stone-50 text-stone-500">
               <Database size={14} />
             </div>
           </div>

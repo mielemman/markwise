@@ -375,7 +375,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
             <Search
               size={14}
               aria-hidden="true"
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500"
             />
             <Input
               value={query}
@@ -469,7 +469,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                           </Button>
                           <Button
                             variant="ghost"
-                            className="text-danger hover:bg-danger-subtle hover:text-danger"
+                            className="text-danger-emphasis hover:bg-danger-subtle hover:text-danger-emphasis"
                             onClick={() => handleDelete(student.id)}
                           >
                             Remove

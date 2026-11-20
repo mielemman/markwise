@@ -171,7 +171,7 @@ export default function TemplateLibrary({
                   <>
                     <ListChecks
                       size={14}
-                      className="text-stone-400"
+                      className="text-stone-500"
                       aria-hidden="true"
                     />
                     {template.answer_key.length}{" "}

@@ -89,7 +89,7 @@ export default function RegisterForm({ setMode }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {apiError && (
-        <div className="p-3 text-sm text-danger bg-danger-subtle rounded-card">
+        <div className="p-3 text-sm text-danger-emphasis bg-danger-subtle rounded-card">
           {apiError}
         </div>
       )}
@@ -137,7 +137,7 @@ export default function RegisterForm({ setMode }) {
             type="button"
             onClick={() => setShowPass(!showPass)}
             aria-label={showPass ? "Hide password" : "Show password"}
-            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-400 md:right-3 md:h-auto md:w-auto"
+            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-500 md:right-3 md:h-auto md:w-auto"
           >
             {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
@@ -192,7 +192,7 @@ export default function RegisterForm({ setMode }) {
 
 const ReqItem = ({ met, text }) => (
   <div
-    className={`flex items-center gap-2 text-xs font-medium transition-colors ${met ? "text-success" : "text-stone-400"}`}
+    className={`flex items-center gap-2 text-xs font-medium transition-colors ${met ? "text-success-emphasis" : "text-stone-500"}`}
   >
     {met ? <Check size={14} /> : <X size={14} />} {text}
   </div>

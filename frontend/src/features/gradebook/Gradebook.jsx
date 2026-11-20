@@ -335,7 +335,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
               <Search
                 size={14}
                 aria-hidden="true"
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500"
               />
               <Input
                 value={searchTerm}
@@ -562,7 +562,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                             />
                           </div>
                         ) : (
-                          <span className="block pr-3 text-right text-xs text-stone-300">
+                          <span className="block pr-3 text-right text-xs text-stone-500">
                             —
                           </span>
                         )}
@@ -615,7 +615,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                     <p className="type-caption text-stone-500">Current score</p>
                     <p className="mt-1 text-2xl font-semibold leading-none type-num text-stone-900">
                       {selectedScan.score !== null ? selectedScan.score : "—"}
-                      <span className="ml-1 text-sm font-medium text-stone-400">
+                      <span className="ml-1 text-sm font-medium text-stone-500">
                         / {selectedScan.total_items}
                       </span>
                     </p>
@@ -739,7 +739,7 @@ function StatusChip({ status }) {
 // Visual only: colour bands are 75%+ / 50%+ / below 50% of total items.
 function ScoreIndicator({ score, total, bar = false, className = "" }) {
   if (score === null || score === undefined) {
-    return bar ? null : <span className="text-sm text-stone-300">—</span>;
+    return bar ? null : <span className="text-sm text-stone-500">—</span>;
   }
   const pct = total > 0 ? Math.max(0, Math.min(100, (score / total) * 100)) : 0;
   const color =
@@ -757,7 +757,7 @@ function ScoreIndicator({ score, total, bar = false, className = "" }) {
     <div className={`flex items-center gap-3 ${className}`}>
       <span className="min-w-14 whitespace-nowrap text-sm font-semibold type-num text-stone-900">
         {score}
-        <span className="font-normal text-stone-400"> / {total}</span>
+        <span className="font-normal text-stone-500"> / {total}</span>
       </span>
       <div className="w-20" aria-hidden="true">
         {track}

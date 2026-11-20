@@ -153,10 +153,10 @@ export default function SemesterGradebook({ classroomId }) {
                           </p>
                         ) : (
                           <>
-                            <p className="text-sm font-medium text-stone-400">
+                            <p className="text-sm font-medium text-stone-500">
                               Pending
                             </p>
-                            <p className="mt-0.5 text-[11px] text-stone-400">
+                            <p className="mt-0.5 text-[11px] text-stone-500">
                               —
                             </p>
                           </>

@@ -87,7 +87,7 @@ export default function Settings() {
                   showCurrentPassword ? "Hide password" : "Show password"
                 }
                 onClick={() => setShowCurrentPassword((v) => !v)}
-                className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-400 hover:text-stone-600 md:right-3 md:h-auto md:w-auto"
+                className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-500 hover:text-stone-600 md:right-3 md:h-auto md:w-auto"
               >
                 {showCurrentPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -111,7 +111,7 @@ export default function Settings() {
                 type="button"
                 aria-label={showNewPassword ? "Hide password" : "Show password"}
                 onClick={() => setShowNewPassword((v) => !v)}
-                className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-400 hover:text-stone-600 md:right-3 md:h-auto md:w-auto"
+                className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-500 hover:text-stone-600 md:right-3 md:h-auto md:w-auto"
               >
                 {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -137,7 +137,7 @@ export default function Settings() {
                   showConfirmPassword ? "Hide password" : "Show password"
                 }
                 onClick={() => setShowConfirmPassword((v) => !v)}
-                className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-400 hover:text-stone-600 md:right-3 md:h-auto md:w-auto"
+                className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-500 hover:text-stone-600 md:right-3 md:h-auto md:w-auto"
               >
                 {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
