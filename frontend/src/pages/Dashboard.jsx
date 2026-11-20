@@ -1,10 +1,17 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
-import { Search, Plus, ChevronRight, Trash2 } from "lucide-react";
+import {
+  Search,
+  Plus,
+  ChevronRight,
+  Trash2,
+  Users,
+  ClipboardList,
+} from "lucide-react";
 import Input from "../components/common/Input";
 import PrimaryButton from "../components/common/PrimaryButton";
-import Badge from "../components/common/Badge";
+import ActionMenu from "../components/common/ActionMenu";
 
 export default function Dashboard({ classrooms, handleDeleteClassroom }) {
   const [search, setSearch] = useState("");
@@ -56,50 +63,63 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
         {activeClassrooms.map((c) => (
           <article
             key={c.id}
-            className="group flex min-h-48 flex-col rounded-lg border border-gray-200 bg-white transition-all hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-sm"
+            className="group relative flex min-h-44 flex-col rounded-lg border border-gray-200 bg-white transition-all focus-within:border-gray-300 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-sm"
           >
-            <div className="flex items-start justify-between border-b border-gray-100 px-5 py-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
-                  {c.code || "CLASS"}
-                </p>
-                <h2 className="type-section-title mt-1 text-gray-900">
-                  {c.name}
+            <div className="flex items-start justify-between gap-3 px-5 pt-5">
+              <div className="min-w-0">
+                {c.code && (
+                  <p className="type-caption font-semibold uppercase tracking-[0.12em] text-primary">
+                    {c.code}
+                  </p>
+                )}
+                <h2 className="type-section-title mt-1 truncate text-gray-900">
+                  <Link
+                    to={`/classrooms/${c.id}`}
+                    className="rounded-sm after:absolute after:inset-0 after:rounded-lg after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary/30"
+                  >
+                    {c.name}
+                  </Link>
                 </h2>
+                <p className="mt-1 truncate type-caption text-gray-500">
+                  {[c.subject_name, c.academic_term].filter(Boolean).join(" · ")}
+                </p>
               </div>
-              <div className="flex items-center gap-2">
-                <Badge variant="success">Active</Badge>
-
-                <button
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleDeleteClassroom(c.id);
-                  }}
-                  className="rounded p-1 text-gray-400 transition hover:bg-danger-subtle hover:text-danger"
-                  title="Delete Classroom"
-                >
-                  <Trash2 size={14} />
-                </button>
-              </div>
+              <ActionMenu
+                className="relative z-10 -mr-2 -mt-1"
+                label={`Actions for ${c.name}`}
+                items={[
+                  {
+                    label: "Delete classroom",
+                    icon: Trash2,
+                    variant: "danger",
+                    onSelect: () => handleDeleteClassroom(c.id),
+                  },
+                ]}
+              />
             </div>
-            <div className="flex flex-1 flex-col justify-between px-5 py-4">
-              <div className="space-y-1 text-xs text-gray-500">
-                <p>
-                  {c.academic_term || "Current Term"} · {c.subject_name}
-                </p>
-                <p>
-                  {c.student_count ?? 0} students · {c.assessment_count ?? 0}{" "}
-                  assessments
-                </p>
+
+            <div className="mt-auto flex items-center justify-between gap-3 border-t border-gray-100 px-5 py-3">
+              <div className="flex items-center gap-4 type-caption text-gray-600">
+                <span className="inline-flex items-center gap-1.5">
+                  <Users size={14} className="text-gray-400" aria-hidden="true" />
+                  {c.student_count ?? 0}{" "}
+                  {c.student_count === 1 ? "student" : "students"}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <ClipboardList
+                    size={14}
+                    className="text-gray-400"
+                    aria-hidden="true"
+                  />
+                  {c.assessment_count ?? 0}{" "}
+                  {c.assessment_count === 1 ? "assessment" : "assessments"}
+                </span>
               </div>
-              <div className="mt-5 flex items-center justify-between">
-                <button
-                  onClick={() => navigate(`/classrooms/${c.id}`)}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
-                >
-                  Open classroom <ChevronRight size={14} />
-                </button>
-              </div>
+              <ChevronRight
+                size={16}
+                aria-hidden="true"
+                className="text-gray-300 transition-colors group-hover:text-primary"
+              />
             </div>
           </article>
         ))}
