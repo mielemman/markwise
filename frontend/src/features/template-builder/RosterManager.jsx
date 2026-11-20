@@ -23,7 +23,7 @@ import {
 import Select from "../../components/common/Select";
 import { useConfirm } from "../../components/common/confirmContext";
 
-export default function RosterManager({ classroomId }) {
+export default function RosterManager({ classroomId, onRosterChange }) {
   const confirm = useConfirm();
   const [students, setStudents] = useState([]);
   const [query, setQuery] = useState("");
@@ -57,6 +57,13 @@ export default function RosterManager({ classroomId }) {
     fetchRoster();
   }, [fetchRoster]);
 
+  // After a roster change, also refresh the classroom in the store so the
+  // overview and dashboard counts update without a page reload.
+  const syncRoster = async () => {
+    await fetchRoster();
+    onRosterChange?.();
+  };
+
   const handleExport = () => {
     const headers = ["Student ID", "Name"];
     const rows = filteredAndSorted.map((s) => [s.student_id || "—", s.name]);
@@ -69,7 +76,7 @@ export default function RosterManager({ classroomId }) {
     try {
       await api.post(`/roster/class/${classroomId}`, formData);
       setFormData({ student_name: "", student_id: "" });
-      await fetchRoster();
+      await syncRoster();
       toast.success("Student added successfully!"); // Optional: Success feedback
     } catch (error) {
     } finally {
@@ -154,7 +161,7 @@ export default function RosterManager({ classroomId }) {
 
         try {
           await api.post(`/roster/bulk/class/${classroomId}`, bulkData);
-          await fetchRoster();
+          await syncRoster();
 
           let message = `Imported ${imported} students.`;
 
@@ -201,7 +208,7 @@ export default function RosterManager({ classroomId }) {
     if (!confirmed) return;
     try {
       await api.delete(`/roster/student/${studentId}`);
-      await fetchRoster();
+      await syncRoster();
       toast.success("Student removed.");
     } catch (error) {
       // Handle error
@@ -221,7 +228,7 @@ export default function RosterManager({ classroomId }) {
 
     try {
       await api.delete(`/roster/class/${classroomId}`);
-      await fetchRoster();
+      await syncRoster();
       toast.success("Roster cleared.");
     } catch {
       // Error toast handled globally by Axios interceptor.
@@ -240,7 +247,7 @@ export default function RosterManager({ classroomId }) {
     try {
       await api.put(`/roster/student/${studentId}`, editForm);
       setEditingId(null);
-      await fetchRoster();
+      await syncRoster();
       toast.success("Student updated.");
     } catch (error) {
       // Handle error

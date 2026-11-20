@@ -282,7 +282,10 @@ export default function Workspace({
           path="roster"
           element={
             <div className="flex flex-col gap-5">
-              <RosterManager classroomId={activeClassroom.id} />
+              <RosterManager
+                classroomId={activeClassroom.id}
+                onRosterChange={() => refreshClassroom(activeClassroom.id)}
+              />
             </div>
           }
         />
