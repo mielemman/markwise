@@ -8,7 +8,7 @@ import PrimaryButton from "../../components/common/PrimaryButton";
 import LoadingState from "../../components/common/LoadingState";
 import EmptyState from "../../components/common/EmptyState";
 import Modal from "../../components/common/Modal";
-import StatCard from "../../components/common/StatCard";
+import StatCard, { StatStrip } from "../../components/common/StatCard";
 
 export default function Overview({ templateId }) {
   const [overview, setOverview] = useState(null);
@@ -43,11 +43,10 @@ export default function Overview({ templateId }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 overflow-hidden rounded-card border border-stone-200 bg-white lg:grid-cols-5">
+      <StatStrip className="lg:grid-cols-5">
         <StatCard
           title="Average"
           value={show(performance.average_raw)}
-          color="primary"
           subtitle={
             hasScannedPapers
               ? `${outOf} · ${performance.average_percentage ?? 0}%`
@@ -72,14 +71,13 @@ export default function Overview({ templateId }) {
         <StatCard
           title="Need review"
           value={progress.needs_review}
-          color={progress.needs_review > 0 ? "warning" : "neutral"}
           subtitle={
             progress.needs_review === 1
               ? "paper flagged by the scanner"
               : "papers flagged by the scanner"
           }
         />
-      </div>
+      </StatStrip>
 
       <Card padding="none" className="mt-5">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">

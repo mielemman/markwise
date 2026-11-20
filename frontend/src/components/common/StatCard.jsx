@@ -1,38 +1,34 @@
 import { cn } from "../../lib/cn";
 
-const accents = {
-  neutral: "border-l-stone-200",
-  primary: "border-l-primary",
-  success: "border-l-success",
-  warning: "border-l-warning",
-  danger: "border-l-danger",
-};
-
-export default function StatCard({
-  title,
-  value,
-  subtitle,
-  color = "neutral",
-  className,
-}) {
+/**
+ * One bordered strip of figures split by hairline dividers. Children are
+ * StatCards. Pass the column count for wide screens, e.g. "lg:grid-cols-4";
+ * an odd last cell spans the row on the two-column phone layout.
+ */
+export function StatStrip({ className, children }) {
   return (
     <div
       className={cn(
-        "border-l-4",
-        "px-4 py-3",
-        accents[color] ?? accents.neutral,
+        "grid grid-cols-2 gap-px overflow-hidden rounded-card border border-stone-200 bg-stone-200",
+        "[&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1",
         className,
       )}
     >
-      <p className="text-[11px] font-medium uppercase tracking-wide text-stone-500">
-        {title}
-      </p>
+      {children}
+    </div>
+  );
+}
 
-      <p className="mt-1 text-2xl font-semibold leading-none text-stone-900">
+export default function StatCard({ title, value, subtitle, className }) {
+  return (
+    <div className={cn("bg-white px-4 py-3", className)}>
+      <p className="text-[13px] text-stone-500">{title}</p>
+
+      <p className="mt-1 type-num text-2xl font-semibold leading-tight text-stone-900">
         {value}
       </p>
 
-      {subtitle && <p className="mt-1.5 text-xs text-stone-500">{subtitle}</p>}
+      {subtitle && <p className="mt-1 text-xs text-stone-500">{subtitle}</p>}
     </div>
   );
 }

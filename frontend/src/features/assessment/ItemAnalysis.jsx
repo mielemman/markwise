@@ -8,7 +8,7 @@ import Select from "../../components/common/Select";
 import Badge from "../../components/common/Badge";
 import { BarChart3, Camera, Download } from "lucide-react";
 import SecondaryButton from "../../components/common/SecondaryButton";
-import StatCard from "../../components/common/StatCard";
+import StatCard, { StatStrip } from "../../components/common/StatCard";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import LoadingState from "../../components/common/LoadingState";
 import { useNavigate } from "react-router-dom";
@@ -132,23 +132,20 @@ export default function ItemAnalysis({ templateId }) {
         </SecondaryButton>
       </div>
 
-      <div className="grid grid-cols-2 overflow-hidden rounded-card border border-stone-200 bg-white lg:grid-cols-4">
+      <StatStrip className="lg:grid-cols-4">
         <StatCard
           title="Items"
           value={sortedItems.length}
-          color="primary"
           subtitle="questions analyzed"
         />
         <StatCard
           title="Easy"
           value={highMasteryCount}
-          color="success"
           subtitle="90%+ answered correctly"
         />
         <StatCard
           title="Difficult"
           value={needsReviewCount}
-          color={needsReviewCount > 0 ? "danger" : "neutral"}
           subtitle="under 50% correct"
         />
         <StatCard
@@ -156,7 +153,7 @@ export default function ItemAnalysis({ templateId }) {
           value={`${avgSuccess}%`}
           subtitle="across all items"
         />
-      </div>
+      </StatStrip>
 
       <Card padding="none">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-100 px-5 py-3">

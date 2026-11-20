@@ -1,5 +1,5 @@
 import Card from "../../components/common/Card";
-import StatCard from "../../components/common/StatCard";
+import StatCard, { StatStrip } from "../../components/common/StatCard";
 import Badge from "../../components/common/Badge";
 import EmptyState from "../../components/common/EmptyState";
 import PrimaryButton from "../../components/common/PrimaryButton";
@@ -15,32 +15,28 @@ export default function ClassroomOverview({ classroom }) {
   return (
     <div className="mx-auto grid max-w-7xl gap-5 xl:grid-cols-[minmax(0,1.55fr)_340px]">
       <div className="space-y-5">
-        <div className="grid grid-cols-2 overflow-hidden rounded-card border border-stone-200 bg-white lg:grid-cols-4">
+        <StatStrip className="lg:grid-cols-4">
           <StatCard
             title="Students"
             value={classroom.total_students}
             subtitle={`${classroom.total_students} enrolled`}
-            color="primary"
           />
           <StatCard
             title="Assessments"
             value={classroom.total_exams}
             subtitle="Created"
-            color="neutral"
           />
           <StatCard
             title="Need Review"
             value={classroom.dashboard_stats.total_review_papers}
             subtitle="Papers pending review"
-            color="neutral"
           />
           <StatCard
             title="Grade Completion"
             value={`${classroom.dashboard_stats.completion_percentage}%`}
             subtitle={`${classroom.dashboard_stats.completed_assessments} of ${classroom.total_exams} assessments`}
-            color="neutral"
           />
-        </div>
+        </StatStrip>
 
         <Card padding="none">
           <div className="flex min-h-14 items-center justify-between gap-3 border-b border-stone-100 px-5 py-3">
