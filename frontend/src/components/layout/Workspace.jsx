@@ -26,6 +26,7 @@ import FormField from "../../components/common/FormField";
 import Input from "../../components/common/Input";
 import Select from "../../components/common/Select";
 import { useConfirm } from "../../components/common/confirmContext";
+import LoadingState from "../../components/common/LoadingState";
 
 export default function Workspace({
   activeClassroom,
@@ -75,9 +76,7 @@ export default function Workspace({
   if (!activeClassroom || activeClassroom.exams === undefined) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-gray-50">
-        <div className="text-sm text-gray-500">
-          Loading classroom workspace...
-        </div>
+        <LoadingState label="Loading classroom..." />
       </div>
     );
   }
