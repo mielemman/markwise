@@ -63,7 +63,7 @@ export default function Settings() {
           </label>
           <label className="block">
             <span className="mb-field block type-label text-gray-700">
-              University Email
+              Email
             </span>
             <Input
               defaultValue={user?.email || "faculty@university.edu"}
