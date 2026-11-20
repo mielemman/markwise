@@ -149,9 +149,17 @@ body {
   font-family: var(--font-family-base);
   background-color: var(--bg-app);
   color: var(--text-main);
-  overflow: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Desktop: the app shell owns scrolling (sidebar + scrolling <main>).
+   Below md the document scrolls, so mobile browser chrome and long pages
+   behave normally. */
+@media (min-width: 48rem) {
+  body {
+    overflow: hidden;
+  }
 }
 
 button,

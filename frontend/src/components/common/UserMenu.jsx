@@ -29,23 +29,30 @@ export default function UserMenu() {
 
   return (
     <div ref={ref} className="relative">
+      {/* 40px hit area around the 28px avatar. */}
       <button
+        type="button"
         onClick={() => setOpen(!open)}
-        className="grid h-7 w-7 place-items-center rounded-full bg-primary text-white"
+        aria-label="Account menu"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className="-m-1.5 grid h-10 w-10 place-items-center rounded-full"
       >
-        <GraduationCap size={14} />
+        <span className="grid h-7 w-7 place-items-center rounded-full bg-primary text-white">
+          <GraduationCap size={14} aria-hidden="true" />
+        </span>
       </button>
 
       {open && (
-        <div className="absolute right-0 top-9 z-30 w-44 overflow-hidden rounded-md border border-gray-200 bg-white py-1 shadow-lg">
-          <button className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-gray-700 hover:bg-gray-50">
+        <div className="absolute right-0 top-9 z-40 w-44 overflow-hidden rounded-md border border-gray-200 bg-white py-1 shadow-lg">
+          <button className="flex w-full items-center gap-2 px-3 py-3 text-left text-xs text-gray-700 hover:bg-gray-50 md:py-2">
             <GraduationCap size={14} /> Profile
           </button>
 
           <Link
             to="/settings"
             onClick={() => setOpen(false)}
-            className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-gray-700 hover:bg-gray-50"
+            className="flex w-full items-center gap-2 px-3 py-3 text-left text-xs text-gray-700 hover:bg-gray-50 md:py-2"
           >
             <Settings size={14} /> Settings
           </Link>
@@ -54,7 +61,7 @@ export default function UserMenu() {
 
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 px-3 py-2 text-left text-xs text-gray-700 hover:bg-gray-50"
+            className="flex w-full items-center gap-2 px-3 py-3 text-left text-xs text-gray-700 hover:bg-gray-50 md:py-2"
           >
             <LogOut size={14} /> Logout
           </button>

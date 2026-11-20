@@ -4,7 +4,7 @@ import Tabs from "../common/Tabs";
 import UserMenu from "../common/UserMenu";
 import Badge from "../common/Badge";
 
-export default function Header({ sidebarOpen, setSidebarOpen, classroom }) {
+export default function Header({ navExpanded, onToggleNav, classroom }) {
   const location = useLocation();
   const navigate = useNavigate();
   const path = location.pathname;
@@ -67,21 +67,42 @@ export default function Header({ sidebarOpen, setSidebarOpen, classroom }) {
     { id: "item-analysis", label: "Item Analysis" },
   ];
 
+  const showClassroomHeader = isClassroomView && classroom && !isBuilderView;
+
+  // Two blocks so only the top bar sticks on mobile, where the document
+  // scrolls; the title + tabs scroll away to save vertical space.
   return (
-    <header className="shrink-0 border-b border-gray-200 bg-white">
-      <div className="flex h-14 items-center gap-3 px-4 md:px-5">
+    <>
+    <header
+      className={`sticky top-0 z-30 shrink-0 border-b bg-white md:static ${
+        showClassroomHeader
+          ? "border-gray-100 md:border-b-0"
+          : "border-gray-200"
+      }`}
+    >
+      <div className="flex h-14 items-center gap-2 px-3 md:gap-3 md:px-5">
         <button
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="hidden rounded-md p-1.5 text-gray-400 hover:bg-gray-100 hover:text-gray-700 md:block"
+          type="button"
+          onClick={onToggleNav}
+          aria-label="Toggle navigation"
+          aria-controls="app-sidebar"
+          aria-expanded={!!navExpanded}
+          className="grid h-10 w-10 place-items-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-700 md:h-auto md:w-auto md:p-1.5 md:text-gray-400"
         >
-          <Menu size={17} />
+          <Menu size={18} className="md:h-[17px] md:w-[17px]" aria-hidden="true" />
         </button>
 
         <Link
           to="/"
-          className="grid h-7 w-7 place-items-center rounded-md bg-primary text-white md:hidden"
+          aria-label="Markwise home"
+          className="flex h-10 items-center gap-2 md:hidden"
         >
-          <CheckCircle2 size={15} />
+          <span className="grid h-7 w-7 place-items-center rounded-md bg-primary text-white">
+            <CheckCircle2 size={15} aria-hidden="true" />
+          </span>
+          <span className="text-sm font-semibold tracking-[-0.02em] text-gray-900 sm:hidden">
+            Markwise
+          </span>
         </Link>
 
         <div className="hidden items-center gap-1.5 text-xs text-black-400 sm:flex">
@@ -139,9 +160,10 @@ export default function Header({ sidebarOpen, setSidebarOpen, classroom }) {
           <UserMenu />
         </div>
       </div>
+    </header>
 
-      {isClassroomView && classroom && !isBuilderView && (
-        <div className="px-5 md:px-7">
+      {showClassroomHeader && (
+        <div className="shrink-0 border-b border-gray-200 bg-white px-4 md:px-7">
           {isAssessmentView && assessment ? (
             <div className="mb-3 pt-4">
               <div className="flex flex-wrap items-center gap-2">
@@ -181,6 +203,6 @@ export default function Header({ sidebarOpen, setSidebarOpen, classroom }) {
           />
         </div>
       )}
-    </header>
+    </>
   );
 }

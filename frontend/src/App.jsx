@@ -13,6 +13,7 @@ import useAppStore from "./store/useAppStore";
 import { classroomApi } from "./api/services/classroomApi";
 import { CheckCircle2, Loader2 } from "lucide-react";
 import { useConfirm } from "./components/common/confirmContext";
+import useMediaQuery, { MD_UP } from "./lib/useMediaQuery";
 
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
@@ -40,7 +41,31 @@ function AuthenticatedApp() {
 
   const [quotaRefreshTrigger, setQuotaRefreshTrigger] = useState(0);
   const triggerQuotaRefresh = () => setQuotaRefreshTrigger((prev) => prev + 1);
+  // Desktop: sidebar expanded vs. collapsed. Mobile (< md): off-canvas
+  // drawer, closed by default and after every navigation.
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const isDesktop = useMediaQuery(MD_UP);
+  const drawerOpen = !isDesktop && mobileNavOpen;
+
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setMobileNavOpen(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [drawerOpen]);
+
+  const toggleNav = () => {
+    if (isDesktop) setSidebarOpen((open) => !open);
+    else setMobileNavOpen((open) => !open);
+  };
 
   const pathParts = location.pathname.split("/");
   const activeClassroomId =
@@ -103,22 +128,32 @@ function AuthenticatedApp() {
   };
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-gray-50 text-gray-900">
+    <div className="flex min-h-dvh w-full bg-gray-50 text-gray-900 md:h-screen md:overflow-hidden">
+      {drawerOpen && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 z-40 bg-black/40 md:hidden"
+          onClick={() => setMobileNavOpen(false)}
+        />
+      )}
       <Sidebar
         sidebarOpen={sidebarOpen}
+        isDesktop={isDesktop}
+        mobileOpen={drawerOpen}
+        onCloseMobile={() => setMobileNavOpen(false)}
         activeClassroomId={activeClassroomId}
         classrooms={classrooms}
         handleDeleteClassroom={handleDeleteClassroom}
         refreshTrigger={quotaRefreshTrigger}
       />
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+      <div className="flex min-w-0 flex-1 flex-col md:overflow-hidden">
         <Header
-          sidebarOpen={sidebarOpen}
-          setSidebarOpen={setSidebarOpen}
+          navExpanded={isDesktop ? sidebarOpen : drawerOpen}
+          onToggleNav={toggleNav}
           classroom={activeClassroom}
           onLogout={logout}
         />
-        <main className="flex-1 overflow-y-auto bg-gray-50">
+        <main className="flex-1 bg-gray-50 md:overflow-y-auto">
           <Routes>
             <Route
               path="/"

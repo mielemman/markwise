@@ -7,17 +7,24 @@ import {
   HelpCircle,
   Settings,
   Database,
+  X,
 } from "lucide-react";
 import { getStorageUsage } from "../../api/services/storageApi";
+import { cn } from "../../lib/cn";
 
 export default function Sidebar({
-  sidebarOpen,
+  sidebarOpen: desktopExpanded,
+  isDesktop = true,
+  mobileOpen = false,
+  onCloseMobile,
   activeClassroomId,
   classrooms,
   handleDeleteClassroom,
   refreshTrigger,
 }) {
   const location = useLocation();
+  // The mobile drawer always shows labels; collapsing is desktop-only.
+  const sidebarOpen = !isDesktop || desktopExpanded;
   const activeClassrooms = classrooms.filter((c) => c.status !== "Archived");
 
   const [usage, setUsage] = useState({
@@ -40,7 +47,7 @@ export default function Sidebar({
   const formatLimit = (num) => (num >= 1000 ? `${num / 1000}k` : num);
 
   const getNavStyle = ({ isActive }) =>
-    `flex h-9 w-full items-center rounded-md text-xs font-medium transition-colors ${
+    `flex h-10 w-full items-center md:h-9 rounded-md text-xs font-medium transition-colors ${
       isActive
         ? "bg-primary-subtle text-primary"
         : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
@@ -52,12 +59,25 @@ export default function Sidebar({
 
   return (
     <aside
-      className={`flex shrink-0 flex-col border-r border-gray-200 bg-white transition-[width] duration-200 ${
-        sidebarOpen ? "w-56" : "hidden w-16 md:flex"
-      }`}
+      id="app-sidebar"
+      aria-label="Main navigation"
+      inert={!isDesktop && !mobileOpen}
+      // Close the mobile drawer after any link inside it is followed.
+      onClick={(e) => {
+        if (!isDesktop && e.target.closest("a")) onCloseMobile?.();
+      }}
+      className={cn(
+        "flex shrink-0 flex-col border-r border-gray-200 bg-white",
+        // Mobile: off-canvas drawer.
+        "fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] transition-transform duration-200",
+        mobileOpen ? "translate-x-0 shadow-xl" : "-translate-x-full",
+        // Desktop: in-flow, expanded or collapsed.
+        "md:static md:z-auto md:max-w-none md:translate-x-0 md:shadow-none md:transition-[width]",
+        desktopExpanded ? "md:w-56" : "md:w-16",
+      )}
     >
       <div
-        className={`flex h-14 items-center border-b border-gray-100 ${
+        className={`flex h-14 shrink-0 items-center border-b border-gray-100 ${
           sidebarOpen ? "px-4" : "justify-center"
         }`}
       >
@@ -68,6 +88,16 @@ export default function Sidebar({
           <span className="ml-2 whitespace-nowrap text-sm font-semibold tracking-[-0.02em] text-gray-900">
             Markwise
           </span>
+        )}
+        {!isDesktop && (
+          <button
+            type="button"
+            onClick={onCloseMobile}
+            aria-label="Close navigation"
+            className="-mr-2 ml-auto grid h-10 w-10 place-items-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
         )}
       </div>
 
@@ -114,13 +144,13 @@ export default function Sidebar({
                 return (
                   <div
                     key={cls.id}
-                    className={`group flex w-full items-center justify-between rounded-md px-2.5 py-2 text-left transition-colors ${
+                    className={`group flex w-full items-center justify-between rounded-md px-2.5 py-1 text-left md:py-2 transition-colors ${
                       isActiveClassroom ? "bg-gray-100" : "hover:bg-gray-50"
                     }`}
                   >
                     <Link
                       to={`/classrooms/${cls.id}`}
-                      className="flex-1 cursor-pointer overflow-hidden"
+                      className="flex min-h-10 flex-1 cursor-pointer flex-col justify-center overflow-hidden md:block md:min-h-0"
                     >
                       <p
                         className={`truncate text-xs font-semibold ${
@@ -135,7 +165,8 @@ export default function Sidebar({
                     </Link>
 
                     <button
-                      className="rounded p-1 text-gray-400 opacity-0 transition hover:bg-danger-subtle hover:text-danger group-hover:opacity-100"
+                      // Touch screens have no hover: keep it visible below md.
+                      className="grid h-10 w-10 shrink-0 place-items-center rounded text-gray-400 transition hover:bg-danger-subtle hover:text-danger md:h-auto md:w-auto md:p-1 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
                       onClick={(e) => {
                         e.preventDefault();
                         handleDeleteClassroom(cls.id);
