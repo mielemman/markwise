@@ -1,29 +1,56 @@
+import { isValidElement } from "react";
 import { cn } from "../../lib/cn";
 
+/**
+ * Empty state: icon, title, one-line explanation, optional primary action.
+ * `icon` is a lucide icon component (e.g. icon={Users}) or a rendered
+ * element. `bare` drops the dashed frame for use inside an existing card.
+ */
 export default function EmptyState({
   title,
   description,
-  icon = "",
+  icon: Icon,
   action,
+  tone = "neutral",
+  bare = false,
   className,
 }) {
+  const tones = {
+    neutral: "bg-gray-100 text-gray-500",
+    primary: "bg-primary-subtle text-primary",
+    success: "bg-success-subtle text-success",
+  };
+
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center",
-        "rounded-lg border border-dashed border-gray-300",
-        "bg-gray-50",
-        "px-6 py-16",
-        "text-center",
+        "flex flex-col items-center justify-center px-6 text-center",
+        bare
+          ? "py-10"
+          : "rounded-lg border border-dashed border-gray-300 bg-gray-50 py-14",
         className,
       )}
     >
-      <div className="mb-4 text-[40px] opacity-80">{icon}</div>
+      {Icon && (
+        <div
+          aria-hidden="true"
+          className={cn(
+            "mb-3 grid h-11 w-11 place-items-center rounded-full",
+            tones[tone] ?? tones.neutral,
+          )}
+        >
+          {isValidElement(Icon) || typeof Icon === "string" ? (
+            Icon
+          ) : (
+            <Icon size={20} />
+          )}
+        </div>
+      )}
 
       <h3 className="type-card-title text-gray-900">{title}</h3>
 
       {description && (
-        <p className="mt-1 max-w-md text-xs leading-5 text-gray-500">
+        <p className="mt-1 max-w-sm type-caption text-gray-500">
           {description}
         </p>
       )}
