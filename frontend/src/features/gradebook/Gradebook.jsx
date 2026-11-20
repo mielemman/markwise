@@ -459,7 +459,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                 <Card className="border border-warning-line bg-warning-subtle">
                   <div className="flex items-center gap-2 mb-2">
                     <AlertTriangle size={16} className="text-warning" />
-                    <h3 className="text-sm font-bold text-warning-strong">
+                    <h3 className="type-card-title text-warning-strong">
                       Identity Conflict
                     </h3>
                   </div>
@@ -494,7 +494,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
 
               {/* Score Override Card */}
               <Card>
-                <h3 className="text-sm font-bold text-gray-900 mb-1">
+                <h3 className="type-card-title text-gray-900 mb-1">
                   Manual Score Override
                 </h3>
                 <p className="text-xs text-gray-500 mb-4">
@@ -525,7 +525,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
 
               {/* Status Info */}
               <Card>
-                <h3 className="text-sm font-bold text-gray-900 mb-2">
+                <h3 className="type-card-title text-gray-900 mb-2">
                   Paper Details
                 </h3>
                 <div className="space-y-2 text-xs text-gray-600">
@@ -558,7 +558,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
             <div className="flex items-start gap-3">
               <ImageMinus className="mt-0.5 text-warning" size={18} />
               <div>
-                <h3 className="text-sm font-semibold text-warning-strong">
+                <h3 className="type-card-title text-warning-strong">
                   Delete All Images Only
                 </h3>
                 <p className="mt-1 text-xs text-warning-emphasis mb-3">
@@ -579,7 +579,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
             <div className="flex items-start gap-3">
               <Trash2 className="mt-0.5 text-danger" size={18} />
               <div>
-                <h3 className="text-sm font-semibold text-danger-strong">
+                <h3 className="type-card-title text-danger-strong">
                   Delete All Records
                 </h3>
                 <p className="mt-1 text-xs text-danger-emphasis mb-3">

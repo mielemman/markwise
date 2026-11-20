@@ -17,7 +17,7 @@ export default function PropertiesPanel({
 
   return (
     <Card className="flex w-72 flex-col gap-4 p-4 overflow-y-auto">
-      <h3 className="text-sm font-bold text-gray-900">Properties</h3>
+      <h3 className="type-card-title text-gray-900">Properties</h3>
       {!selectedElement ? (
         <p className="text-xs text-gray-500">Select an element to edit.</p>
       ) : (
@@ -26,7 +26,7 @@ export default function PropertiesPanel({
             <>
               {/* Existing Field/Line Inputs... */}
               <div className="grid grid-cols-2 gap-2">
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   Field 1{" "}
                   <Input
                     value={selectedElement.f1}
@@ -35,7 +35,7 @@ export default function PropertiesPanel({
                     }
                   />
                 </label>
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   Line 1 px{" "}
                   <Input
                     type="number"
@@ -46,7 +46,7 @@ export default function PropertiesPanel({
                 </label>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   Field 2{" "}
                   <Input
                     value={selectedElement.f2}
@@ -55,7 +55,7 @@ export default function PropertiesPanel({
                     }
                   />
                 </label>
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   Line 2 px{" "}
                   <Input
                     type="number"
@@ -66,7 +66,7 @@ export default function PropertiesPanel({
                 </label>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   Field 3{" "}
                   <Input
                     value={selectedElement.f3}
@@ -75,7 +75,7 @@ export default function PropertiesPanel({
                     }
                   />
                 </label>
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   Line 3 px{" "}
                   <Input
                     type="number"
@@ -86,7 +86,7 @@ export default function PropertiesPanel({
                 </label>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   Field 4{" "}
                   <Input
                     value={selectedElement.f4}
@@ -95,7 +95,7 @@ export default function PropertiesPanel({
                     }
                   />
                 </label>
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   Line 4 px{" "}
                   <Input
                     type="number"
@@ -108,7 +108,7 @@ export default function PropertiesPanel({
 
               {/* THE FIX: Font properties added to the Header Block */}
               <div className="border-t border-gray-100 pt-3 mt-1">
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   Font Family{" "}
                   <Select
                     value={selectedElement.fontFamily || "sans-serif"}
@@ -130,7 +130,7 @@ export default function PropertiesPanel({
                   </Select>
                 </label>
                 <div className="grid grid-cols-2 gap-2 mt-2">
-                  <label className="text-xs font-medium">
+                  <label className="type-label">
                     Font Size{" "}
                     <Select
                       value={selectedElement.fontSize || 12}
@@ -143,7 +143,7 @@ export default function PropertiesPanel({
                       <option value="16">16px</option>
                     </Select>
                   </label>
-                  <label className="text-xs font-medium">
+                  <label className="type-label">
                     Weight{" "}
                     <Select
                       value={selectedElement.fontWeight || "600"}
@@ -164,7 +164,7 @@ export default function PropertiesPanel({
 
           {selectedElement.type === "text_field" && (
             <>
-              <label className="text-xs font-medium">
+              <label className="type-label">
                 Text Content{" "}
                 <Input
                   value={selectedElement.text}
@@ -173,7 +173,7 @@ export default function PropertiesPanel({
                   }
                 />
               </label>
-              <label className="text-xs font-medium">
+              <label className="type-label">
                 Font Family{" "}
                 <Select
                   value={selectedElement.fontFamily || "sans-serif"}
@@ -188,7 +188,7 @@ export default function PropertiesPanel({
                   <option value="monospace">Monospace (Code)</option>
                 </Select>
               </label>
-              <label className="text-xs font-medium">
+              <label className="type-label">
                 Font Size{" "}
                 <Select
                   value={selectedElement.fontSize}
@@ -202,7 +202,7 @@ export default function PropertiesPanel({
                   <option value="24">Title (24px)</option>
                 </Select>
               </label>
-              <label className="text-xs font-medium">
+              <label className="type-label">
                 Weight{" "}
                 <Select
                   value={selectedElement.fontWeight}
@@ -222,7 +222,7 @@ export default function PropertiesPanel({
           {selectedElement.type === "question_block" && (
             <>
               <div className="grid grid-cols-2 gap-2">
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   Start Q{" "}
                   <Input
                     type="number"
@@ -237,7 +237,7 @@ export default function PropertiesPanel({
                     }
                   />
                 </label>
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   End Q{" "}
                   <Input
                     type="number"
@@ -252,7 +252,7 @@ export default function PropertiesPanel({
                 </label>
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   Choices{" "}
                   <Input
                     type="number"
@@ -268,7 +268,7 @@ export default function PropertiesPanel({
                     }
                   />
                 </label>
-                <label className="text-xs font-medium">
+                <label className="type-label">
                   Columns{" "}
                   <Input
                     type="number"
@@ -285,7 +285,7 @@ export default function PropertiesPanel({
                   />
                 </label>
               </div>
-              <label className="text-xs font-medium mt-2">
+              <label className="type-label mt-2">
                 Column Gap Spacing (0+){" "}
                 <Input
                   type="number"
@@ -300,7 +300,7 @@ export default function PropertiesPanel({
           )}
 
           {selectedElement.type === "id_grid" && (
-            <label className="text-xs font-medium">
+            <label className="type-label">
               ID Length (Digits){" "}
               <Input
                 type="number"

@@ -18,16 +18,16 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
   );
 
   return (
-    <div className="mx-auto max-w-7xl space-y-5 pt-8">
+    <div className="mx-auto max-w-7xl space-y-section pt-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
             Academic workspace
           </p>
-          <h1 className="mt-1 text-xl font-semibold tracking-[-0.02em] text-gray-900">
+          <h1 className="type-page-title mt-title text-gray-900">
             Your classrooms
           </h1>
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-title type-body text-gray-500">
             Choose a class to manage assessment activity and results.
           </p>
         </div>
@@ -63,7 +63,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-primary">
                   {c.code || "CLASS"}
                 </p>
-                <h2 className="mt-1 text-base font-semibold text-gray-900">
+                <h2 className="type-section-title mt-1 text-gray-900">
                   {c.name}
                 </h2>
               </div>

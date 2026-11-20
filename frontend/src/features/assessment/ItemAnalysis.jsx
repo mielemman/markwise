@@ -113,7 +113,7 @@ export default function ItemAnalysis({ templateId }) {
     <div className="space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h2 className="text-base font-semibold text-gray-900">
+          <h2 className="type-section-title text-gray-900">
             Item analysis
           </h2>
           <p className="mt-1 text-xs text-gray-500">
@@ -136,7 +136,7 @@ export default function ItemAnalysis({ templateId }) {
       <Card padding="none">
         <div className="flex items-center justify-between border-b border-gray-100 px-5 py-3">
           <div>
-            <h2 className="text-sm font-semibold text-gray-900">
+            <h2 className="type-card-title text-gray-900">
               Per-item results
             </h2>
             <p className="mt-0.5 text-xs text-gray-500">

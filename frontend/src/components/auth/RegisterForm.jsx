@@ -95,7 +95,7 @@ export default function RegisterForm({ setMode }) {
       )}
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-gray-700">
+        <label className="mb-field block type-label text-gray-700">
           Username
         </label>
         <Input
@@ -108,7 +108,7 @@ export default function RegisterForm({ setMode }) {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-gray-700">
+        <label className="mb-field block type-label text-gray-700">
           Email Address
         </label>
         <Input
@@ -121,7 +121,7 @@ export default function RegisterForm({ setMode }) {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-gray-700">
+        <label className="mb-field block type-label text-gray-700">
           Password
         </label>
         <div className="relative">
@@ -157,7 +157,7 @@ export default function RegisterForm({ setMode }) {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-gray-700">
+        <label className="mb-field block type-label text-gray-700">
           Confirm Password
         </label>
         <Input

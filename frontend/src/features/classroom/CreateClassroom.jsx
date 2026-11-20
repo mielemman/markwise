@@ -12,18 +12,18 @@ export default function CreateClassroom({
     <div className="flex h-full items-center justify-center p-5">
       <div className="w-full max-w-[400px]">
         <div className="mb-8 text-center">
-          <h2 className="mb-1 text-xl font-semibold tracking-tight text-gray-900">
+          <h2 className="type-page-title mb-title text-gray-900">
             Create New Classroom
           </h2>
-          <p className="text-xs text-gray-500">
+          <p className="type-body text-gray-500">
             Set up a new space to manage your students and assessments.
           </p>
         </div>
 
         <Card className="p-5">
-          <form onSubmit={handleCreateClass} className="flex flex-col gap-4">
+          <form onSubmit={handleCreateClass} className="flex flex-col gap-stack">
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium text-gray-700">
+              <span className="mb-field block type-label text-gray-700">
                 Class Name <span className="text-danger">*</span>
               </span>
               <Input
@@ -40,7 +40,7 @@ export default function CreateClassroom({
             </label>
 
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium text-gray-700">
+              <span className="mb-field block type-label text-gray-700">
                 Subject <span className="text-danger">*</span>
               </span>
               <Input
@@ -57,7 +57,7 @@ export default function CreateClassroom({
             </label>
 
             <label className="block">
-              <span className="mb-1.5 block text-xs font-medium text-gray-700">
+              <span className="mb-field block type-label text-gray-700">
                 Academic Term
               </span>
               <Input

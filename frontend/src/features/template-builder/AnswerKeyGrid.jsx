@@ -109,7 +109,7 @@ export default function AnswerKeyGrid({
               ← Back to Layout Editor
             </button>
           )}
-          <h3 className="text-sm font-semibold text-gray-900">
+          <h3 className="type-card-title text-gray-900">
             Answer Key Manager
           </h3>
           <p className="mt-0.5 text-xs text-gray-500">

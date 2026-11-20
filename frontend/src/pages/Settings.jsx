@@ -39,30 +39,30 @@ export default function Settings() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6 pt-8">
+    <div className="mx-auto max-w-3xl space-y-section pt-8">
       <div>
-        <h1 className="text-xl font-semibold tracking-[-0.02em] text-gray-900">
+        <h1 className="type-page-title text-gray-900">
           Workspace Settings
         </h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-title type-body text-gray-500">
           Manage your account profile and application preferences.
         </p>
       </div>
 
       <Card className="p-6">
-        <h3 className="mb-4 text-sm font-semibold text-gray-900 border-b border-gray-100 pb-2">
+        <h3 className="type-card-title mb-4 text-gray-900 border-b border-gray-100 pb-2">
           Profile Details
         </h3>
 
         <div className="space-y-4 max-w-md">
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-gray-700">
+            <span className="mb-field block type-label text-gray-700">
               Username
             </span>
             <Input defaultValue={user?.full_name || "Faculty Member"} />
           </label>
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-gray-700">
+            <span className="mb-field block type-label text-gray-700">
               University Email
             </span>
             <Input
@@ -77,13 +77,13 @@ export default function Settings() {
         </div>
       </Card>
       <Card className="p-6">
-        <h3 className="mb-4 border-b border-gray-100 pb-2 text-sm font-semibold text-gray-900">
+        <h3 className="type-card-title mb-4 border-b border-gray-100 pb-2 text-gray-900">
           Security
         </h3>
 
         <div className="max-w-md space-y-4">
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-gray-700">
+            <span className="mb-field block type-label text-gray-700">
               Current Password
             </span>
 
@@ -106,7 +106,7 @@ export default function Settings() {
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-gray-700">
+            <span className="mb-field block type-label text-gray-700">
               New Password
             </span>
 
@@ -129,7 +129,7 @@ export default function Settings() {
           </label>
 
           <label className="block">
-            <span className="mb-1.5 block text-xs font-medium text-gray-700">
+            <span className="mb-field block type-label text-gray-700">
               Confirm New Password
             </span>
 

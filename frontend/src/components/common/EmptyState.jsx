@@ -20,7 +20,7 @@ export default function EmptyState({
     >
       <div className="mb-4 text-[40px] opacity-80">{icon}</div>
 
-      <h3 className="text-sm font-semibold text-gray-900">{title}</h3>
+      <h3 className="type-card-title text-gray-900">{title}</h3>
 
       {description && (
         <p className="mt-1 max-w-md text-xs leading-5 text-gray-500">

@@ -142,7 +142,7 @@ export default function Header({ sidebarOpen, setSidebarOpen, classroom }) {
       {isClassroomView && classroom && !isBuilderView && (
         <div className="px-5 md:px-7">
           <div className="mb-3 pt-4">
-            <h1 className="text-base font-semibold text-gray-900">
+            <h1 className="type-section-title text-gray-900">
               {classroom.name}
             </h1>
             <p className="mt-0.5 text-xs text-gray-500">

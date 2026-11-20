@@ -211,10 +211,10 @@ export default function Workspace({
   };
 
   return (
-    <main className="flex-1 overflow-y-auto bg-gray-50 p-5 md:p-7 relative">
+    <main className="flex-1 overflow-y-auto bg-gray-50 p-page md:p-page-lg relative">
       {storageUsage && storageUsage.percent_used >= 90 && (
         <div
-          className={`mb-5 flex items-center gap-3 rounded-lg border p-4 text-sm font-medium shadow-sm transition-all ${
+          className={`mb-section flex items-center gap-3 rounded-lg border p-4 text-sm font-medium shadow-sm transition-all ${
             storageUsage.percent_used >= 100
               ? "border-danger-line bg-danger-subtle text-danger-strong"
               : "border-warning-line bg-warning-subtle text-warning-strong"
@@ -333,7 +333,7 @@ export default function Workspace({
             <div className="flex flex-col gap-5">
               <div className="flex items-center justify-between bg-white p-4 rounded-lg border border-gray-200 shadow-sm mb-2">
                 <div className="flex items-center gap-6">
-                  <h2 className="text-base font-bold text-gray-900">
+                  <h2 className="type-section-title text-gray-900">
                     {draftTemplate?.name || "Untitled Assessment"}
                   </h2>
                   <div className="flex items-center gap-2 text-sm">
@@ -376,7 +376,7 @@ export default function Workspace({
                 ) : (
                   <div className="max-w-3xl mx-auto mt-8">
                     <div className="mb-4 text-center">
-                      <h3 className="text-xl font-bold text-gray-900">
+                      <h3 className="type-page-title text-gray-900">
                         Set Your Answer Key
                       </h3>
                       <p className="text-sm text-gray-500">

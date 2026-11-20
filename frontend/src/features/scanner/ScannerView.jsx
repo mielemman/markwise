@@ -294,7 +294,7 @@ export default function ScannerView({
                 <div className="mb-3 grid h-12 w-12 place-items-center rounded-full bg-danger-muted text-danger shadow-sm">
                   <XCircle size={24} />
                 </div>
-                <h3 className="text-sm font-bold text-danger-strong">
+                <h3 className="type-card-title text-danger-strong">
                   Scan Limit Reached
                 </h3>
                 <p className="mt-1 max-w-[280px] text-xs font-medium text-danger-emphasis/80">
@@ -335,7 +335,7 @@ export default function ScannerView({
           <BatchSummary batchSession={batchSession} overview={overview} />
 
           <div className="flex flex-col items-center justify-center rounded-lg border border-success-line bg-success-subtle p-6 text-center shadow-sm">
-            <h3 className="text-base font-semibold text-success-strong">
+            <h3 className="type-section-title text-success-strong">
               ✓ Papers Saved Successfully
             </h3>
             <p className="mt-2 text-sm text-success-emphasis max-w-md">

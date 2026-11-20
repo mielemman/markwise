@@ -59,14 +59,14 @@ export default function Modal({
         )}
       >
         <div className="mb-5 flex items-center justify-between border-b border-gray-100 pb-3">
-          <h2 id={titleId} className="text-base font-semibold text-gray-900">
+          <h2 id={titleId} className="type-section-title text-gray-900">
             {title}
           </h2>
 
           {showClose && <SecondaryButton onClick={onClose}>Close</SecondaryButton>}
         </div>
 
-        <div className="flex flex-col gap-4">{children}</div>
+        <div className="flex flex-col gap-stack">{children}</div>
 
         {footer && (
           <div className="mt-6 flex justify-end gap-3">{footer}</div>

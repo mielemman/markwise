@@ -7,7 +7,7 @@ export default function BatchSummary({ batchSession, overview }) {
 
   return (
     <Card className="p-5">
-      <h3 className="mb-1 text-sm font-semibold text-gray-900">
+      <h3 className="type-card-title mb-1 text-gray-900">
         Batch Scan Complete
       </h3>
 

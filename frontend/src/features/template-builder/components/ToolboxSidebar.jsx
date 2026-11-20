@@ -20,7 +20,7 @@ export default function ToolboxSidebar({
 }) {
   return (
     <Card className="flex w-64 flex-col gap-3 p-4">
-      <h3 className="text-sm font-bold text-gray-900">Workspace</h3>
+      <h3 className="type-card-title text-gray-900">Workspace</h3>
 
       <div className="flex gap-2">
         <button
@@ -76,7 +76,7 @@ export default function ToolboxSidebar({
 
       <hr className="my-2 border-gray-200" />
 
-      <h3 className="text-sm font-bold text-gray-900">Add Blocks</h3>
+      <h3 className="type-card-title text-gray-900">Add Blocks</h3>
       <button
         onClick={() => addElement("header_block")}
         className="rounded border bg-white p-2 text-xs font-medium hover:bg-gray-50 shadow-sm"

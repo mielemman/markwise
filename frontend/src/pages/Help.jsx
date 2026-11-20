@@ -4,12 +4,12 @@ import { Info, AlertTriangle, Camera, CheckCircle2 } from "lucide-react";
 
 export default function Help() {
   return (
-    <div className="mx-auto max-w-4xl space-y-8 pb-12 pt-4">
+    <div className="mx-auto max-w-4xl space-y-section pb-12 pt-4">
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">
+        <h1 className="type-page-title text-gray-900">
           Help & Quick Start Guide
         </h1>
-        <p className="mt-1 text-sm text-gray-500">
+        <p className="mt-title type-body text-gray-500">
           Follow this step-by-step guide to set up your classrooms, create
           answer keys, and scan student papers.
         </p>
@@ -22,14 +22,14 @@ export default function Help() {
             <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
               1
             </div>
-            <h2 className="text-lg font-semibold text-gray-900">
+            <h2 className="type-section-title text-gray-900">
               Classroom & Roster Setup
             </h2>
           </div>
         </div>
         <div className="space-y-6 p-6">
           <div className="space-y-3">
-            <h3 className="font-medium text-gray-900">Create Your Workspace</h3>
+            <h3 className="type-card-title text-gray-900">Create Your Workspace</h3>
             <p className="text-sm text-gray-600">
               From the <strong>Dashboard</strong>, click the red{" "}
               <strong>+ Add classroom</strong> button. Fill in your Subject and
@@ -38,7 +38,7 @@ export default function Help() {
           </div>
 
           <div className="space-y-3 pt-4 border-t border-gray-100">
-            <h3 className="font-medium text-gray-900">Import Your Roster</h3>
+            <h3 className="type-card-title text-gray-900">Import Your Roster</h3>
             <p className="text-sm text-gray-600">
               Navigate to the <strong>Roster</strong> tab inside your new
               classroom. We highly recommend using the{" "}
@@ -59,14 +59,14 @@ export default function Help() {
             <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
               2
             </div>
-            <h2 className="text-lg font-semibold text-gray-900">
+            <h2 className="type-section-title text-gray-900">
               Designing the Assessment
             </h2>
           </div>
         </div>
         <div className="space-y-6 p-6">
           <div className="space-y-3">
-            <h3 className="font-medium text-gray-900">Initialize the Exam</h3>
+            <h3 className="type-card-title text-gray-900">Initialize the Exam</h3>
             <p className="text-sm text-gray-600">
               Go to the <strong>Assessments</strong> tab and click{" "}
               <strong>+ New assessment</strong>. Name your exam and select the
@@ -75,7 +75,7 @@ export default function Help() {
           </div>
 
           <div className="space-y-3 pt-4 border-t border-gray-100">
-            <h3 className="font-medium text-gray-900">Build the Layout</h3>
+            <h3 className="type-card-title text-gray-900">Build the Layout</h3>
             <p className="text-sm text-gray-600">
               In the Design Layout workspace, drag and drop your Question Blocks
               and Student ID Grids onto the canvas.
@@ -100,7 +100,7 @@ export default function Help() {
           </div>
 
           <div className="space-y-3 pt-4 border-t border-gray-100">
-            <h3 className="font-medium text-gray-900">Set the Answer Key</h3>
+            <h3 className="type-card-title text-gray-900">Set the Answer Key</h3>
             <p className="text-sm text-gray-600">
               Once the layout is saved, click the correct letter bubbles in the{" "}
               <strong>Answer Key Manager</strong> to tell the system how to
@@ -118,14 +118,14 @@ export default function Help() {
             <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
               3
             </div>
-            <h2 className="text-lg font-semibold text-gray-900">
+            <h2 className="type-section-title text-gray-900">
               Scanning & Processing Papers
             </h2>
           </div>
         </div>
         <div className="space-y-6 p-6">
           <div className="space-y-3">
-            <h3 className="font-medium text-gray-900">Upload Scans</h3>
+            <h3 className="type-card-title text-gray-900">Upload Scans</h3>
             <p className="text-sm text-gray-600">
               Open your assessment and click the <strong>Grade Papers</strong>{" "}
               tab. You can drag and drop up to 50 image files per batch directly
@@ -134,7 +134,7 @@ export default function Help() {
           </div>
 
           <div className="space-y-3 pt-4 border-t border-gray-100">
-            <h3 className="flex items-center gap-2 font-medium text-gray-900">
+            <h3 className="type-card-title flex items-center gap-2 text-gray-900">
               <Camera size={18} className="text-primary" /> Camera & Photography
               Guidelines
             </h3>
@@ -145,7 +145,7 @@ export default function Help() {
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="rounded border border-gray-100 bg-white p-4 shadow-sm">
                 <CheckCircle2 size={16} className="mb-2 text-success" />
-                <h4 className="text-xs font-bold text-gray-900">
+                <h4 className="type-label font-semibold text-gray-900">
                   Lighting & Surface
                 </h4>
                 <p className="mt-1 text-xs text-gray-600">
@@ -156,7 +156,7 @@ export default function Help() {
               </div>
               <div className="rounded border border-gray-100 bg-white p-4 shadow-sm">
                 <CheckCircle2 size={16} className="mb-2 text-success" />
-                <h4 className="text-xs font-bold text-gray-900">
+                <h4 className="type-label font-semibold text-gray-900">
                   Alignment & Corners
                 </h4>
                 <p className="mt-1 text-xs text-gray-600">
@@ -177,14 +177,14 @@ export default function Help() {
             <div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
               4
             </div>
-            <h2 className="text-lg font-semibold text-gray-900">
+            <h2 className="type-section-title text-gray-900">
               Results & Analytics
             </h2>
           </div>
         </div>
         <div className="space-y-6 p-6">
           <div className="space-y-3">
-            <h3 className="font-medium text-gray-900">Review the Gradebook</h3>
+            <h3 className="type-card-title text-gray-900">Review the Gradebook</h3>
             <p className="text-sm text-gray-600">
               Click the <strong>Gradebook</strong> tab to see the raw scores.
               You can filter the view by students who are <em>Missing</em>{" "}
@@ -195,7 +195,7 @@ export default function Help() {
           </div>
 
           <div className="space-y-3 pt-4 border-t border-gray-100">
-            <h3 className="font-medium text-gray-900">Item Analysis</h3>
+            <h3 className="type-card-title text-gray-900">Item Analysis</h3>
             <p className="text-sm text-gray-600">
               Once at least one paper is graded, the{" "}
               <strong>Item Analysis</strong> tab unlocks. This provides

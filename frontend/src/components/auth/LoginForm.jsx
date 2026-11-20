@@ -46,7 +46,7 @@ export default function LoginForm() {
       )}
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-gray-700">
+        <label className="mb-field block type-label text-gray-700">
           Email
         </label>
         <Input
@@ -61,7 +61,7 @@ export default function LoginForm() {
       </div>
 
       <div>
-        <label className="mb-1.5 block text-sm font-medium text-gray-700">
+        <label className="mb-field block type-label text-gray-700">
           Password
         </label>
         <div className="relative">

@@ -76,7 +76,7 @@ export default function Overview({ templateId }) {
       <Card padding="none" className="mt-5">
         <div className="flex min-h-14 items-center justify-between gap-3 border-b border-gray-100 px-5 py-3">
           <div>
-            <h2 className="text-sm font-semibold text-gray-900">
+            <h2 className="type-card-title text-gray-900">
               Answer key manager
             </h2>
             <p className="mt-0.5 text-xs text-gray-500">

@@ -44,7 +44,7 @@ export default function ClassroomOverview({ classroom }) {
         <Card padding="none">
           <div className="flex min-h-14 items-center justify-between gap-3 border-b border-gray-100 px-5 py-3">
             <div>
-              <h2 className="text-sm font-semibold text-gray-900">
+              <h2 className="type-card-title text-gray-900">
                 Assessment overview
               </h2>
               <p className="mt-0.5 text-xs text-gray-500">
@@ -105,7 +105,7 @@ export default function ClassroomOverview({ classroom }) {
       <aside className="space-y-5">
         <Card padding="none">
           <div className="border-b border-gray-100 px-5 py-4">
-            <h2 className="text-sm font-semibold text-gray-900">
+            <h2 className="type-card-title text-gray-900">
               Needs attention
             </h2>
             <p className="mt-0.5 text-xs text-gray-500">

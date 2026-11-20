@@ -13,7 +13,7 @@ export default function AssessmentWorkspace({
   onQuotaChange,
 }) {
   return (
-    <div className="mx-auto max-w-7xl space-y-5">
+    <div className="mx-auto max-w-7xl space-y-section">
       <div className="mb-4">
         <button
           onClick={onBack}
@@ -23,7 +23,7 @@ export default function AssessmentWorkspace({
         </button>
 
         <div className="flex items-center gap-3">
-          <h2 className="text-xl font-semibold tracking-tight text-gray-900">
+          <h2 className="type-page-title text-gray-900">
             {template.name}
           </h2>
           <Badge variant="neutral">{template.exam_type}</Badge>

@@ -15,16 +15,16 @@ export default function FormField({
   return (
     <label className={cn("block", className)}>
       {label && (
-        <span className="mb-1.5 block text-xs font-medium text-gray-700">
+        <span className="mb-field block type-label text-gray-700">
           {label}
           {required && <span className="text-danger"> *</span>}
         </span>
       )}
       {children}
       {error ? (
-        <span className="mt-1 block text-xs text-danger">{error}</span>
+        <span className="mt-1 block type-caption text-danger">{error}</span>
       ) : (
-        hint && <span className="mt-1 block text-xs text-gray-500">{hint}</span>
+        hint && <span className="mt-1 block type-caption text-gray-500">{hint}</span>
       )}
     </label>
   );

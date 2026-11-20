@@ -123,7 +123,7 @@ export default function TemplateLibrary({
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gray-500">
                   {template.exam_type}
                 </p>
-                <h3 className="mt-1 text-base font-semibold text-gray-900">
+                <h3 className="type-section-title mt-1 text-gray-900">
                   {template.name}
                 </h3>
               </div>

@@ -17,7 +17,7 @@ export default function ScannerDropzone({
     <>
       <div className="mb-4 flex items-start justify-between">
         <div>
-          <h3 className="text-sm font-semibold text-gray-900">Image Input</h3>
+          <h3 className="type-card-title text-gray-900">Image Input</h3>
           <p className="mt-0.5 text-xs text-gray-500">
             Select an exam above, then upload the paper here.
           </p>
@@ -98,7 +98,7 @@ export default function ScannerDropzone({
         ) : (
           <div className="w-full" onClick={(e) => e.stopPropagation()}>
             <div className="mb-3 flex items-center justify-between">
-              <h4 className="text-xs font-semibold text-gray-700">Preview</h4>
+              <h4 className="type-label font-semibold text-gray-700">Preview</h4>
               <button
                 type="button"
                 className="text-xs text-gray-400 hover:text-gray-700 hover:underline"

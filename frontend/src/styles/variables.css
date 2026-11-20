@@ -84,6 +84,46 @@
   --text-muted: var(--neutral-400);
   --text-inverse: var(--neutral-0);
 
+  /* ---------- Typography (Inter) ----------
+   * One scale, applied with the type-* utilities in index.css.
+   * Roles set size / line-height / weight / tracking only; pair them
+   * with a text color class.
+   */
+  --font-family-base:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+
+  --type-page-title-size: 1.25rem; /* 20px: one per page */
+  --type-page-title-leading: 1.75rem;
+  --type-page-title-weight: 600;
+  --type-page-title-tracking: -0.02em;
+
+  --type-section-title-size: 1rem; /* 16px: modal & major section headings */
+  --type-section-title-leading: 1.5rem;
+  --type-section-title-weight: 600;
+
+  --type-card-title-size: 0.875rem; /* 14px: card / panel headings */
+  --type-card-title-leading: 1.25rem;
+  --type-card-title-weight: 600;
+
+  --type-label-size: 0.75rem; /* 12px: form labels */
+  --type-label-leading: 1rem;
+  --type-label-weight: 500;
+
+  --type-body-size: 0.875rem; /* 14px: paragraphs, descriptions */
+  --type-body-leading: 1.25rem;
+
+  --type-caption-size: 0.75rem; /* 12px: hints, meta text */
+  --type-caption-leading: 1rem;
+
+  /* ---------- Spacing rhythm ---------- */
+  --space-page: 1.25rem; /* page padding, mobile */
+  --space-page-lg: 1.75rem; /* page padding, md and up */
+  --space-section: 1.25rem; /* between page sections */
+  --space-stack: 1rem; /* between form fields / stacked items */
+  --space-field: 0.375rem; /* label → control */
+  --space-title: 0.25rem; /* title → description */
+
   /* ---------- Geometry ---------- */
   --radius-sm: 4px;
   --radius-md: 6px;
