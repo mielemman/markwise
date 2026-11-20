@@ -195,7 +195,7 @@ export default function ItemAnalysis({ templateId }) {
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-sm font-semibold tabular-nums text-stone-800">
+                    <span className="text-sm font-semibold type-num text-stone-800">
                       Item {item.item_number}
                     </span>
                     <span
@@ -218,12 +218,12 @@ export default function ItemAnalysis({ templateId }) {
                     />
                   </div>
                   <span
-                    className={`w-11 text-right text-sm font-semibold tabular-nums ${level.text}`}
+                    className={`w-11 text-right text-sm font-semibold type-num ${level.text}`}
                   >
                     {item.correct_percentage}%
                   </span>
                 </div>
-                <p className="mt-1 type-caption tabular-nums text-stone-500">
+                <p className="mt-1 type-caption type-num text-stone-500">
                   {item.correct_count} correct ·{" "}
                   {analysis.summary.valid_scans - item.correct_count} wrong
                 </p>
@@ -276,7 +276,7 @@ export default function ItemAnalysis({ templateId }) {
                         : "hover:bg-stone-50"
                     }
                   >
-                    <td className="px-5 py-2.5 text-sm font-semibold tabular-nums text-stone-800">
+                    <td className="px-5 py-2.5 text-sm font-semibold type-num text-stone-800">
                       {item.item_number}
                     </td>
                     <td className="px-5 py-2.5">
@@ -284,10 +284,10 @@ export default function ItemAnalysis({ templateId }) {
                         {item.correct_answer}
                       </span>
                     </td>
-                    <td className="px-5 py-2.5 text-right text-sm tabular-nums text-stone-700">
+                    <td className="px-5 py-2.5 text-right text-sm type-num text-stone-700">
                       {item.correct_count}
                     </td>
-                    <td className="px-5 py-2.5 text-right text-sm tabular-nums text-stone-700">
+                    <td className="px-5 py-2.5 text-right text-sm type-num text-stone-700">
                       {analysis.summary.valid_scans - item.correct_count}
                     </td>
                     <td className="px-5 py-2.5">
@@ -302,7 +302,7 @@ export default function ItemAnalysis({ templateId }) {
                           />
                         </div>
                         <span
-                          className={`w-11 text-right text-sm font-semibold tabular-nums ${level.text}`}
+                          className={`w-11 text-right text-sm font-semibold type-num ${level.text}`}
                         >
                           {item.correct_percentage}%
                         </span>

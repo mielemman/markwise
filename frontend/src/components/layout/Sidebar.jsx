@@ -188,7 +188,7 @@ export default function Sidebar({
                   <span className="whitespace-nowrap text-[11px] text-stone-500">
                     Annotated Scans
                   </span>
-                  <span className="whitespace-nowrap text-[11px] font-medium text-stone-700">
+                  <span className="whitespace-nowrap type-num text-[11px] font-medium text-stone-700">
                     {usage.scans.current}{" "}
                     <span className="font-normal text-stone-400">
                       / {formatLimit(usage.scans.limit)}
@@ -207,7 +207,7 @@ export default function Sidebar({
                   <span className="whitespace-nowrap text-[11px] text-stone-500">
                     Grade Records
                   </span>
-                  <span className="whitespace-nowrap text-[11px] font-medium text-stone-700">
+                  <span className="whitespace-nowrap type-num text-[11px] font-medium text-stone-700">
                     {usage.records.current}{" "}
                     <span className="font-normal text-stone-400">
                       / {formatLimit(usage.records.limit)}

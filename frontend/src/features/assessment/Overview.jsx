@@ -148,7 +148,7 @@ export default function Overview({ templateId }) {
             <tbody className="divide-y divide-stone-100">
               {assessment.answer_key.map((answer, index) => (
                 <tr key={index} className="hover:bg-stone-50">
-                  <td className="px-4 py-2.5 text-xs font-medium text-stone-600">
+                  <td className="px-4 py-2.5 type-num text-xs text-stone-600">
                     {index + 1}
                   </td>
                   <td className="px-4 py-2.5 text-sm font-semibold text-stone-900">

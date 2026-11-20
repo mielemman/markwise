@@ -137,7 +137,7 @@ export default function SemesterGradebook({ classroomId }) {
                       <p className="text-sm font-medium text-stone-900">
                         {student.student_name}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-stone-500">
+                      <p className="mt-0.5 type-num text-xs text-stone-500">
                         {student.student_id}
                       </p>
                     </td>
@@ -148,7 +148,7 @@ export default function SemesterGradebook({ classroomId }) {
                         className="whitespace-nowrap px-3 py-3 md:px-5"
                       >
                         {student.assessments[assessment.id] ? (
-                          <p className="text-sm font-semibold text-stone-900">
+                          <p className="type-num text-sm font-semibold text-stone-900">
                             {student.assessments[assessment.id].score} /{" "}
                             {student.assessments[assessment.id].total_items}
                           </p>

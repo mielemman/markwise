@@ -456,7 +456,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                           <p className="truncate text-sm font-medium text-stone-900">
                             {student.name}
                           </p>
-                          <p className="mt-0.5 text-xs tabular-nums text-stone-500">
+                          <p className="mt-0.5 text-xs type-num text-stone-500">
                             {student.student_id || "No student ID"}
                           </p>
                         </div>
@@ -541,7 +541,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                         </>
                       ) : (
                         <>
-                          <td className="px-5 py-3 text-xs font-medium text-stone-600">
+                          <td className="px-5 py-3 type-num text-xs text-stone-600">
                             {student.student_id || "—"}
                           </td>
                           <td className="px-5 py-3 text-sm font-medium text-stone-900">

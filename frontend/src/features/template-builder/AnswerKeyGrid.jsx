@@ -149,7 +149,7 @@ export default function AnswerKeyGrid({
       >
         {answers.map((answer, index) => (
           <div key={index} className="flex items-center gap-2">
-            <span className="w-5 text-right text-xs font-semibold text-stone-600 max-md:w-7 max-md:text-sm">
+            <span className="w-5 text-right type-num text-xs font-semibold text-stone-600 max-md:w-7 max-md:text-sm">
               {index + 1}.
             </span>
 

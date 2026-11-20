@@ -446,7 +446,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                         <p className="truncate text-sm font-medium text-stone-900">
                           {scan.student_name}
                         </p>
-                        <p className="mt-0.5 text-xs tabular-nums text-stone-500">
+                        <p className="mt-0.5 text-xs type-num text-stone-500">
                           {scan.student_id || "—"}
                         </p>
                       </div>
@@ -522,7 +522,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                           : "hover:bg-stone-50"
                       }
                     >
-                      <td className="px-5 py-3 text-xs tabular-nums text-stone-500">
+                      <td className="px-5 py-3 text-xs type-num text-stone-500">
                         {scan.student_id || "—"}
                       </td>
                       <td className="px-5 py-3 text-sm font-medium text-stone-900">
@@ -625,7 +625,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="type-caption text-stone-500">Current score</p>
-                    <p className="mt-1 text-2xl font-semibold leading-none tabular-nums text-stone-900">
+                    <p className="mt-1 text-2xl font-semibold leading-none type-num text-stone-900">
                       {selectedScan.score !== null ? selectedScan.score : "—"}
                       <span className="ml-1 text-sm font-medium text-stone-400">
                         / {selectedScan.total_items}
@@ -646,7 +646,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                     {selectedScan.student_name}
                   </dd>
                   <dt className="text-stone-500">Student ID</dt>
-                  <dd className="font-medium tabular-nums text-stone-900">
+                  <dd className="font-medium type-num text-stone-900">
                     {selectedScan.student_id || "—"}
                   </dd>
                 </dl>
@@ -710,7 +710,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                 <div className="flex items-center gap-2">
                   <Input
                     aria-label="New score"
-                    className="w-20 text-center text-sm tabular-nums"
+                    className="w-20 text-center text-sm type-num"
                     type="number"
                     min="0"
                     max={selectedScan.total_items}
@@ -767,14 +767,14 @@ function ScoreIndicator({ score, total, bar = false, className = "" }) {
   if (bar) return <div className={className}>{track}</div>;
   return (
     <div className={`flex items-center gap-3 ${className}`}>
-      <span className="min-w-14 whitespace-nowrap text-sm font-semibold tabular-nums text-stone-900">
+      <span className="min-w-14 whitespace-nowrap text-sm font-semibold type-num text-stone-900">
         {score}
         <span className="font-normal text-stone-400"> / {total}</span>
       </span>
       <div className="w-20" aria-hidden="true">
         {track}
       </div>
-      <span className="w-9 text-right text-xs tabular-nums text-stone-500">
+      <span className="w-9 text-right text-xs type-num text-stone-500">
         {Math.round(pct)}%
       </span>
     </div>
