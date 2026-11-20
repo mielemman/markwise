@@ -18,7 +18,13 @@ import ScannerView from "../../features/scanner/ScannerView";
 import useAppStore from "../../store/useAppStore";
 import { templateApi } from "../../api/services/templateApi";
 import { getStorageUsage } from "../../api/services/storageApi";
-import { AlertTriangle, ArrowLeft, CheckCircle, XCircle } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CheckCircle,
+  Monitor,
+  XCircle,
+} from "lucide-react";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import Modal from "../../components/common/Modal";
@@ -48,6 +54,9 @@ export default function Workspace({
   const [examType, setExamType] = useState("Quiz");
 
   const [storageUsage, setStorageUsage] = useState(null);
+  // Below md the layout designer is hidden behind a notice until the user
+  // chooses to continue; it stays mounted either way.
+  const [showBuilderOnMobile, setShowBuilderOnMobile] = useState(false);
 
   const fetchUsage = async () => {
     try {
@@ -333,14 +342,14 @@ export default function Workspace({
           path="templates/builder"
           element={
             <div className="flex flex-col gap-5">
-              <div className="flex items-center justify-between bg-white p-4 rounded-lg border border-gray-200 shadow-sm mb-2">
-                <div className="flex items-center gap-6">
-                  <h2 className="type-section-title text-gray-900">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+                <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
+                  <h2 className="type-section-title min-w-0 break-words text-gray-900">
                     {draftTemplate?.name || "Untitled Assessment"}
                   </h2>
                   <div className="flex items-center gap-2 text-sm">
                     <span
-                      className={`flex items-center gap-1 ${wizardStep >= 1 ? "text-primary font-semibold" : "text-gray-400"}`}
+                      className={`flex items-center gap-1 whitespace-nowrap ${wizardStep >= 1 ? "text-primary font-semibold" : "text-gray-400"}`}
                     >
                       <div
                         className={`h-5 w-5 rounded-full flex items-center justify-center text-xs text-white ${wizardStep >= 1 ? "bg-primary" : "bg-gray-300"}`}
@@ -349,9 +358,9 @@ export default function Workspace({
                       </div>
                       Design Layout
                     </span>
-                    <div className="w-8 h-px bg-gray-300"></div>
+                    <div className="h-px w-4 shrink-0 bg-gray-300 sm:w-8"></div>
                     <span
-                      className={`flex items-center gap-1 ${wizardStep >= 2 ? "text-primary font-semibold" : "text-gray-400"}`}
+                      className={`flex items-center gap-1 whitespace-nowrap ${wizardStep >= 2 ? "text-primary font-semibold" : "text-gray-400"}`}
                     >
                       <div
                         className={`h-5 w-5 rounded-full flex items-center justify-center text-xs text-white ${wizardStep >= 2 ? "bg-primary" : "bg-gray-300"}`}
@@ -364,7 +373,7 @@ export default function Workspace({
                 </div>
 
                 <button
-                  className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 transition-colors hover:text-danger"
+                  className="-mx-2 inline-flex h-10 items-center gap-1 rounded px-2 text-xs font-medium text-gray-500 transition-colors hover:text-danger md:mx-0 md:h-auto md:px-0"
                   onClick={handleCancelWizard}
                   disabled={isSaving}
                 >
@@ -372,9 +381,48 @@ export default function Workspace({
                 </button>
               </div>
 
+              {wizardStep === 1 && !showBuilderOnMobile && (
+                <div className="rounded-lg border border-gray-200 bg-white p-5 text-center shadow-sm md:hidden">
+                  <div className="mx-auto mb-3 grid h-11 w-11 place-items-center rounded-full bg-primary-subtle text-primary">
+                    <Monitor size={20} aria-hidden="true" />
+                  </div>
+                  <h3 className="type-card-title text-gray-900">
+                    Template design works best on a larger screen
+                  </h3>
+                  <p className="mx-auto mt-1 max-w-sm type-caption text-gray-500">
+                    Open Markwise on a laptop or a tablet in landscape to lay
+                    out answer sheets. Printing, grading and results work fine
+                    on your phone.
+                  </p>
+                  <div className="mt-4 flex flex-col gap-2">
+                    <PrimaryButton onClick={handleCancelWizard}>
+                      <ArrowLeft size={14} aria-hidden="true" /> Back to
+                      assessments
+                    </PrimaryButton>
+                    <SecondaryButton onClick={() => setShowBuilderOnMobile(true)}>
+                      Continue anyway
+                    </SecondaryButton>
+                  </div>
+                </div>
+              )}
+
               <div className={isSaving ? "opacity-50 pointer-events-none" : ""}>
                 {wizardStep === 1 ? (
-                  <TemplateBuilder onSave={handleSaveBlueprint} />
+                  // Wrapper only: below md the builder keeps its desktop
+                  // size and scrolls sideways instead of being squashed.
+                  <div
+                    className={
+                      showBuilderOnMobile
+                        ? "max-md:-mx-page max-md:overflow-x-auto max-md:px-page"
+                        : // Collapsed, not display:none, so the builder's
+                          // collision check still measures real positions.
+                          "max-md:invisible max-md:h-0 max-md:overflow-hidden"
+                    }
+                  >
+                    <div className="max-md:min-w-max">
+                      <TemplateBuilder onSave={handleSaveBlueprint} />
+                    </div>
+                  </div>
                 ) : (
                   <div className="max-w-3xl mx-auto mt-8">
                     <div className="mb-4 text-center">
