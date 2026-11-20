@@ -1,13 +1,36 @@
+import { useEffect, useRef } from "react";
+
 export default function Tabs({ items, value, onChange, className = "" }) {
+  const scrollerRef = useRef(null);
+
+  // On narrow screens the tab row scrolls sideways; keep the active tab
+  // in view (e.g. "Semester Gradebook" on a phone).
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    const active = scroller?.querySelector('[aria-current="page"]');
+    if (!scroller || !active) return;
+    const left = active.offsetLeft - scroller.offsetLeft;
+    const right = left + active.offsetWidth;
+    if (left < scroller.scrollLeft) {
+      scroller.scrollLeft = left - 16;
+    } else if (right > scroller.scrollLeft + scroller.clientWidth) {
+      scroller.scrollLeft = right - scroller.clientWidth + 16;
+    }
+  }, [value]);
+
   return (
-    <div className={`flex gap-5 overflow-x-auto ${className}`}>
+    <div
+      ref={scrollerRef}
+      className={`-mx-4 flex gap-5 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0 ${className}`}
+    >
       <div className="flex min-w-max gap-1">
         {items.map((item) => (
           <button
             key={item.id}
             type="button"
+            aria-current={value === item.id ? "page" : undefined}
             onClick={() => onChange(item.id)}
-            className={`relative px-2 py-3 text-xs font-medium transition-colors ${
+            className={`relative min-h-10 whitespace-nowrap px-2 py-3 text-xs font-medium transition-colors ${
               value === item.id
                 ? "text-primary"
                 : "text-gray-500 hover:text-gray-800"
