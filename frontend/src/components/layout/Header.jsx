@@ -181,7 +181,7 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
               <p className="mt-0.5 text-xs text-gray-500">
                 <Link
                   to={`/classrooms/${classroom.id}`}
-                  className="font-medium text-gray-600 hover:text-primary hover:underline"
+                  className="font-medium text-gray-600 hover:text-primary hover:underline max-md:-my-3 max-md:inline-block max-md:py-3"
                 >
                   {classroom.name}
                 </Link>
