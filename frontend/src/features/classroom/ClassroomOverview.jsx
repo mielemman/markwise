@@ -53,8 +53,10 @@ export default function ClassroomOverview({ classroom }) {
             </div>
             <button
               onClick={() => navigate(`/classrooms/${classroom.id}/templates`)}
-              className="..."
-            ></button>
+              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-primary hover:underline"
+            >
+              View all <ChevronRight size={14} aria-hidden="true" />
+            </button>
           </div>
 
           <div className="divide-y divide-gray-100">
