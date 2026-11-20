@@ -3,7 +3,7 @@ import StatCard, { StatStrip } from "../../components/common/StatCard";
 import Badge from "../../components/common/Badge";
 import EmptyState from "../../components/common/EmptyState";
 import PrimaryButton from "../../components/common/PrimaryButton";
-import { CheckCircle2, ChevronRight, ClipboardList } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export default function ClassroomOverview({ classroom }) {
@@ -59,9 +59,6 @@ export default function ClassroomOverview({ classroom }) {
           <div className="divide-y divide-stone-100">
             {classroom.recent_assessments.length === 0 ? (
               <EmptyState
-                bare
-                icon={ClipboardList}
-                tone="primary"
                 title="No assessments yet"
                 description="Create an assessment to print answer sheets and start grading."
                 action={
@@ -123,9 +120,6 @@ export default function ClassroomOverview({ classroom }) {
 
           {reviewAssessments.length === 0 ? (
             <EmptyState
-              bare
-              icon={CheckCircle2}
-              tone="success"
               title="All caught up"
               description="No papers need manual review."
             />

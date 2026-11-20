@@ -6,7 +6,7 @@ import Card from "../../components/common/Card";
 import EmptyState from "../../components/common/EmptyState";
 import Select from "../../components/common/Select";
 import Badge from "../../components/common/Badge";
-import { BarChart3, Camera, Download } from "lucide-react";
+import { Camera, Download } from "lucide-react";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import StatCard, { StatStrip } from "../../components/common/StatCard";
 import PrimaryButton from "../../components/common/PrimaryButton";
@@ -70,9 +70,6 @@ export default function ItemAnalysis({ templateId }) {
     return (
       <Card padding="none">
         <EmptyState
-          bare
-          icon={BarChart3}
-          tone="primary"
           title="No item analysis yet"
           description="Grade at least one paper to see how each question performed."
           action={

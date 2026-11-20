@@ -12,7 +12,6 @@ import HiddenCanvas from "./components/HiddenCanvas";
 import { useConfirm } from "../../components/common/confirmContext";
 import {
   ChevronRight,
-  ClipboardList,
   ListChecks,
   Pencil,
   Plus,
@@ -106,8 +105,6 @@ export default function TemplateLibrary({
 
       {!templates || templates.length === 0 ? (
         <EmptyState
-          icon={ClipboardList}
-          tone="primary"
           title="No assessments yet"
           description="Design an answer sheet and set its key to start grading papers."
           action={

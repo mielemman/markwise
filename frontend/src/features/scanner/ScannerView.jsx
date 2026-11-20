@@ -11,7 +11,7 @@ import Button from "../../components/common/Button";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import Card from "../../components/common/Card";
 import Modal from "../../components/common/Modal";
-import { RefreshCw, XCircle } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { useConfirm } from "../../components/common/confirmContext";
 
 export default function ScannerView({
@@ -294,14 +294,11 @@ export default function ScannerView({
         <Card padding="none">
           <div className="p-4 sm:p-8">
             {quotaExceeded ? (
-              <div className="flex h-64 flex-col items-center justify-center rounded-card border-2 border-dashed border-danger-line bg-danger-subtle p-6 text-center transition-all">
-                <div className="mb-3 grid h-12 w-12 place-items-center rounded-full bg-danger-muted text-danger shadow-sm">
-                  <XCircle size={24} />
-                </div>
+              <div className="py-8">
                 <h3 className="type-card-title text-danger-strong">
                   Scan Limit Reached
                 </h3>
-                <p className="mt-1 max-w-[280px] text-xs font-medium text-danger-emphasis/80">
+                <p className="mt-1 max-w-prose type-body text-stone-600">
                   You have reached the maximum storage quota for scanned papers.
                   Delete old classrooms or scans to continue.
                 </p>

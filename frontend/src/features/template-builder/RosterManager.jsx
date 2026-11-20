@@ -19,7 +19,6 @@ import {
   Trash2,
   Upload,
   UserPlus,
-  Users,
 } from "lucide-react";
 import Select from "../../components/common/Select";
 import { useConfirm } from "../../components/common/confirmContext";
@@ -401,23 +400,15 @@ export default function RosterManager({ classroomId, onRosterChange }) {
         <div className="overflow-x-auto">
           {students.length === 0 ? (
             <EmptyState
-              bare
-              icon={Users}
-              tone="primary"
               title="No students yet"
               description="Import a CSV roster or add students one at a time."
               action={
-                <div className="flex flex-wrap justify-center gap-2">
-                  <PrimaryButton
-                    onClick={() => fileInputRef.current?.click()}
-                    disabled={isUploading}
-                  >
-                    <Upload size={14} aria-hidden="true" /> Upload CSV
-                  </PrimaryButton>
-                  <SecondaryButton onClick={() => setShowAddModal(true)}>
-                    <UserPlus size={14} aria-hidden="true" /> Add student
-                  </SecondaryButton>
-                </div>
+                <PrimaryButton
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={isUploading}
+                >
+                  <Upload size={14} aria-hidden="true" /> Upload CSV
+                </PrimaryButton>
               }
             />
           ) : (

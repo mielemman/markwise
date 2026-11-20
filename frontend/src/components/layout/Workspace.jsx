@@ -22,7 +22,6 @@ import {
   AlertTriangle,
   ArrowLeft,
   CheckCircle,
-  Monitor,
   XCircle,
 } from "lucide-react";
 import PrimaryButton from "../../components/common/PrimaryButton";
@@ -382,14 +381,11 @@ export default function Workspace({
               </div>
 
               {wizardStep === 1 && !showBuilderOnMobile && (
-                <div className="rounded-card border border-stone-200 bg-white p-5 text-center shadow-sm md:hidden">
-                  <div className="mx-auto mb-3 grid h-11 w-11 place-items-center rounded-full bg-primary-subtle text-primary">
-                    <Monitor size={20} aria-hidden="true" />
-                  </div>
+                <div className="py-2 md:hidden">
                   <h3 className="type-card-title text-stone-900">
                     Template design works best on a larger screen
                   </h3>
-                  <p className="mx-auto mt-1 max-w-sm type-caption text-stone-500">
+                  <p className="mt-1 max-w-prose type-body text-stone-500">
                     Open Markwise on a laptop or a tablet in landscape to lay
                     out answer sheets. Printing, grading and results work fine
                     on your phone.

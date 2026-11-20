@@ -5,7 +5,7 @@ import { downloadCSV } from "../../utils/csvExport";
 import Card from "../../components/common/Card";
 import EmptyState from "../../components/common/EmptyState";
 import SecondaryButton from "../../components/common/SecondaryButton";
-import { ClipboardList, Download, Users } from "lucide-react";
+import { Download } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import LoadingState from "../../components/common/LoadingState";
@@ -55,7 +55,6 @@ export default function SemesterGradebook({ classroomId }) {
   if (!classroomId) {
     return (
       <EmptyState
-        icon={ClipboardList}
         title="No classroom selected"
         description="Open a classroom to see its semester gradebook."
       />
@@ -84,8 +83,6 @@ export default function SemesterGradebook({ classroomId }) {
 
       {isEmpty ? (
         <EmptyState
-          icon={gradebook.records.length === 0 ? Users : ClipboardList}
-          tone="primary"
           title={
             gradebook.records.length === 0
               ? "No students yet"

@@ -8,7 +8,6 @@ import {
   Trash2,
   Users,
   ClipboardList,
-  School,
 } from "lucide-react";
 import Input from "../components/common/Input";
 import PrimaryButton from "../components/common/PrimaryButton";
@@ -140,7 +139,6 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
           (search ? (
             <EmptyState
               className="col-span-full"
-              icon={Search}
               title="No classrooms match your search"
               description={`Nothing matches "${search}". Try a class name or subject.`}
               action={
@@ -152,8 +150,6 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
           ) : (
             <EmptyState
               className="col-span-full"
-              icon={School}
-              tone="primary"
               title="No classrooms yet"
               description="Create a classroom to add students and start grading."
               action={

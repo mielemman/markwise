@@ -18,16 +18,13 @@ import PrimaryButton from "../../components/common/PrimaryButton";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import {
   AlertTriangle,
-  ClipboardList,
   Download,
   ImageMinus,
-  ImageOff,
   Loader2,
   Search,
   Trash2,
   UserCheck,
   UserPlus,
-  Users,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useConfirm } from "../../components/common/confirmContext";
@@ -239,7 +236,6 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
   if (!classroomId)
     return (
       <EmptyState
-        icon={ClipboardList}
         title="No classroom selected"
         description="Open a classroom to see its gradebook."
       />
@@ -404,8 +400,6 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
             <LoadingState label="Loading gradebook..." />
           ) : scans.length === 0 ? (
             <EmptyState
-              bare
-              icon={Users}
               title="No students in this class yet"
               description="Add students to the roster so graded papers can be matched to them."
               action={
@@ -418,8 +412,6 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
             />
           ) : processedScans.length === 0 ? (
             <EmptyState
-              bare
-              icon={Search}
               title="No students match"
               description="Try a different name or ID, or clear the filters."
               action={
@@ -618,8 +610,6 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
               ) : (
                 <div className="p-10 flex items-center justify-center h-full">
                   <EmptyState
-                    bare
-                    icon={ImageOff}
                     title="No image available"
                     description="The image for this paper was deleted to save space. The grade is kept."
                   />

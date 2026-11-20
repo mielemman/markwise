@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { scannerApi } from "../../api/services/scannerApi";
 import Card from "../../components/common/Card";
 import { useNavigate } from "react-router-dom";
-import { Camera, Eye, KeyRound, ScanLine } from "lucide-react";
+import { Camera, Eye, KeyRound } from "lucide-react";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import LoadingState from "../../components/common/LoadingState";
@@ -116,9 +116,6 @@ export default function Overview({ templateId }) {
       {!hasScannedPapers && (
         <Card padding="none" className="mt-5">
           <EmptyState
-            bare
-            icon={ScanLine}
-            tone="primary"
             title="No graded papers yet"
             description="Upload photos of completed answer sheets to see scores here."
             action={
