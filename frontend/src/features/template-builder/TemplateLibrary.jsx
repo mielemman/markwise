@@ -4,7 +4,6 @@ import toast from "react-hot-toast";
 import useAppStore from "../../store/useAppStore";
 import { generatePDF } from "../../utils/pdfGenerator";
 import { templateApi } from "../../api/services/templateApi";
-import Card from "../../components/common/Card";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import Badge from "../../components/common/Badge";
 import ActionMenu from "../../components/common/ActionMenu";
@@ -13,6 +12,7 @@ import HiddenCanvas from "./components/HiddenCanvas";
 import { useConfirm } from "../../components/common/confirmContext";
 import {
   ChevronRight,
+  ClipboardList,
   ListChecks,
   Pencil,
   Plus,
@@ -105,18 +105,17 @@ export default function TemplateLibrary({
       </div>
 
       {!templates || templates.length === 0 ? (
-        <Card padding="none" className="p-10">
-          <EmptyState
-            icon=""
-            title="No Assessments Yet"
-            description="Create your first assessment to begin scanning papers."
-            action={
-              <PrimaryButton onClick={onStartCreate}>
-                Create Assessment
-              </PrimaryButton>
-            }
-          />
-        </Card>
+        <EmptyState
+          icon={ClipboardList}
+          tone="primary"
+          title="No assessments yet"
+          description="Design an answer sheet and set its key to start grading papers."
+          action={
+            <PrimaryButton onClick={onStartCreate}>
+              <Plus size={15} aria-hidden="true" /> New assessment
+            </PrimaryButton>
+          }
+        />
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {templates.map((template) => (
