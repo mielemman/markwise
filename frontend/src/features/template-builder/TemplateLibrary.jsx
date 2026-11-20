@@ -6,11 +6,19 @@ import { generatePDF } from "../../utils/pdfGenerator";
 import { templateApi } from "../../api/services/templateApi";
 import Card from "../../components/common/Card";
 import PrimaryButton from "../../components/common/PrimaryButton";
-import SecondaryButton from "../../components/common/SecondaryButton";
-import DangerButton from "../../components/common/DangerButton";
+import Badge from "../../components/common/Badge";
+import ActionMenu from "../../components/common/ActionMenu";
 import EmptyState from "../../components/common/EmptyState";
 import HiddenCanvas from "./components/HiddenCanvas";
 import { useConfirm } from "../../components/common/confirmContext";
+import {
+  ChevronRight,
+  ListChecks,
+  Pencil,
+  Plus,
+  Printer,
+  Trash2,
+} from "lucide-react";
 
 export default function TemplateLibrary({
   templates,
@@ -91,7 +99,9 @@ export default function TemplateLibrary({
             Manage your classroom assessments and templates.
           </p>
         </div>
-        <PrimaryButton onClick={onStartCreate}>+ New assessment</PrimaryButton>
+        <PrimaryButton onClick={onStartCreate}>
+          <Plus size={15} aria-hidden="true" /> New assessment
+        </PrimaryButton>
       </div>
 
       {!templates || templates.length === 0 ? (
@@ -112,65 +122,77 @@ export default function TemplateLibrary({
           {templates.map((template) => (
             <div
               key={template.id}
-              className={`flex min-h-64 cursor-pointer flex-col rounded-lg border bg-white p-5 transition ${
+              className={`flex min-h-44 cursor-pointer flex-col rounded-lg border bg-white p-5 transition ${
                 selectedTemplateId === template.id
                   ? "border-primary shadow-sm"
                   : "border-gray-200 hover:border-gray-300 hover:shadow-sm"
               }`}
               onClick={() => setSelectedTemplateId(template.id)}
             >
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-gray-500">
-                  {template.exam_type}
-                </p>
-                <h3 className="type-section-title mt-1 text-gray-900">
-                  {template.name}
-                </h3>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <Badge variant="neutral">{template.exam_type}</Badge>
+                  <h3 className="type-section-title mt-2 text-gray-900">
+                    {template.name}
+                  </h3>
+                </div>
+                <ActionMenu
+                  className="-mr-2 -mt-1"
+                  label={`Actions for ${template.name}`}
+                  items={[
+                    {
+                      label: "Edit layout",
+                      icon: Pencil,
+                      onSelect: () => onEdit(template),
+                    },
+                    {
+                      label:
+                        printingTemplate?.id === template.id
+                          ? "Printing..."
+                          : "Print sheets",
+                      icon: Printer,
+                      disabled: printingTemplate?.id === template.id,
+                      onSelect: () => setPrintingTemplate(template),
+                    },
+                    {
+                      label:
+                        isDeleting === template.id
+                          ? "Deleting..."
+                          : "Delete assessment",
+                      icon: Trash2,
+                      variant: "danger",
+                      disabled: isDeleting === template.id,
+                      onSelect: (e) => handleDelete(e, template.id),
+                    },
+                  ]}
+                />
               </div>
 
-              <div className="mt-4 grid grid-cols-2 gap-y-2 text-xs text-gray-500">
-                <p>ID: {template.id}</p>
-                <p>{template.num_items || 0} items</p>
-                <p>{template.num_choices || 0} choices</p>
+              <div className="mt-3 flex items-center gap-1.5 type-caption text-gray-500">
+                {template.answer_key?.length > 0 ? (
+                  <>
+                    <ListChecks
+                      size={14}
+                      className="text-gray-400"
+                      aria-hidden="true"
+                    />
+                    {template.answer_key.length}{" "}
+                    {template.answer_key.length === 1 ? "question" : "questions"}
+                  </>
+                ) : (
+                  <Badge variant="warning">No answer key</Badge>
+                )}
               </div>
 
-              <div className="mt-auto flex flex-wrap items-center justify-end gap-2 pt-5">
+              <div className="mt-auto flex items-center justify-end pt-5">
                 <PrimaryButton
                   onClick={(e) => {
                     e.stopPropagation();
                     navigate(template.id.toString());
                   }}
                 >
-                  Open
+                  Open <ChevronRight size={14} aria-hidden="true" />
                 </PrimaryButton>
-
-                <SecondaryButton
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onEdit(template);
-                  }}
-                >
-                  Edit
-                </SecondaryButton>
-
-                <SecondaryButton
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setPrintingTemplate(template);
-                  }}
-                  disabled={printingTemplate?.id === template.id}
-                >
-                  {printingTemplate?.id === template.id
-                    ? "Printing..."
-                    : "Print"}
-                </SecondaryButton>
-
-                <DangerButton
-                  onClick={(e) => handleDelete(e, template.id)}
-                  disabled={isDeleting === template.id}
-                >
-                  {isDeleting === template.id ? "..." : "Delete"}
-                </DangerButton>
               </div>
             </div>
           ))}
