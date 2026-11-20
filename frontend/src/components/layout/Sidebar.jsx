@@ -47,9 +47,9 @@ export default function Sidebar({
   const formatLimit = (num) => (num >= 1000 ? `${num / 1000}k` : num);
 
   const getNavStyle = ({ isActive }) =>
-    `flex h-10 w-full items-center md:h-9 rounded-control text-xs font-medium transition-colors ${
+    `relative flex h-10 w-full items-center md:h-9 rounded-control text-xs font-medium transition-colors ${
       isActive
-        ? "bg-primary-subtle text-primary"
+        ? "bg-primary-subtle text-primary before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-primary"
         : "text-stone-600 hover:bg-stone-100 hover:text-stone-900"
     } ${sidebarOpen ? "gap-2.5 px-2.5" : "justify-center"}`;
 
@@ -137,8 +137,10 @@ export default function Sidebar({
                 return (
                   <div
                     key={cls.id}
-                    className={`group flex w-full items-center justify-between rounded-control px-2.5 py-1 text-left md:py-2 transition-colors ${
-                      isActiveClassroom ? "bg-stone-100" : "hover:bg-stone-50"
+                    className={`group relative flex w-full items-center justify-between rounded-control px-2.5 py-1 text-left md:py-2 transition-colors ${
+                      isActiveClassroom
+                        ? "bg-primary-subtle before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-primary"
+                        : "hover:bg-stone-50"
                     }`}
                   >
                     <Link
@@ -152,7 +154,7 @@ export default function Sidebar({
                       >
                         {cls.name}
                       </p>
-                      <p className="mt-0.5 truncate text-[10px] text-stone-400">
+                      <p className="mt-0.5 truncate text-[11px] text-stone-500">
                         {cls.subject_name}
                       </p>
                     </Link>

@@ -1,5 +1,6 @@
 import { Link, useLocation, useNavigate, matchPath } from "react-router-dom";
-import { CheckCircle2, ChevronRight, Menu } from "lucide-react";
+import { ChevronRight, Menu } from "lucide-react";
+import Logo from "../common/Logo";
 import Tabs from "../common/Tabs";
 import UserMenu from "../common/UserMenu";
 
@@ -100,15 +101,11 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
             aria-label="Markwise home"
             className="flex h-10 items-center gap-2 md:hidden"
           >
-            <span className="grid h-7 w-7 place-items-center rounded-control bg-primary text-white">
-              <CheckCircle2 size={15} aria-hidden="true" />
-            </span>
-            <span className="text-sm font-semibold tracking-[-0.02em] text-stone-900 sm:hidden">
-              Markwise
-            </span>
+            <Logo size={28} className="sm:hidden" />
+            <Logo size={28} showWordmark={false} className="max-sm:hidden" />
           </Link>
 
-          <div className="hidden items-center gap-1.5 text-xs text-black-400 sm:flex">
+          <div className="hidden items-center gap-1.5 text-xs text-stone-500 sm:flex">
             <Link to="/" className="hover:text-stone-700">
               Dashboard
             </Link>
