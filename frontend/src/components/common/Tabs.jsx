@@ -4,7 +4,7 @@ export default function Tabs({ items, value, onChange, className = "" }) {
   const scrollerRef = useRef(null);
 
   // On narrow screens the tab row scrolls sideways; keep the active tab
-  // in view (e.g. "Semester Gradebook" on a phone).
+  // in view (e.g. "Semester gradebook" on a phone).
   useEffect(() => {
     const scroller = scrollerRef.current;
     const active = scroller?.querySelector('[aria-current="page"]');

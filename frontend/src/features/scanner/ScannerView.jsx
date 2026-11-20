@@ -143,7 +143,7 @@ export default function ScannerView({
       setStatus({
         loading: true,
         error: false,
-        message: `Scanning ${i + 1} of ${scanQueue.length}...`,
+        message: `Grading ${i + 1} of ${scanQueue.length}…`,
       });
       try {
         const result = await scanSingleImage(file, activeTemplate);
@@ -180,7 +180,7 @@ export default function ScannerView({
         error: false,
         message: response.message,
       });
-      toast.success("Regrade successful!");
+      toast.success("Papers regraded.");
     } catch (err) {
       // Handled by global interceptor
     }
@@ -219,7 +219,7 @@ export default function ScannerView({
 
     setStatus({
       loading: true,
-      message: "Reading answer sheet...",
+      message: "Reading answer sheet…",
       error: false,
     });
 
@@ -256,7 +256,7 @@ export default function ScannerView({
       setStatus({
         loading: false,
         message: data
-          ? `Success! Scored ${data.score}/${data.total_items} for ${data.matched_student_name}`
+          ? `Scored ${data.score}/${data.total_items} for ${data.matched_student_name}.`
           : "Processing complete.",
         error: false,
       });
@@ -294,11 +294,11 @@ export default function ScannerView({
             {quotaExceeded ? (
               <div className="py-8">
                 <h3 className="type-card-title text-danger-strong">
-                  Scan Limit Reached
+                  Scan limit reached
                 </h3>
                 <p className="mt-1 max-w-prose type-body text-stone-600">
-                  You have reached the maximum storage quota for scanned papers.
-                  Delete old classrooms or scans to continue.
+                  Delete old paper images, records or classrooms to grade more
+                  papers.
                 </p>
               </div>
             ) : (
@@ -325,7 +325,7 @@ export default function ScannerView({
       {/* Pop-up Modal for Batch Summary & Success Prompt */}
       <Modal
         open={batchSession.total > 0}
-        title="Processing Complete"
+        title="Grading finished"
         onClose={resetScanner}
         width="600px"
       >
@@ -334,15 +334,14 @@ export default function ScannerView({
 
           <div className="border-t border-stone-200 pt-4">
             <h3 className="type-card-title text-stone-900">
-              Papers Saved Successfully
+              Results saved
             </h3>
             <p className="mt-1 max-w-prose type-body text-stone-600">
-              Your results have been logged in the gradebook and item analysis
-              has been updated.
+              Scores are in the gradebook, and item analysis is updated.
             </p>
             <div className="mt-5 flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
               <SecondaryButton onClick={resetScanner}>
-                Scan More Papers
+                Grade more papers
               </SecondaryButton>
               <PrimaryButton
                 onClick={() => {
@@ -350,7 +349,7 @@ export default function ScannerView({
                   navigate("../gradebook");
                 }}
               >
-                Go to Gradebook
+                Open gradebook
               </PrimaryButton>
             </div>
           </div>

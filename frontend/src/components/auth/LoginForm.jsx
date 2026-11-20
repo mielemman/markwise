@@ -103,7 +103,7 @@ export default function LoginForm() {
         disabled={isLoading}
         className="mt-2"
       >
-        {isLoading ? "Signing in..." : "Sign in"}
+        {isLoading ? "Signing in…" : "Sign in"}
       </PrimaryButton>
     </form>
   );

@@ -14,7 +14,7 @@ export default function TemplateSelector({
   return (
     <div className="mb-5">
       <div hidden>
-        <FormField label="Select Exam to Grade">
+        <FormField label="Assessment">
           <Select
             value={selectedTemplateId}
             onChange={(e) => setSelectedTemplateId(e.target.value)}

@@ -18,7 +18,7 @@ export default function Settings() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const handleChangePassword = async () => {
     if (!currentPassword || !newPassword || !confirmPassword) {
-      return toast.error("Please complete all password fields.");
+      return toast.error("Fill in all three password fields.");
     }
 
     if (newPassword !== confirmPassword) {
@@ -28,7 +28,7 @@ export default function Settings() {
     try {
       await changePassword(currentPassword, newPassword);
 
-      toast.success("Password updated successfully.");
+      toast.success("Password updated.");
 
       setCurrentPassword("");
       setNewPassword("");
@@ -41,13 +41,13 @@ export default function Settings() {
   return (
     <div className="mx-auto max-w-3xl space-y-section px-page pb-12 pt-6 md:px-page-lg md:pt-8">
       <div>
-        <h1 className="type-page-title text-stone-900">Workspace Settings</h1>
+        <h1 className="type-page-title text-stone-900">Settings</h1>
         <p className="mt-title type-body text-stone-500">
-          Manage your account profile and application preferences.
+          Your account and password.
         </p>
       </div>
 
-      <Section title="Profile Details">
+      <Section title="Profile">
         <dl className="max-w-md divide-y divide-stone-200">
           <div className="grid grid-cols-[6rem_1fr] gap-3 py-2.5 sm:grid-cols-[8rem_1fr]">
             <dt className="type-label text-stone-500">Username</dt>
@@ -66,11 +66,11 @@ export default function Settings() {
           Profile details can't be edited here.
         </p>
       </Section>
-      <Section title="Security">
+      <Section title="Password">
         <div className="max-w-md space-y-4 pt-4">
           <label className="block">
             <span className="mb-field block type-label text-stone-700">
-              Current Password
+              Current password
             </span>
 
             <div className="relative">
@@ -96,7 +96,7 @@ export default function Settings() {
 
           <label className="block">
             <span className="mb-field block type-label text-stone-700">
-              New Password
+              New password
             </span>
 
             <div className="relative">
@@ -120,7 +120,7 @@ export default function Settings() {
 
           <label className="block">
             <span className="mb-field block type-label text-stone-700">
-              Confirm New Password
+              Confirm new password
             </span>
 
             <div className="relative">
@@ -145,7 +145,7 @@ export default function Settings() {
           </label>
 
           <PrimaryButton onClick={handleChangePassword}>
-            Update Password
+            Update password
           </PrimaryButton>
         </div>
       </Section>

@@ -31,11 +31,8 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <h1 className="type-page-title text-stone-900">
-            Your classrooms
+            Classrooms
           </h1>
-          <p className="mt-title type-body text-stone-500">
-            Choose a class to manage assessment activity and results.
-          </p>
         </div>
 
         <PrimaryButton onClick={() => navigate("/classrooms/new")}>
@@ -52,7 +49,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search classrooms, codes, or subjects"
+            placeholder="Search by class name or subject"
             className="pl-8"
           />
         </div>
@@ -140,7 +137,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
             <EmptyState
               className="col-span-full"
               title="No classrooms match your search"
-              description={`Nothing matches "${search}". Try a class name or subject.`}
+              description={`Nothing matches "${search}".`}
               action={
                 <SecondaryButton onClick={() => setSearch("")}>
                   Clear search

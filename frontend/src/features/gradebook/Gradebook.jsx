@@ -80,7 +80,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
     const confirmed = await confirm({
       title: "Delete record",
       message:
-        "Delete this record permanently? The grade and image will be lost.",
+        "The grade and the paper image are deleted. This can't be undone.",
       confirmLabel: "Delete record",
       variant: "danger",
     });
@@ -119,7 +119,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
     const confirmed = await confirm({
       title: "Delete all paper images",
       message:
-        "Are you sure? This will delete all paper images to free up space. Grades will NOT be affected.",
+        "Every paper image in this assessment is deleted to free space. Grades are kept.",
       confirmLabel: "Delete images",
       variant: "danger",
     });
@@ -146,7 +146,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
     const confirmed = await confirm({
       title: "Delete all records",
       message:
-        "WARNING: This will wipe out EVERY grade and image in this assessment. This cannot be undone.",
+        "Every grade and paper image in this assessment is deleted. This can't be undone.",
       confirmLabel: "Delete everything",
       variant: "danger",
     });
@@ -215,7 +215,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
         ),
       );
       setSelectedScan((prev) => ({ ...prev, score: Number(newScore) }));
-      toast.success("Score updated successfully!");
+      toast.success("Score updated.");
     } catch (error) {
     } finally {
       setIsUpdating(false);
@@ -397,7 +397,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
 
         <div className="overflow-x-auto border-t border-stone-200">
           {loading ? (
-            <LoadingState label="Loading gradebook..." />
+            <LoadingState label="Loading gradebook…" />
           ) : scans.length === 0 ? (
             <EmptyState
               title="No students in this class yet"
@@ -406,7 +406,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                 <PrimaryButton
                   onClick={() => navigate(`/classrooms/${classroomId}/roster`)}
                 >
-                  <UserPlus size={14} aria-hidden="true" /> Go to roster
+                  <UserPlus size={14} aria-hidden="true" /> Open roster
                 </PrimaryButton>
               }
             />

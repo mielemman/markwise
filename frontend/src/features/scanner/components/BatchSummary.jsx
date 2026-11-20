@@ -8,11 +8,11 @@ export default function BatchSummary({ batchSession, overview }) {
   return (
     <div>
       <h3 className="type-card-title mb-1 text-stone-900">
-        Batch Scan Complete
+        Batch summary
       </h3>
 
       <p className="mb-5 text-xs text-stone-500">
-        Successfully processed{" "}
+        Processed{" "}
         <strong className="font-medium text-stone-700">
           {batchSession.total}
         </strong>{" "}
@@ -23,10 +23,10 @@ export default function BatchSummary({ batchSession, overview }) {
             <strong className="font-medium text-stone-700">
               {overview.progress.needs_review}
             </strong>{" "}
-            paper(s) require manual review.
+            paper(s) need review.
           </>
         ) : (
-          <> All papers were graded successfully.</>
+          <> All papers were graded.</>
         )}
       </p>
 
@@ -37,12 +37,12 @@ export default function BatchSummary({ batchSession, overview }) {
             {overview.progress.total_students}
           </dd>
 
-          <dt><StatusDot tone="success">Successfully Graded</StatusDot></dt>
+          <dt><StatusDot tone="success">Graded</StatusDot></dt>
           <dd className="type-num font-medium text-stone-900">
             {overview.progress.scanned_students}
           </dd>
 
-          <dt><StatusDot tone="warning">Needs Review</StatusDot></dt>
+          <dt><StatusDot tone="warning">Needs review</StatusDot></dt>
           <dd className="type-num font-medium text-stone-900">
             {overview.progress.needs_review}
           </dd>
@@ -62,7 +62,7 @@ export default function BatchSummary({ batchSession, overview }) {
       <p className="mt-4">
         <StatusDot tone={batchSession.failed === 0 ? "success" : "warning"}>
           {batchSession.failed === 0
-            ? "Batch completed successfully."
+            ? "No papers failed."
             : `${batchSession.failed} paper(s) need attention.`}
         </StatusDot>
       </p>

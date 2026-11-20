@@ -63,7 +63,7 @@ export default function ItemAnalysis({ templateId }) {
   };
 
   if (!analysis) {
-    return <LoadingState label="Analyzing assessment statistics..." />;
+    return <LoadingState label="Loading item analysis…" />;
   }
 
   if (analysis.summary.valid_scans === 0) {
@@ -131,12 +131,12 @@ export default function ItemAnalysis({ templateId }) {
         <StatCard
           title="Items"
           value={sortedItems.length}
-          subtitle="questions analyzed"
+          subtitle="in this assessment"
         />
         <StatCard
           title="Easy"
           value={highMasteryCount}
-          subtitle="90%+ answered correctly"
+          subtitle="90% or more correct"
         />
         <StatCard
           title="Difficult"
@@ -144,7 +144,7 @@ export default function ItemAnalysis({ templateId }) {
           subtitle="under 50% correct"
         />
         <StatCard
-          title="Avg. success"
+          title="Average correct"
           value={`${avgSuccess}%`}
           subtitle="across all items"
         />
@@ -152,7 +152,7 @@ export default function ItemAnalysis({ templateId }) {
 
       <Section
         className="pt-4"
-        title="Per-item results"
+        title="Results by item"
         description={
             <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
               {Object.values(DIFFICULTY).map((d) => (
@@ -174,7 +174,7 @@ export default function ItemAnalysis({ templateId }) {
             aria-label="Sort items"
           >
             <option value="item">Sort: Item number</option>
-            <option value="lowest">Sort: Lowest success first</option>
+            <option value="lowest">Sort: Lowest correct first</option>
           </Select>
         }
       >

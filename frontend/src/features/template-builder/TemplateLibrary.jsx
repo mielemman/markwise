@@ -64,10 +64,10 @@ export default function TemplateLibrary({
   const handleDelete = async (e, id) => {
     e.stopPropagation();
     const confirmed = await confirm({
-      title: "Delete this template?",
+      title: "Delete this assessment?",
       message:
-        "This will also delete:\n• Answer Key\n• Scan Results\n\nThis action cannot be undone.",
-      confirmLabel: "Delete template",
+        "Its answer key and scan results are deleted too. This can't be undone.",
+      confirmLabel: "Delete assessment",
       variant: "danger",
     });
 
@@ -95,7 +95,7 @@ export default function TemplateLibrary({
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <p className="mt-1 text-xs text-stone-500">
-            Manage your classroom assessments and templates.
+            Each assessment has its own answer sheet and key.
           </p>
         </div>
         <PrimaryButton onClick={onStartCreate}>

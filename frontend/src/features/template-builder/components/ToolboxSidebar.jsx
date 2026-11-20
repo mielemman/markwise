@@ -61,7 +61,7 @@ export default function ToolboxSidebar({
         onClick={() => setIsPreviewMode(!isPreviewMode)}
         className={`rounded-control border p-2 text-xs font-medium transition-colors ${isPreviewMode ? "bg-primary text-white border-primary" : "border-stone-200 bg-white hover:bg-stone-50"}`}
       >
-        {isPreviewMode ? "Exit Preview" : "Print Preview"}
+        {isPreviewMode ? "Exit preview" : "Print preview"}
       </button>
 
       <Select
@@ -81,25 +81,25 @@ export default function ToolboxSidebar({
         onClick={() => addElement("header_block")}
         className="rounded-control border border-stone-200 bg-white p-2 text-xs font-medium hover:bg-stone-50"
       >
-        + Student Info Header
+        + Student info header
       </button>
       <button
         onClick={() => addElement("text_field")}
         className="rounded-control border border-stone-200 bg-white p-2 text-xs hover:bg-stone-50"
       >
-        + Custom Text
+        + Custom text
       </button>
       <button
         onClick={() => addElement("id_grid")}
         className="rounded-control border border-stone-200 bg-white p-2 text-xs hover:bg-stone-50"
       >
-        + Student ID Grid
+        + Student ID grid
       </button>
       <button
         onClick={() => addElement("question_block")}
         className="rounded-control border border-stone-200 bg-white p-2 text-xs hover:bg-stone-50"
       >
-        + Question Block
+        + Question block
       </button>
 
       <div className="mt-auto flex flex-col gap-2 pt-4">
@@ -109,7 +109,7 @@ export default function ToolboxSidebar({
             onSave({ layout: { ...layout, type: paperType }, elements })
           }
         >
-          Next: Answer Key
+          Next: answer key
         </PrimaryButton>
       </div>
     </Card>

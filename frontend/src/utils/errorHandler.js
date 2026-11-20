@@ -9,7 +9,7 @@ export const handleAuthError = (err) => {
     case 404:
       return "User not found.";
     case 429:
-      return "Too many attempts. Please wait one minute.";
+      return "Too many attempts. Wait a minute and try again.";
     default:
       return err.response.data?.message || "An unexpected error occurred.";
   }

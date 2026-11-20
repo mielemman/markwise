@@ -42,12 +42,12 @@ export default function AnswerKeyGrid({
 
     if (missingItems.length > 0) {
       toast.error(
-        `Please answer the following item(s):\n\n${missingItems.join(", ")}`,
+        `Choose an answer for item(s):\n\n${missingItems.join(", ")}`,
       );
       return;
     }
 
-    setStatus({ loading: true, message: "Saving answer key...", error: false });
+    setStatus({ loading: true, message: "Saving answer key…", error: false });
 
     try {
       const { data: response } = await api.put(
@@ -72,7 +72,7 @@ export default function AnswerKeyGrid({
       await refreshClassroom();
       setStatus({
         loading: false,
-        message: "Answer Key saved successfully!",
+        message: "Answer key saved.",
         error: false,
       });
 
@@ -105,11 +105,11 @@ export default function AnswerKeyGrid({
               onClick={onBack}
               className="-ml-1 mb-1 flex h-10 items-center gap-1 px-1 text-xs font-medium text-stone-500 transition-colors hover:text-stone-800 md:mb-2 md:ml-0 md:h-auto md:px-0"
             >
-              ← Back to Layout Editor
+              ← Back to layout
             </button>
           )}
           <h3 className="type-card-title text-stone-900">
-            Answer Key Manager
+            Answer key
           </h3>
           <p className="mt-0.5 text-xs text-stone-500">
             {template.num_items} items · {template.name}
@@ -120,7 +120,7 @@ export default function AnswerKeyGrid({
           {status.loading
             ? "Saving..."
             : onComplete
-              ? "Finish & Save"
+              ? "Save and finish"
               : "Save key"}
         </PrimaryButton>
       </div>

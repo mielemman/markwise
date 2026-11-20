@@ -63,7 +63,7 @@ export default function UserMenu() {
             onClick={handleLogout}
             className="flex w-full items-center gap-2 px-3 py-3 text-left text-xs text-stone-700 hover:bg-stone-50 md:py-2"
           >
-            <LogOut size={14} /> Logout
+            <LogOut size={14} /> Log out
           </button>
         </div>
       )}

@@ -216,10 +216,10 @@ export default function RosterManager({ classroomId, onRosterChange }) {
 
   async function handleClearRoster() {
     const confirmed = await confirm({
-      title: "Delete the entire roster?",
-      message: `This will permanently remove all ${students.length} ${
-        students.length === 1 ? "student" : "students"
-      } from this classroom. This cannot be undone.`,
+      title: "Clear the roster?",
+      message: `All ${students.length} ${
+        students.length === 1 ? "student is" : "students are"
+      } removed from this classroom. This can't be undone.`,
       confirmLabel: "Clear roster",
       variant: "danger",
     });
@@ -400,7 +400,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
           {students.length === 0 ? (
             <EmptyState
               title="No students yet"
-              description="Import a CSV roster or add students one at a time."
+              description="Upload a CSV with student IDs and names, or use Add student above."
               action={
                 <PrimaryButton
                   onClick={() => fileInputRef.current?.click()}

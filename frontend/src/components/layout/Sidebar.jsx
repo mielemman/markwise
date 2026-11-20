@@ -55,7 +55,7 @@ export default function Sidebar({
 
   // Tooltip message for storage maintenance
   const storageTooltipMessage =
-    "To stay within storage limits, please regularly delete old image scans. Your grade records use minimal space and can be safely kept.";
+    "Paper images count toward your storage limit. Delete old ones from an assessment's gradebook; grades are kept.";
 
   return (
     <aside
@@ -128,7 +128,7 @@ export default function Sidebar({
         {sidebarOpen && (
           <div className="mx-3 mt-1 border-t border-stone-100 pt-4">
             <p className="px-2.5 text-xs text-stone-500">
-              Active classes
+              Classes
             </p>
             <div className="mt-2 space-y-0.5 px-1">
               {activeClassrooms.map((cls) => {
@@ -166,7 +166,7 @@ export default function Sidebar({
                         e.preventDefault();
                         handleDeleteClassroom(cls.id);
                       }}
-                      title="Delete Classroom"
+                      title="Delete classroom"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -182,13 +182,13 @@ export default function Sidebar({
         {sidebarOpen ? (
           <div className="space-y-3 cursor-help" title={storageTooltipMessage}>
             <p className="px-0.5 text-xs text-stone-500">
-              Storage usage
+              Storage
             </p>
             <div className="space-y-2.5 px-0.5">
               <div>
                 <div className="mb-1 flex items-center justify-between">
                   <span className="whitespace-nowrap text-[11px] text-stone-500">
-                    Annotated Scans
+                    Paper images
                   </span>
                   <span className="whitespace-nowrap type-num text-[11px] font-medium text-stone-700">
                     {usage.scans.current}{" "}
@@ -207,7 +207,7 @@ export default function Sidebar({
               <div>
                 <div className="mb-1 flex items-center justify-between">
                   <span className="whitespace-nowrap text-[11px] text-stone-500">
-                    Grade Records
+                    Grade records
                   </span>
                   <span className="whitespace-nowrap type-num text-[11px] font-medium text-stone-700">
                     {usage.records.current}{" "}
@@ -228,7 +228,7 @@ export default function Sidebar({
         ) : (
           <div
             className="flex justify-center cursor-help"
-            title={`Storage usage:\n${storageTooltipMessage}`}
+            title={`Storage:\n${storageTooltipMessage}`}
           >
             <div className="grid h-7 w-7 place-items-center rounded-control bg-stone-50 text-stone-400">
               <Database size={14} />

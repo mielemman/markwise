@@ -114,7 +114,7 @@ export default function Login() {
                     : "text-stone-400 hover:text-stone-600"
                 }`}
               >
-                Create Account
+                Create account
               </button>
             </div>
 

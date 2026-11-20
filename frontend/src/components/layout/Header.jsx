@@ -57,14 +57,14 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
     { id: "overview", label: "Overview" },
     { id: "templates", label: "Assessments" },
     { id: "roster", label: "Roster" },
-    { id: "semester-gradebook", label: "Semester Gradebook" },
+    { id: "semester-gradebook", label: "Semester gradebook" },
   ];
 
   const assessmentTabs = [
     { id: "overview", label: "Overview" },
-    { id: "scanner", label: "Grade Papers" },
+    { id: "scanner", label: "Grade papers" },
     { id: "gradebook", label: "Gradebook" },
-    { id: "item-analysis", label: "Item Analysis" },
+    { id: "item-analysis", label: "Item analysis" },
   ];
 
   const showClassroomHeader = isClassroomView && classroom && !isBuilderView;
@@ -133,7 +133,7 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
                   <>
                     <ChevronRight size={12} />
                     <span className="max-w-48 truncate font-medium text-primary">
-                      Template Builder
+                      Answer sheet builder
                     </span>
                   </>
                 )}

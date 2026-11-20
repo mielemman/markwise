@@ -38,9 +38,8 @@ export default function ScannerDropzone({
         <div className="mb-3 flex items-center gap-2 rounded-control border border-danger-line bg-danger-subtle p-3 text-xs text-danger-emphasis">
           <AlertTriangle size={16} className="text-danger shrink-0" />
           <span>
-            <strong>Storage Limit Reached:</strong> You have hit your maximum
-            scan quota. Please bulk delete old images or records to continue
-            scanning.
+            <strong>Storage limit reached.</strong> Delete old paper images or
+            records in a gradebook to grade more papers.
           </span>
         </div>
       )}
@@ -96,10 +95,10 @@ export default function ScannerDropzone({
           <>
             <AlertTriangle size={24} className="mb-2 text-danger" />
             <p className="text-sm font-semibold text-danger-strong">
-              Scanning disabled due to quota limits
+              Grading is off: storage limit reached
             </p>
             <p className="mt-1 text-xs text-danger">
-              Head over to the Gradebook tab to free up storage space.
+              Delete paper images in a gradebook to free space.
             </p>
           </>
         ) : !previewUrl ? (
@@ -138,7 +137,7 @@ export default function ScannerDropzone({
 
             <img
               src={previewUrl}
-              alt="Exam Preview"
+              alt="Answer sheet preview"
               className="mb-4 max-h-[60dvh] w-full rounded-control border border-stone-200 bg-white object-contain md:max-h-[300px]"
             />
 
@@ -150,7 +149,7 @@ export default function ScannerDropzone({
               }}
               disabled={status.loading}
             >
-              {status.loading ? "Processing..." : "Grade Test"}
+              {status.loading ? "Grading…" : "Grade papers"}
             </PrimaryButton>
           </div>
         )}

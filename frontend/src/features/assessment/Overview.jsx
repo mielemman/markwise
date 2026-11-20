@@ -28,7 +28,7 @@ export default function Overview({ templateId }) {
   }, [templateId]);
 
   if (!overview) {
-    return <LoadingState label="Loading assessment overview..." />;
+    return <LoadingState label="Loading assessment…" />;
   }
 
   const { assessment, progress, performance } = overview;
@@ -68,7 +68,7 @@ export default function Overview({ templateId }) {
           subtitle={`students · ${progress.completion_percentage ?? 0}% complete`}
         />
         <StatCard
-          title="Need review"
+          title="Needs review"
           value={progress.needs_review}
           subtitle={
             progress.needs_review === 1
@@ -98,7 +98,7 @@ export default function Overview({ templateId }) {
           onClick={() => setShowAnswerKey(true)}
           disabled={!assessment.answer_key?.length}
         >
-          <Eye size={14} aria-hidden="true" /> Preview key
+          <Eye size={14} aria-hidden="true" /> View key
         </SecondaryButton>
       </div>
 
@@ -116,7 +116,7 @@ export default function Overview({ templateId }) {
 
       <Modal
         open={showAnswerKey}
-        title="Answer Key"
+        title="Answer key"
         onClose={() => setShowAnswerKey(false)}
         width="500px"
       >

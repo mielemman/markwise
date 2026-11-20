@@ -61,7 +61,7 @@ export default function SemesterGradebook({ classroomId }) {
   }
 
   if (!gradebook) {
-    return <LoadingState label="Loading semester gradebook..." />;
+    return <LoadingState label="Loading semester gradebook…" />;
   }
 
   const isEmpty =
@@ -72,7 +72,7 @@ export default function SemesterGradebook({ classroomId }) {
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <p className="mt-1 text-xs text-stone-500">
-            Raw scores of all created assessments by class.
+            Raw scores for every assessment in this class.
           </p>
         </div>
         <SecondaryButton onClick={handleExport} disabled={isEmpty}>
@@ -103,8 +103,8 @@ export default function SemesterGradebook({ classroomId }) {
               }
             >
               {gradebook.records.length === 0
-                ? "Go to roster"
-                : "Go to Assessments"}
+                ? "Open roster"
+                : "Open assessments"}
             </PrimaryButton>
           }
         />

@@ -44,7 +44,7 @@ const SECTIONS = [
           <>
             In the <strong>Assessments</strong> tab, click{" "}
             <strong>New assessment</strong>, name it, choose a type (Quiz,
-            Exam, Midterm or Final) and click <strong>Open Builder</strong>.
+            Exam, Midterm or Final) and click <strong>Open builder</strong>.
           </>
         ),
       },
@@ -52,9 +52,9 @@ const SECTIONS = [
         title: "Build the layout",
         body: (
           <>
-            Add a <strong>Student ID Grid</strong> and one or more{" "}
-            <strong>Question Blocks</strong>, and drag them into place. When
-            you're done, click <strong>Next: Answer Key</strong>.
+            Add a <strong>Student ID grid</strong> and one or more{" "}
+            <strong>Question blocks</strong>, and drag them into place. When
+            you're done, click <strong>Next: answer key</strong>.
           </>
         ),
         warning: [
@@ -68,7 +68,7 @@ const SECTIONS = [
         body: (
           <>
             Click the correct bubble for each item, then{" "}
-            <strong>Finish &amp; Save</strong>. The assessment now appears on
+            <strong>Save and finish</strong>. The assessment now appears on
             the Assessments tab.
           </>
         ),
@@ -106,9 +106,9 @@ const SECTIONS = [
         title: "Upload and grade",
         body: (
           <>
-            Open the assessment and go to <strong>Grade Papers</strong>. Drop
+            Open the assessment and go to <strong>Grade papers</strong>. Drop
             in one photo or select several at once, then click{" "}
-            <strong>Grade Test</strong>. Markwise matches each paper to a
+            <strong>Grade papers</strong>. Markwise matches each paper to a
             student and scores it.
           </>
         ),
@@ -145,7 +145,7 @@ const SECTIONS = [
         title: "See which questions were hard",
         body: (
           <>
-            After at least one paper is graded, <strong>Item Analysis</strong>{" "}
+            After at least one paper is graded, <strong>Item analysis</strong>{" "}
             shows how often each question was answered correctly: Easy (90%+),
             Moderate, or Difficult (under 50%).
           </>
@@ -157,7 +157,7 @@ const SECTIONS = [
           <>
             In the Gradebook's <strong>⋯</strong> menu, choose{" "}
             <strong>Delete all paper images</strong>. Grades are kept. The
-            classroom's <strong>Semester Gradebook</strong> tab combines
+            classroom's <strong>Semester gradebook</strong> tab combines
             every assessment for the term.
           </>
         ),
@@ -170,10 +170,9 @@ export default function Help() {
   return (
     <div className="mx-auto max-w-3xl space-y-section p-page pb-12 md:p-page-lg">
       <div>
-        <h1 className="type-page-title text-stone-900">Help & quick start</h1>
+        <h1 className="type-page-title text-stone-900">Help</h1>
         <p className="mt-title type-body text-stone-500">
-          Everything you need to go from a new class to graded papers in
-          Markwise. Open a section to see the steps.
+          How to go from a new class to graded papers.
         </p>
       </div>
 

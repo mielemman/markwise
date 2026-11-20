@@ -109,7 +109,7 @@ export default function PropertiesPanel({
               {/* THE FIX: Font properties added to the Header Block */}
               <div className="border-t border-stone-100 pt-3 mt-1">
                 <label className="type-label">
-                  Font Family{" "}
+                  Font{" "}
                   <Select
                     value={selectedElement.fontFamily || "sans-serif"}
                     onChange={(e) =>
@@ -131,7 +131,7 @@ export default function PropertiesPanel({
                 </label>
                 <div className="grid grid-cols-2 gap-2 mt-2">
                   <label className="type-label">
-                    Font Size{" "}
+                    Size{" "}
                     <Select
                       value={selectedElement.fontSize || 12}
                       onChange={(e) =>
@@ -165,7 +165,7 @@ export default function PropertiesPanel({
           {selectedElement.type === "text_field" && (
             <>
               <label className="type-label">
-                Text Content{" "}
+                Text{" "}
                 <Input
                   value={selectedElement.text}
                   onChange={(e) =>
@@ -174,7 +174,7 @@ export default function PropertiesPanel({
                 />
               </label>
               <label className="type-label">
-                Font Family{" "}
+                Font{" "}
                 <Select
                   value={selectedElement.fontFamily || "sans-serif"}
                   onChange={(e) =>
@@ -189,7 +189,7 @@ export default function PropertiesPanel({
                 </Select>
               </label>
               <label className="type-label">
-                Font Size{" "}
+                Size{" "}
                 <Select
                   value={selectedElement.fontSize}
                   onChange={(e) =>
@@ -223,7 +223,7 @@ export default function PropertiesPanel({
             <>
               <div className="grid grid-cols-2 gap-2">
                 <label className="type-label">
-                  Start Q{" "}
+                  First item{" "}
                   <Input
                     type="number"
                     min="1"
@@ -238,7 +238,7 @@ export default function PropertiesPanel({
                   />
                 </label>
                 <label className="type-label">
-                  End Q{" "}
+                  Last item{" "}
                   <Input
                     type="number"
                     min="1"
@@ -286,7 +286,7 @@ export default function PropertiesPanel({
                 </label>
               </div>
               <label className="type-label mt-2">
-                Column Gap Spacing (0+){" "}
+                Column gap (px){" "}
                 <Input
                   type="number"
                   min="0"
@@ -301,7 +301,7 @@ export default function PropertiesPanel({
 
           {selectedElement.type === "id_grid" && (
             <label className="type-label">
-              ID Length (Digits){" "}
+              ID digits{" "}
               <Input
                 type="number"
                 min="2"
@@ -318,7 +318,7 @@ export default function PropertiesPanel({
             className="mt-4 text-xs font-medium text-danger hover:underline text-left w-fit"
             onClick={() => removeElement(selectedElement.id)}
           >
-            Remove Block (or press Delete)
+            Remove block (or press Delete)
           </button>
         </div>
       )}

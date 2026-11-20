@@ -13,17 +13,17 @@ export default function CreateClassroom({
       <div className="w-full max-w-md">
         <div className="mb-6 border-b border-stone-200 pb-4">
           <h2 className="type-page-title mb-title text-stone-900">
-            Create New Classroom
+            New classroom
           </h2>
           <p className="type-body text-stone-500">
-            Set up a new space to manage your students and assessments.
+            Add the class, then import its roster.
           </p>
         </div>
 
           <form onSubmit={handleCreateClass} className="flex flex-col gap-stack">
             <label className="block">
               <span className="mb-field block type-label text-stone-700">
-                Class Name <span className="text-danger">*</span>
+                Class name <span className="text-danger">*</span>
               </span>
               <Input
                 placeholder="e.g. Section A"
@@ -57,7 +57,7 @@ export default function CreateClassroom({
 
             <label className="block">
               <span className="mb-field block type-label text-stone-700">
-                Academic Term
+                Academic term
               </span>
               <Input
                 placeholder="e.g. AY 2026–2027"
@@ -72,7 +72,7 @@ export default function CreateClassroom({
             </label>
 
             <div className="flex gap-3 pt-2">
-              <PrimaryButton type="submit">Create</PrimaryButton>
+              <PrimaryButton type="submit">Create classroom</PrimaryButton>
               <SecondaryButton onClick={onCancel}>Cancel</SecondaryButton>
             </div>
           </form>

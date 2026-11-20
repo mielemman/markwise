@@ -22,28 +22,27 @@ export default function ClassroomOverview({ classroom }) {
           <StatCard
             title="Students"
             value={classroom.total_students}
-            subtitle={`${classroom.total_students} enrolled`}
+            subtitle="On the roster"
           />
           <StatCard
             title="Assessments"
             value={classroom.total_exams}
-            subtitle="Created"
+            subtitle="In this class"
           />
           <StatCard
-            title="Need Review"
+            title="Needs review"
             value={classroom.dashboard_stats.total_review_papers}
-            subtitle="Papers pending review"
+            subtitle="Papers to check"
           />
           <StatCard
-            title="Grade Completion"
+            title="Fully graded"
             value={`${classroom.dashboard_stats.completion_percentage}%`}
             subtitle={`${classroom.dashboard_stats.completed_assessments} of ${classroom.total_exams} assessments`}
           />
         </StatStrip>
 
         <Section
-          title="Assessment overview"
-          description="Recent assessment activity"
+          title="Assessments"
           actions={
             <button
               onClick={() => navigate(`/classrooms/${classroom.id}/templates`)}
@@ -63,7 +62,7 @@ export default function ClassroomOverview({ classroom }) {
                     navigate(`/classrooms/${classroom.id}/templates`)
                   }
                 >
-                  Go to Assessments
+                  Open assessments
                 </PrimaryButton>
               }
             />
@@ -114,14 +113,12 @@ export default function ClassroomOverview({ classroom }) {
 
       <aside>
         <Section
-          title="Needs attention"
-          description="Assessments requiring manual review"
-          as="h2"
+          title="Papers to review"
         >
           {reviewAssessments.length === 0 ? (
             <EmptyState
-              title="All caught up"
-              description="No papers need manual review."
+              title="Nothing to review"
+              description="No papers are waiting for a check."
             />
           ) : (
             <ul className="divide-y divide-stone-200">

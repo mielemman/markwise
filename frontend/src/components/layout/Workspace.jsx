@@ -84,7 +84,7 @@ export default function Workspace({
   if (!activeClassroom || activeClassroom.exams === undefined) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-stone-50">
-        <LoadingState label="Loading classroom..." />
+        <LoadingState label="Loading classroom…" />
       </div>
     );
   }
@@ -236,8 +236,8 @@ export default function Workspace({
           </div>
           <div className="flex-1">
             {storageUsage.percent_used >= 100
-              ? "Scan limit reached. You cannot process any more papers until you free up space."
-              : `You are approaching your scan limit (${storageUsage.percent_used}% used). Please free up space soon.`}
+              ? "Scan limit reached. Delete old paper images or records to grade more papers."
+              : `Scan storage is ${storageUsage.percent_used}% full. Delete old paper images to free space.`}
           </div>
         </div>
       )}
@@ -245,7 +245,7 @@ export default function Workspace({
       {/* EXAM SETTINGS POPUP MODAL */}
       <Modal
         open={showSettingsModal}
-        title="Assessment Settings"
+        title="New assessment"
         onClose={() => setShowSettingsModal(false)}
         showClose={false}
         width="448px"
@@ -255,19 +255,19 @@ export default function Workspace({
               Cancel
             </SecondaryButton>
             <PrimaryButton onClick={handleConfirmSettings}>
-              Open Builder
+              Open builder
             </PrimaryButton>
           </>
         }
       >
-        <FormField label="Assessment Name">
+        <FormField label="Name">
           <Input
             placeholder="e.g. Midterm Exam"
             value={examName}
             onChange={(e) => setExamName(e.target.value)}
           />
         </FormField>
-        <FormField label="Exam Type">
+        <FormField label="Type">
           <Select
             value={examType}
             onChange={(e) => setExamType(e.target.value)}
@@ -355,7 +355,7 @@ export default function Workspace({
                       >
                         1
                       </div>
-                      Design Layout
+                      Layout
                     </span>
                     <div className="h-px w-4 shrink-0 bg-stone-300 sm:w-8"></div>
                     <span
@@ -366,7 +366,7 @@ export default function Workspace({
                       >
                         2
                       </div>
-                      Answer Key
+                      Answer key
                     </span>
                   </div>
                 </div>
@@ -376,19 +376,18 @@ export default function Workspace({
                   onClick={handleCancelWizard}
                   disabled={isSaving}
                 >
-                  {wizardStep === 1 ? "Cancel & Exit" : "Cancel Setup"}
+                  Cancel
                 </button>
               </div>
 
               {wizardStep === 1 && !showBuilderOnMobile && (
                 <div className="py-2 md:hidden">
                   <h3 className="type-card-title text-stone-900">
-                    Template design works best on a larger screen
+                    Answer sheets are designed on a larger screen
                   </h3>
                   <p className="mt-1 max-w-prose type-body text-stone-500">
-                    Open Markwise on a laptop or a tablet in landscape to lay
-                    out answer sheets. Printing, grading and results work fine
-                    on your phone.
+                    Use a laptop, or a tablet in landscape, to lay out the
+                    sheet. Printing, grading and results work on your phone.
                   </p>
                   <div className="mt-4 flex flex-col gap-2">
                     <PrimaryButton onClick={handleCancelWizard}>
@@ -420,16 +419,7 @@ export default function Workspace({
                     </div>
                   </div>
                 ) : (
-                  <div className="max-w-3xl mx-auto mt-8">
-                    <div className="mb-4 text-center">
-                      <h3 className="type-page-title text-stone-900">
-                        Set Your Answer Key
-                      </h3>
-                      <p className="text-sm text-stone-500">
-                        Provide the correct answers so the scanner can grade
-                        automatically.
-                      </p>
-                    </div>
+                  <div className="max-w-3xl">
                     <AnswerKeyGrid
                       template={newlySavedTemplate}
                       refreshClassroom={refreshClassroom}

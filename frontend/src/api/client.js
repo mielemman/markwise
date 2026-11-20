@@ -46,7 +46,7 @@ api.interceptors.response.use(
         error.response.data?.detail || "An unexpected error occurred.";
       toast.error(message);
     } else {
-      toast.error("Network error. Please check your connection.");
+      toast.error("Network error. Check your connection.");
     }
 
     return Promise.reject(error);

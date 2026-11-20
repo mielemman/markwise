@@ -74,7 +74,7 @@ export default function RegisterForm({ setMode }) {
         school_name: "",
         department: "",
       });
-      toast.success("Account created. Please sign in.");
+      toast.success("Account created. Sign in to continue.");
       setMode("signin");
     } catch (err) {
       setApiError(handleAuthError(err));
@@ -109,7 +109,7 @@ export default function RegisterForm({ setMode }) {
 
       <div>
         <label className="mb-field block type-label text-stone-700">
-          Email Address
+          Email
         </label>
         <Input
           type="email"
@@ -159,7 +159,7 @@ export default function RegisterForm({ setMode }) {
 
       <div>
         <label className="mb-field block type-label text-stone-700">
-          Confirm Password
+          Confirm password
         </label>
         <Input
           type={showPass ? "text" : "password"}
@@ -184,7 +184,7 @@ export default function RegisterForm({ setMode }) {
         disabled={isLoading}
         className="mt-4"
       >
-        {isLoading ? "Creating account..." : "Create account"}
+        {isLoading ? "Creating account…" : "Create account"}
       </PrimaryButton>
     </form>
   );

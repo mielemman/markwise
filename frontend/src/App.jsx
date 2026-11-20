@@ -91,7 +91,7 @@ function AuthenticatedApp() {
       const data = await classroomApi.create(newClassData);
       addClassroom(data);
       setNewClassData({ name: "", subject_name: "", academic_term: "" });
-      toast.success("Classroom created successfully!");
+      toast.success("Classroom created.");
       navigate(`/classrooms/${data.id}`);
     } catch {
       // Error toast handled globally by Axios interceptor.
@@ -102,7 +102,7 @@ function AuthenticatedApp() {
     const confirmed = await confirm({
       title: "Delete this classroom?",
       message:
-        "This will permanently delete all assessments, scans, and students.",
+        "Its assessments, scans and students are deleted too. This can't be undone.",
       confirmLabel: "Delete classroom",
       variant: "danger",
     });
@@ -196,7 +196,7 @@ function AuthenticatedApp() {
 }
 
 function AppLoading() {
-  return <LoadingState fullScreen label="Loading your workspace…" />;
+  return <LoadingState fullScreen label="Loading…" />;
 }
 
 export default function App() {
