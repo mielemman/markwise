@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate, matchPath } from "react-router-dom";
 import { CheckCircle2, ChevronRight, Menu } from "lucide-react";
 import Tabs from "../common/Tabs";
 import UserMenu from "../common/UserMenu";
+import Badge from "../common/Badge";
 
 export default function Header({ sidebarOpen, setSidebarOpen, classroom }) {
   const location = useLocation();
@@ -141,14 +142,38 @@ export default function Header({ sidebarOpen, setSidebarOpen, classroom }) {
 
       {isClassroomView && classroom && !isBuilderView && (
         <div className="px-5 md:px-7">
-          <div className="mb-3 pt-4">
-            <h1 className="type-section-title text-gray-900">
-              {classroom.name}
-            </h1>
-            <p className="mt-0.5 text-xs text-gray-500">
-              {classroom.subject_name} · {classroom.academic_term}
-            </p>
-          </div>
+          {isAssessmentView && assessment ? (
+            <div className="mb-3 pt-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <h1 className="type-section-title text-gray-900">
+                  {assessment.name}
+                </h1>
+                {assessment.exam_type && (
+                  <Badge variant="neutral">{assessment.exam_type}</Badge>
+                )}
+              </div>
+              <p className="mt-0.5 text-xs text-gray-500">
+                <Link
+                  to={`/classrooms/${classroom.id}`}
+                  className="font-medium text-gray-600 hover:text-primary hover:underline"
+                >
+                  {classroom.name}
+                </Link>
+                {classroom.subject_name && ` · ${classroom.subject_name}`}
+              </p>
+            </div>
+          ) : (
+            <div className="mb-3 pt-4">
+              <h1 className="type-section-title text-gray-900">
+                {classroom.name}
+              </h1>
+              <p className="mt-0.5 text-xs text-gray-500">
+                {[classroom.subject_name, classroom.academic_term]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            </div>
+          )}
           <Tabs
             items={isAssessmentView ? assessmentTabs : classroomTabs}
             value={activeTab}

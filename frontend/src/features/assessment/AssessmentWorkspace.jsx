@@ -1,35 +1,18 @@
-import { Routes, Route, Navigate } from "react-router-dom"; // <-- ADDED
+import { Routes, Route, Navigate } from "react-router-dom";
 import ScannerView from "../scanner/ScannerView";
 import Gradebook from "../gradebook/Gradebook";
 import ItemAnalysis from "./ItemAnalysis";
 import Overview from "./Overview";
-import Badge from "../../components/common/Badge";
-import { ArrowLeft } from "lucide-react";
 
+// The assessment title, type badge and tabs live in the page Header;
+// the breadcrumb there links back to the classroom.
 export default function AssessmentWorkspace({
   classroom,
   template,
-  onBack,
   onQuotaChange,
 }) {
   return (
     <div className="mx-auto max-w-7xl space-y-section">
-      <div className="mb-4">
-        <button
-          onClick={onBack}
-          className="mb-3 inline-flex items-center gap-1 text-xs font-medium text-gray-500 transition-colors hover:text-primary"
-        >
-          <ArrowLeft size={14} /> Back to {classroom.name}
-        </button>
-
-        <div className="flex items-center gap-3">
-          <h2 className="type-page-title text-gray-900">
-            {template.name}
-          </h2>
-          <Badge variant="neutral">{template.exam_type}</Badge>
-        </div>
-      </div>
-
       <div>
         <Routes>
           <Route path="/" element={<Overview templateId={template.id} />} />
