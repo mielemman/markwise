@@ -31,10 +31,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
     <div className="mx-auto max-w-7xl space-y-section px-page pb-12 pt-6 md:px-page-lg md:pt-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
-            Academic workspace
-          </p>
-          <h1 className="type-page-title mt-title text-stone-900">
+          <h1 className="type-page-title text-stone-900">
             Your classrooms
           </h1>
           <p className="mt-title type-body text-stone-500">
@@ -77,7 +74,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
               <div className="flex items-start justify-between gap-3 px-5 pt-5">
                 <div className="min-w-0">
                   {c.code && (
-                    <p className="type-caption font-semibold uppercase tracking-[0.12em] text-primary">
+                    <p className="type-caption font-medium text-stone-500">
                       {c.code}
                     </p>
                   )}

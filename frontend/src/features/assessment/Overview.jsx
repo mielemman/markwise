@@ -142,10 +142,10 @@ export default function Overview({ templateId }) {
           <table className="w-full border-collapse text-left text-sm">
             <thead className="bg-stone-50/60">
               <tr>
-                <th className="border-b border-stone-100 px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-stone-500">
+                <th className="border-b border-stone-100 px-4 py-3 text-xs font-medium text-stone-500">
                   Item
                 </th>
-                <th className="border-b border-stone-100 px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-stone-500">
+                <th className="border-b border-stone-100 px-4 py-3 text-xs font-medium text-stone-500">
                   Answer
                 </th>
               </tr>

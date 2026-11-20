@@ -119,13 +119,13 @@ export default function SemesterGradebook({ classroomId }) {
             <table className="w-full min-w-max text-left md:min-w-[900px]">
               <thead className="border-b border-stone-100 bg-stone-50/60">
                 <tr>
-                  <th className="sticky left-0 z-10 bg-[color-mix(in_oklab,var(--color-stone-50)_60%,var(--color-white))] px-3 py-3 md:px-5 text-[11px] font-semibold uppercase tracking-wide text-stone-500 shadow-[1px_0_0_0_var(--border-light)]">
+                  <th className="sticky left-0 z-10 bg-[color-mix(in_oklab,var(--color-stone-50)_60%,var(--color-white))] px-3 py-3 md:px-5 text-xs font-medium text-stone-500 shadow-[1px_0_0_0_var(--border-light)]">
                     Student
                   </th>
                   {gradebook.assessments.map((assessment) => (
                     <th
                       key={assessment.id}
-                      className="max-w-40 px-3 py-3 md:max-w-none md:px-5 text-[11px] font-semibold uppercase tracking-wide text-stone-500"
+                      className="max-w-40 px-3 py-3 md:max-w-none md:px-5 text-xs font-medium text-stone-500"
                     >
                       {assessment.name}
                     </th>

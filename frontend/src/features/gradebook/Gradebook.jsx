@@ -509,7 +509,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                     {["Student ID", "Student", "Score", "Status"].map((h) => (
                       <th
                         key={h}
-                        className="border-b border-stone-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-stone-500"
+                        className="border-b border-stone-100 px-5 py-3 text-xs font-medium text-stone-500"
                       >
                         {h}
                       </th>

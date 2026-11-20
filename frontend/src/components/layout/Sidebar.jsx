@@ -127,7 +127,7 @@ export default function Sidebar({
 
         {sidebarOpen && (
           <div className="mx-3 mt-1 border-t border-stone-100 pt-4">
-            <p className="px-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-stone-400">
+            <p className="px-2.5 text-xs text-stone-500">
               Active classes
             </p>
             <div className="mt-2 space-y-0.5 px-1">
@@ -179,7 +179,7 @@ export default function Sidebar({
       <div className="mt-auto border-t border-stone-100 p-3">
         {sidebarOpen ? (
           <div className="space-y-3 cursor-help" title={storageTooltipMessage}>
-            <p className="px-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-stone-400">
+            <p className="px-0.5 text-xs text-stone-500">
               Storage usage
             </p>
             <div className="space-y-2.5 px-0.5">

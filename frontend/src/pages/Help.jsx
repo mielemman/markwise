@@ -204,7 +204,7 @@ export default function Help() {
                 <section.icon size={17} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block type-caption font-semibold uppercase tracking-wide text-stone-400">
+                <span className="block type-caption text-stone-500">
                   Step {index + 1}
                 </span>
                 <span className="block type-section-title text-stone-900">

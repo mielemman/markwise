@@ -493,13 +493,13 @@ export default function RosterManager({ classroomId, onRosterChange }) {
               <table className="hidden w-full min-w-[560px] text-left md:table">
                 <thead className="bg-stone-50/60">
                   <tr>
-                    <th className="border-b border-stone-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-stone-500">
+                    <th className="border-b border-stone-100 px-5 py-3 text-xs font-medium text-stone-500">
                       Student ID
                     </th>
-                    <th className="border-b border-stone-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-stone-500">
+                    <th className="border-b border-stone-100 px-5 py-3 text-xs font-medium text-stone-500">
                       Name
                     </th>
-                    <th className="border-b border-stone-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-stone-500 text-right">
+                    <th className="border-b border-stone-100 px-5 py-3 text-xs font-medium text-stone-500 text-right">
                       Actions
                     </th>
                   </tr>
