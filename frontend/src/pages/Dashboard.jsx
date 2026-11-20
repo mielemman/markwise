@@ -75,7 +75,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                     e.stopPropagation();
                     handleDeleteClassroom(c.id);
                   }}
-                  className="rounded p-1 text-gray-400 transition hover:bg-red-50 hover:text-red-600"
+                  className="rounded p-1 text-gray-400 transition hover:bg-danger-subtle hover:text-danger"
                   title="Delete Classroom"
                 >
                   <Trash2 size={14} />

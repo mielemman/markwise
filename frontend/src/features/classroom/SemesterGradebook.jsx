@@ -86,7 +86,7 @@ export default function SemesterGradebook({ classroomId }) {
           <table className="w-full min-w-[900px] text-left">
             <thead className="border-b border-gray-100 bg-gray-50/60">
               <tr>
-                <th className="sticky left-0 bg-gray-50/60 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500 shadow-[1px_0_0_0_#f3f4f6]">
+                <th className="sticky left-0 bg-gray-50/60 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500 shadow-[1px_0_0_0_var(--border-light)]">
                   Student
                 </th>
                 {gradebook.assessments.map((assessment) => (
@@ -103,7 +103,7 @@ export default function SemesterGradebook({ classroomId }) {
             <tbody className="divide-y divide-gray-100">
               {gradebook.records.map((student) => (
                 <tr key={student.student_id} className="hover:bg-gray-50">
-                  <td className="sticky left-0 bg-white px-5 py-3 shadow-[1px_0_0_0_#f3f4f6]">
+                  <td className="sticky left-0 bg-white px-5 py-3 shadow-[1px_0_0_0_var(--border-light)]">
                     <p className="text-sm font-medium text-gray-900">
                       {student.student_name}
                     </p>

@@ -42,7 +42,7 @@ export default function Sidebar({
   const getNavStyle = ({ isActive }) =>
     `flex h-9 w-full items-center rounded-md text-xs font-medium transition-colors ${
       isActive
-        ? "bg-red-50 text-primary"
+        ? "bg-primary-subtle text-primary"
         : "text-gray-600 hover:bg-gray-100 hover:text-gray-900"
     } ${sidebarOpen ? "gap-2.5 px-2.5" : "justify-center"}`;
 
@@ -135,7 +135,7 @@ export default function Sidebar({
                     </Link>
 
                     <button
-                      className="rounded p-1 text-gray-400 opacity-0 transition hover:bg-red-50 hover:text-red-600 group-hover:opacity-100"
+                      className="rounded p-1 text-gray-400 opacity-0 transition hover:bg-danger-subtle hover:text-danger group-hover:opacity-100"
                       onClick={(e) => {
                         e.preventDefault();
                         handleDeleteClassroom(cls.id);

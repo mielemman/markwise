@@ -1,9 +1,9 @@
 import { cn } from "../../lib/cn";
 
 const variants = {
-  primary: "bg-blue-50 text-blue-700 ring-blue-200",
-  success: "bg-green-50 text-green-700 ring-green-200",
-  warning: "bg-amber-50 text-amber-700 ring-amber-200",
+  primary: "bg-info-subtle text-info-emphasis ring-info-line",
+  success: "bg-success-subtle text-success-emphasis ring-success-line",
+  warning: "bg-warning-subtle text-warning-emphasis ring-warning-line",
   danger: "bg-red-50 text-primary ring-red-200",
   neutral: "bg-gray-100 text-gray-600 ring-gray-200",
 };

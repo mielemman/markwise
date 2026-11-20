@@ -15,10 +15,10 @@ const getPasswordStrength = (pass) => {
   if (/[0-9]/.test(pass)) score++;
   if (/[^A-Za-z0-9]/.test(pass)) score++;
 
-  if (score <= 2) return { label: "Weak", color: "bg-red-400", w: "w-1/4" };
-  if (score === 3) return { label: "Fair", color: "bg-yellow-400", w: "w-2/4" };
-  if (score === 4) return { label: "Good", color: "bg-blue-400", w: "w-3/4" };
-  return { label: "Strong", color: "bg-green-500", w: "w-full" };
+  if (score <= 2) return { label: "Weak", color: "bg-danger", w: "w-1/4" };
+  if (score === 3) return { label: "Fair", color: "bg-warning", w: "w-2/4" };
+  if (score === 4) return { label: "Good", color: "bg-info", w: "w-3/4" };
+  return { label: "Strong", color: "bg-success", w: "w-full" };
 };
 
 export default function RegisterForm({ setMode }) {
@@ -89,7 +89,7 @@ export default function RegisterForm({ setMode }) {
   return (
     <form onSubmit={onSubmit} className="space-y-4">
       {apiError && (
-        <div className="p-3 text-sm text-red-600 bg-red-50 rounded-lg">
+        <div className="p-3 text-sm text-danger bg-danger-subtle rounded-lg">
           {apiError}
         </div>
       )}
@@ -191,7 +191,7 @@ export default function RegisterForm({ setMode }) {
 
 const ReqItem = ({ met, text }) => (
   <div
-    className={`flex items-center gap-2 text-xs font-medium transition-colors ${met ? "text-green-600" : "text-gray-400"}`}
+    className={`flex items-center gap-2 text-xs font-medium transition-colors ${met ? "text-success" : "text-gray-400"}`}
   >
     {met ? <Check size={14} /> : <X size={14} />} {text}
   </div>

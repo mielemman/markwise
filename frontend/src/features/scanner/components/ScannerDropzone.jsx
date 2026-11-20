@@ -27,8 +27,8 @@ export default function ScannerDropzone({
 
       {/* NEW: Quota Exceeded Warning Banner */}
       {quotaExceeded && (
-        <div className="mb-3 flex items-center gap-2 rounded-md border border-red-200 bg-red-50 p-3 text-xs text-red-700">
-          <AlertTriangle size={16} className="text-red-600 shrink-0" />
+        <div className="mb-3 flex items-center gap-2 rounded-md border border-danger-line bg-danger-subtle p-3 text-xs text-danger-emphasis">
+          <AlertTriangle size={16} className="text-danger shrink-0" />
           <span>
             <strong>Storage Limit Reached:</strong> You have hit your maximum
             scan quota. Please bulk delete old images or records to continue
@@ -49,14 +49,14 @@ export default function ScannerDropzone({
         }}
         className={`flex min-h-[14rem] w-full flex-col items-center justify-center rounded-md border border-dashed px-5 text-center transition ${
           quotaExceeded
-            ? "border-red-300 bg-red-50/20 cursor-not-allowed opacity-75"
+            ? "border-danger-line bg-danger-subtle/20 cursor-not-allowed opacity-75"
             : dragActive
-              ? "border-primary/60 bg-red-50/50"
+              ? "border-primary/60 bg-primary-subtle/50"
               : "border-gray-300 bg-gray-50"
         } ${
           !quotaExceeded && selectedTemplateId
             ? !previewUrl
-              ? "cursor-pointer hover:border-primary/40 hover:bg-red-50/30"
+              ? "cursor-pointer hover:border-primary/40 hover:bg-primary-subtle/30"
               : ""
             : "pointer-events-none cursor-not-allowed opacity-50"
         }`}
@@ -73,11 +73,11 @@ export default function ScannerDropzone({
 
         {quotaExceeded ? (
           <>
-            <AlertTriangle size={24} className="mb-2 text-red-500" />
-            <p className="text-sm font-semibold text-red-800">
+            <AlertTriangle size={24} className="mb-2 text-danger" />
+            <p className="text-sm font-semibold text-danger-strong">
               Scanning disabled due to quota limits
             </p>
-            <p className="mt-1 text-xs text-red-600">
+            <p className="mt-1 text-xs text-danger">
               Head over to the Gradebook tab to free up storage space.
             </p>
           </>

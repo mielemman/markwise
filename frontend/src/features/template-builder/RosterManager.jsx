@@ -265,7 +265,7 @@ export default function RosterManager({ classroomId }) {
           <SecondaryButton
             onClick={handleClearRoster}
             disabled={students.length === 0}
-            className="border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+            className="border-danger-line text-danger hover:bg-danger-subtle hover:text-danger-emphasis"
           >
             Clear Roster
           </SecondaryButton>
@@ -405,7 +405,7 @@ export default function RosterManager({ classroomId }) {
                             </button>
                             <button
                               onClick={() => handleDelete(student.id)}
-                              className="text-xs font-medium text-red-600 hover:underline"
+                              className="text-xs font-medium text-danger hover:underline"
                             >
                               Remove
                             </button>

@@ -80,9 +80,9 @@ export default function Help() {
               In the Design Layout workspace, drag and drop your Question Blocks
               and Student ID Grids onto the canvas.
             </p>
-            <div className="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+            <div className="flex items-start gap-3 rounded-lg border border-warning-line bg-warning-subtle p-4 text-sm text-warning-strong">
               <AlertTriangle
-                className="mt-0.5 shrink-0 text-amber-600"
+                className="mt-0.5 shrink-0 text-warning"
                 size={18}
               />
               <div>
@@ -144,7 +144,7 @@ export default function Help() {
             </p>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="rounded border border-gray-100 bg-white p-4 shadow-sm">
-                <CheckCircle2 size={16} className="mb-2 text-green-600" />
+                <CheckCircle2 size={16} className="mb-2 text-success" />
                 <h4 className="text-xs font-bold text-gray-900">
                   Lighting & Surface
                 </h4>
@@ -155,7 +155,7 @@ export default function Help() {
                 </p>
               </div>
               <div className="rounded border border-gray-100 bg-white p-4 shadow-sm">
-                <CheckCircle2 size={16} className="mb-2 text-green-600" />
+                <CheckCircle2 size={16} className="mb-2 text-success" />
                 <h4 className="text-xs font-bold text-gray-900">
                   Alignment & Corners
                 </h4>

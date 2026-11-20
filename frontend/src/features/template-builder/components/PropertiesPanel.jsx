@@ -315,7 +315,7 @@ export default function PropertiesPanel({
           )}
 
           <button
-            className="mt-4 text-xs font-medium text-red-600 hover:underline text-left w-fit"
+            className="mt-4 text-xs font-medium text-danger hover:underline text-left w-fit"
             onClick={() => removeElement(selectedElement.id)}
           >
             Remove Block (or press Delete)

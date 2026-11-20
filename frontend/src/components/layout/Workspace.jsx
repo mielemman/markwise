@@ -204,15 +204,15 @@ export default function Workspace({
         <div
           className={`mb-5 flex items-center gap-3 rounded-lg border p-4 text-sm font-medium shadow-sm transition-all ${
             storageUsage.percent_used >= 100
-              ? "border-red-200 bg-red-50 text-red-800"
-              : "border-amber-200 bg-amber-50 text-amber-800"
+              ? "border-danger-line bg-danger-subtle text-danger-strong"
+              : "border-warning-line bg-warning-subtle text-warning-strong"
           }`}
         >
           <div className="shrink-0">
             {storageUsage.percent_used >= 100 ? (
-              <XCircle size={20} className="text-red-600" />
+              <XCircle size={20} className="text-danger" />
             ) : (
-              <AlertTriangle size={20} className="text-amber-600" />
+              <AlertTriangle size={20} className="text-warning" />
             )}
           </div>
           <div className="flex-1">

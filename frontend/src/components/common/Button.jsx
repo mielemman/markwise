@@ -3,13 +3,13 @@ import { cn } from "../../lib/cn";
 
 const variants = {
   primary:
-    "bg-primary text-white font-semibold hover:bg-[#a80d27] focus:ring-primary/30",
+    "bg-primary text-white font-semibold hover:bg-primary-hover focus:ring-primary/30",
   secondary:
     "border border-gray-200 bg-white text-gray-700 font-medium hover:bg-gray-50 focus:ring-gray-200",
   danger:
-    "bg-red-600 text-white font-semibold hover:bg-red-700 focus:ring-red-500/30",
+    "bg-danger text-white font-semibold hover:bg-danger-emphasis focus:ring-danger/30",
   warning:
-    "bg-amber-500 text-white font-semibold hover:bg-amber-600 focus:ring-amber-500/30",
+    "bg-warning text-white font-semibold hover:bg-warning-emphasis focus:ring-warning/30",
 };
 
 const sizes = {

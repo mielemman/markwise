@@ -16,14 +16,14 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             "bg-white text-gray-800 shadow-md rounded-lg border border-gray-100 px-4 py-3 text-sm",
           success: {
             iconTheme: {
-              primary: "#16a34a",
-              secondary: "#ffffff",
+              primary: "var(--success)",
+              secondary: "var(--text-inverse)",
             },
           },
           error: {
             iconTheme: {
-              primary: "#dc2626",
-              secondary: "#ffffff",
+              primary: "var(--danger)",
+              secondary: "var(--text-inverse)",
             },
           },
         }}

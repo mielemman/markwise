@@ -130,8 +130,8 @@ export default function AnswerKeyGrid({
         <div
           className={`mb-4 rounded-md px-3 py-2 text-xs font-medium ${
             status.error
-              ? "bg-red-50 text-red-600 border border-red-200"
-              : "bg-green-50 text-green-700 border border-green-200"
+              ? "bg-danger-subtle text-danger border border-danger-line"
+              : "bg-success-subtle text-success-emphasis border border-success-line"
           }`}
         >
           {status.message}
@@ -160,7 +160,7 @@ export default function AnswerKeyGrid({
                     onClick={() => handleBubbleClick(index, choice)}
                     className={`flex h-6 w-6 cursor-pointer items-center justify-center rounded border text-[10px] font-semibold transition-colors ${
                       isSelected
-                        ? "border-primary bg-red-50 text-primary"
+                        ? "border-primary bg-primary-subtle text-primary"
                         : "border-gray-200 bg-white text-gray-500 hover:border-primary/40 hover:bg-gray-50"
                     }`}
                   >

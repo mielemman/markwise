@@ -38,17 +38,17 @@ export default function BatchSummary({ batchSession, overview }) {
           </span>
 
           <span className="text-gray-500">Successfully Graded</span>
-          <span className="font-medium text-green-600">
+          <span className="font-medium text-success">
             {overview.progress.scanned_students}
           </span>
 
           <span className="text-gray-500">Needs Review</span>
-          <span className="font-medium text-amber-600">
+          <span className="font-medium text-warning">
             {overview.progress.needs_review}
           </span>
 
           <span className="text-gray-500">Missing</span>
-          <span className="font-medium text-red-600">
+          <span className="font-medium text-danger">
             {overview.progress.missing_students}
           </span>
 
@@ -61,7 +61,7 @@ export default function BatchSummary({ batchSession, overview }) {
 
       <div
         className={`mt-5 rounded bg-gray-50 px-3 py-2 text-xs font-semibold ${
-          batchSession.failed === 0 ? "text-green-700" : "text-amber-700"
+          batchSession.failed === 0 ? "text-success-emphasis" : "text-warning-emphasis"
         }`}
       >
         {batchSession.failed === 0

@@ -40,7 +40,7 @@ export default function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-5">
       {error && (
-        <div className="p-3 text-sm text-red-600 bg-red-50 rounded-lg">
+        <div className="p-3 text-sm text-danger bg-danger-subtle rounded-lg">
           {error}
         </div>
       )}

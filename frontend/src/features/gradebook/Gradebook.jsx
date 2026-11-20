@@ -249,7 +249,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
         </div>
         <div className="flex flex-wrap gap-2">
           <SecondaryButton onClick={() => setIsBulkDeleteModalOpen(true)}>
-            <Trash2 size={14} className="text-red-500" /> Bulk Delete
+            <Trash2 size={14} className="text-danger" /> Bulk Delete
           </SecondaryButton>
           <SecondaryButton onClick={handleExport}>
             <Download size={14} /> Export results
@@ -292,7 +292,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   onClick={() => setStatusFilter(f)}
                   className={`h-9 rounded-md px-3 text-xs font-medium transition ${
                     statusFilter === f
-                      ? "bg-red-50 text-primary"
+                      ? "bg-primary-subtle text-primary"
                       : "text-gray-500 hover:bg-gray-50"
                   }`}
                 >
@@ -338,7 +338,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                     key={scan.scan_id ?? scan.student_id}
                     className={
                       scan.status === "Needs Review"
-                        ? "bg-amber-50/40 hover:bg-amber-50/70"
+                        ? "bg-warning-subtle/40 hover:bg-warning-subtle/70"
                         : "hover:bg-gray-50"
                     }
                   >
@@ -374,7 +374,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                           <button
                             className={`text-xs font-semibold hover:underline ${
                               scan.status === "Needs Review"
-                                ? "text-amber-600"
+                                ? "text-warning"
                                 : "text-primary"
                             }`}
                             onClick={() => handleOpenReview(scan)}
@@ -384,14 +384,14 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
 
                           {scan.original_image_url && (
                             <button
-                              className="text-xs font-medium text-orange-500 hover:underline"
+                              className="text-xs font-medium text-warning hover:underline"
                               onClick={() => handleDeleteImage(scan.scan_id)}
                             >
                               Del. Image
                             </button>
                           )}
                           <button
-                            className="text-xs font-medium text-red-600 hover:underline"
+                            className="text-xs font-medium text-danger hover:underline"
                             onClick={() => handleDeleteRecord(scan.scan_id)}
                           >
                             Delete
@@ -443,14 +443,14 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
             <div className="flex flex-col gap-4">
               {/* Identity Resolution Card */}
               {selectedScan.status === "Needs Review" && (
-                <Card className="border border-amber-200 bg-amber-50">
+                <Card className="border border-warning-line bg-warning-subtle">
                   <div className="flex items-center gap-2 mb-2">
-                    <AlertTriangle size={16} className="text-amber-600" />
-                    <h3 className="text-sm font-bold text-amber-800">
+                    <AlertTriangle size={16} className="text-warning" />
+                    <h3 className="text-sm font-bold text-warning-strong">
                       Identity Conflict
                     </h3>
                   </div>
-                  <p className="text-xs text-amber-900/80 mb-4">
+                  <p className="text-xs text-warning-strong/80 mb-4">
                     The scanner couldn't verify this student, or the ID was a
                     duplicate. Check the handwritten name and select the correct
                     student below.
@@ -470,7 +470,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   </Select>
 
                   <PrimaryButton
-                    className="w-full bg-amber-600 hover:bg-amber-700 text-white"
+                    className="w-full bg-warning hover:bg-warning-emphasis text-white"
                     onClick={handleModalAssignStudent}
                     disabled={!selectedStudent || isUpdating}
                   >
@@ -541,14 +541,14 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
         width="500px"
       >
         <div className="space-y-4">
-          <div className="rounded-md border border-orange-200 bg-orange-50 p-4">
+          <div className="rounded-md border border-warning-line bg-warning-subtle p-4">
             <div className="flex items-start gap-3">
-              <ImageMinus className="mt-0.5 text-orange-600" size={18} />
+              <ImageMinus className="mt-0.5 text-warning" size={18} />
               <div>
-                <h3 className="text-sm font-semibold text-orange-800">
+                <h3 className="text-sm font-semibold text-warning-strong">
                   Delete All Images Only
                 </h3>
-                <p className="mt-1 text-xs text-orange-700 mb-3">
+                <p className="mt-1 text-xs text-warning-emphasis mb-3">
                   Instantly frees up your scan storage quota. Student records,
                   scores, and statistics will be perfectly preserved.
                 </p>
@@ -562,21 +562,21 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
             </div>
           </div>
 
-          <div className="rounded-md border border-red-200 bg-red-50 p-4">
+          <div className="rounded-md border border-danger-line bg-danger-subtle p-4">
             <div className="flex items-start gap-3">
-              <Trash2 className="mt-0.5 text-red-600" size={18} />
+              <Trash2 className="mt-0.5 text-danger" size={18} />
               <div>
-                <h3 className="text-sm font-semibold text-red-800">
+                <h3 className="text-sm font-semibold text-danger-strong">
                   Delete All Records
                 </h3>
-                <p className="mt-1 text-xs text-red-700 mb-3">
+                <p className="mt-1 text-xs text-danger-emphasis mb-3">
                   Wipes out all grades, images, and data for this specific
                   assessment. This action cannot be undone.
                 </p>
                 <button
                   onClick={handleBulkDeleteRecords}
                   disabled={isDeleting}
-                  className="rounded-md bg-red-600 px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-red-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 disabled:opacity-50"
+                  className="rounded-md bg-danger px-3 py-1.5 text-xs font-semibold text-white shadow-sm hover:bg-danger-emphasis focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-danger disabled:opacity-50"
                 >
                   {isDeleting ? "Processing..." : "Nuke Everything"}
                 </button>

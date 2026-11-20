@@ -283,14 +283,14 @@ export default function ScannerView({
         <Card padding="none">
           <div className="p-6 sm:p-8">
             {quotaExceeded ? (
-              <div className="flex h-64 flex-col items-center justify-center rounded-xl border-2 border-dashed border-red-200 bg-red-50 p-6 text-center transition-all">
-                <div className="mb-3 grid h-12 w-12 place-items-center rounded-full bg-red-100 text-red-600 shadow-sm">
+              <div className="flex h-64 flex-col items-center justify-center rounded-xl border-2 border-dashed border-danger-line bg-danger-subtle p-6 text-center transition-all">
+                <div className="mb-3 grid h-12 w-12 place-items-center rounded-full bg-danger-muted text-danger shadow-sm">
                   <XCircle size={24} />
                 </div>
-                <h3 className="text-sm font-bold text-red-900">
+                <h3 className="text-sm font-bold text-danger-strong">
                   Scan Limit Reached
                 </h3>
-                <p className="mt-1 max-w-[280px] text-xs font-medium text-red-700/80">
+                <p className="mt-1 max-w-[280px] text-xs font-medium text-danger-emphasis/80">
                   You have reached the maximum storage quota for scanned papers.
                   Delete old classrooms or scans to continue.
                 </p>
@@ -327,11 +327,11 @@ export default function ScannerView({
         <div className="space-y-6 pb-2 mt-2">
           <BatchSummary batchSession={batchSession} overview={overview} />
 
-          <div className="flex flex-col items-center justify-center rounded-lg border border-green-200 bg-green-50 p-6 text-center shadow-sm">
-            <h3 className="text-base font-semibold text-green-900">
+          <div className="flex flex-col items-center justify-center rounded-lg border border-success-line bg-success-subtle p-6 text-center shadow-sm">
+            <h3 className="text-base font-semibold text-success-strong">
               ✓ Papers Saved Successfully
             </h3>
-            <p className="mt-2 text-sm text-green-700 max-w-md">
+            <p className="mt-2 text-sm text-success-emphasis max-w-md">
               Your results have been logged in the gradebook and item analysis
               has been updated.
             </p>

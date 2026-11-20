@@ -3,9 +3,9 @@ import { cn } from "../../lib/cn";
 const accents = {
   neutral: "border-l-gray-200",
   primary: "border-l-primary",
-  success: "border-l-green-500",
-  warning: "border-l-amber-500",
-  danger: "border-l-red-500",
+  success: "border-l-success",
+  warning: "border-l-warning",
+  danger: "border-l-danger",
 };
 
 export default function StatCard({
