@@ -8,10 +8,13 @@ import {
   Trash2,
   Users,
   ClipboardList,
+  School,
 } from "lucide-react";
 import Input from "../components/common/Input";
 import PrimaryButton from "../components/common/PrimaryButton";
 import ActionMenu from "../components/common/ActionMenu";
+import EmptyState from "../components/common/EmptyState";
+import SecondaryButton from "../components/common/SecondaryButton";
 
 export default function Dashboard({ classrooms, handleDeleteClassroom }) {
   const [search, setSearch] = useState("");
@@ -124,16 +127,33 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
           </article>
         ))}
 
-        {activeClassrooms.length === 0 && (
-          <div className="col-span-full rounded-lg border border-dashed border-gray-300 bg-gray-50 py-12 text-center">
-            <p className="text-sm font-medium text-gray-900">
-              No active classrooms found.
-            </p>
-            <p className="mt-1 text-xs text-gray-500">
-              Try adjusting your search or create a new classroom.
-            </p>
-          </div>
-        )}
+        {activeClassrooms.length === 0 &&
+          (search ? (
+            <EmptyState
+              className="col-span-full"
+              icon={Search}
+              title="No classrooms match your search"
+              description={`Nothing matches "${search}". Try a class name or subject.`}
+              action={
+                <SecondaryButton onClick={() => setSearch("")}>
+                  Clear search
+                </SecondaryButton>
+              }
+            />
+          ) : (
+            <EmptyState
+              className="col-span-full"
+              icon={School}
+              tone="primary"
+              title="No classrooms yet"
+              description="Create a classroom to add students and start grading."
+              action={
+                <PrimaryButton onClick={() => navigate("/classrooms/new")}>
+                  <Plus size={15} aria-hidden="true" /> Add classroom
+                </PrimaryButton>
+              }
+            />
+          ))}
       </div>
     </div>
   );
