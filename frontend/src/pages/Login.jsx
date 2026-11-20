@@ -110,7 +110,7 @@ export default function Login() {
             <div className="mb-8 flex gap-6 border-b border-gray-100">
               <button
                 onClick={() => setMode("signin")}
-                className={`pb-3 text-sm font-semibold transition-all ${
+                className={`pb-3 text-sm font-semibold transition-all max-md:pt-2 ${
                   mode === "signin"
                     ? "border-b-2 border-primary text-gray-900"
                     : "text-gray-400 hover:text-gray-600"
@@ -120,7 +120,7 @@ export default function Login() {
               </button>
               <button
                 onClick={() => setMode("register")}
-                className={`pb-3 text-sm font-semibold transition-all ${
+                className={`pb-3 text-sm font-semibold transition-all max-md:pt-2 ${
                   mode === "register"
                     ? "border-b-2 border-primary text-gray-900"
                     : "text-gray-400 hover:text-gray-600"

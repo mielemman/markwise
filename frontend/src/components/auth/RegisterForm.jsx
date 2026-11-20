@@ -136,7 +136,8 @@ export default function RegisterForm({ setMode }) {
           <button
             type="button"
             onClick={() => setShowPass(!showPass)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+            aria-label={showPass ? "Hide password" : "Show password"}
+            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded text-gray-400 md:right-3 md:h-auto md:w-auto"
           >
             {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
