@@ -375,7 +375,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setStatusFilter(f.id)}
-                  className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 ${
+                  className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-3 max-md:h-10 max-md:px-3.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 ${
                     active
                       ? "border-primary/30 bg-primary-subtle text-primary"
                       : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
@@ -436,63 +436,49 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
               }
             />
           ) : (
-            <table className="w-full min-w-[720px] text-left">
-              <thead className="bg-gray-50/60">
-                <tr>
-                  {["Student ID", "Student", "Score", "Status"].map((h) => (
-                    <th
-                      key={h}
-                      className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500"
-                    >
-                      {h}
-                    </th>
-                  ))}
-                  <th className="border-b border-gray-100 px-5 py-3">
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
+            <>
+              {/* Below md: one card per student instead of the table. */}
+              <ul className="divide-y divide-gray-100 md:hidden">
                 {processedScans.map((scan) => (
-                  <tr
+                  <li
                     key={scan.scan_id ?? scan.student_id}
-                    className={
+                    className={`px-4 py-3 ${
                       scan.status === "Needs Review"
-                        ? "bg-warning-subtle/40 hover:bg-warning-subtle/70"
-                        : "hover:bg-gray-50"
-                    }
+                        ? "bg-warning-subtle/40"
+                        : ""
+                    }`}
                   >
-                    <td className="px-5 py-3 text-xs tabular-nums text-gray-500">
-                      {scan.student_id || "—"}
-                    </td>
-                    <td className="px-5 py-3 text-sm font-medium text-gray-900">
-                      {scan.student_name}
-                    </td>
-                    <td className="px-5 py-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-gray-900">
+                          {scan.student_name}
+                        </p>
+                        <p className="mt-0.5 text-xs tabular-nums text-gray-500">
+                          {scan.student_id || "—"}
+                        </p>
+                      </div>
+                      <StatusChip status={scan.status} />
+                    </div>
+                    <div className="mt-2 flex items-center justify-between gap-3">
                       <ScoreIndicator
                         score={scan.score}
                         total={scan.total_items}
                       />
-                    </td>
-                    <td className="px-5 py-3">
-                      <StatusChip status={scan.status} />
-                    </td>
-                    <td className="px-5 py-3">
-                      {scan.scan_id ? (
-                        <div className="flex items-center justify-end gap-1">
-                          <button
-                            type="button"
-                            className={`rounded px-2 py-1 text-xs font-semibold hover:underline ${
+                      {scan.scan_id && (
+                        <div className="-mr-2 flex shrink-0 items-center">
+                          <Button
+                            variant="ghost"
+                            className={
                               scan.status === "Needs Review"
-                                ? "text-warning-emphasis"
-                                : "text-primary"
-                            }`}
+                                ? "font-semibold text-warning-emphasis hover:text-warning-emphasis"
+                                : "font-semibold text-primary hover:text-primary"
+                            }
                             onClick={() => handleOpenReview(scan)}
                           >
                             {scan.status === "Needs Review"
                               ? "Resolve"
                               : "Review"}
-                          </button>
+                          </Button>
                           <ActionMenu
                             label={`More actions for ${scan.student_name}`}
                             items={[
@@ -512,16 +498,99 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                             ]}
                           />
                         </div>
-                      ) : (
-                        <span className="block pr-3 text-right text-xs text-gray-300">
-                          —
-                        </span>
                       )}
-                    </td>
-                  </tr>
+                    </div>
+                  </li>
                 ))}
-              </tbody>
-            </table>
+              </ul>
+              <table className="hidden w-full min-w-[720px] text-left md:table">
+                <thead className="bg-gray-50/60">
+                  <tr>
+                    {["Student ID", "Student", "Score", "Status"].map((h) => (
+                      <th
+                        key={h}
+                        className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500"
+                      >
+                        {h}
+                      </th>
+                    ))}
+                    <th className="border-b border-gray-100 px-5 py-3">
+                      <span className="sr-only">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {processedScans.map((scan) => (
+                    <tr
+                      key={scan.scan_id ?? scan.student_id}
+                      className={
+                        scan.status === "Needs Review"
+                          ? "bg-warning-subtle/40 hover:bg-warning-subtle/70"
+                          : "hover:bg-gray-50"
+                      }
+                    >
+                      <td className="px-5 py-3 text-xs tabular-nums text-gray-500">
+                        {scan.student_id || "—"}
+                      </td>
+                      <td className="px-5 py-3 text-sm font-medium text-gray-900">
+                        {scan.student_name}
+                      </td>
+                      <td className="px-5 py-3">
+                        <ScoreIndicator
+                          score={scan.score}
+                          total={scan.total_items}
+                        />
+                      </td>
+                      <td className="px-5 py-3">
+                        <StatusChip status={scan.status} />
+                      </td>
+                      <td className="px-5 py-3">
+                        {scan.scan_id ? (
+                          <div className="flex items-center justify-end gap-1">
+                            <button
+                              type="button"
+                              className={`rounded px-2 py-1 text-xs font-semibold hover:underline ${
+                                scan.status === "Needs Review"
+                                  ? "text-warning-emphasis"
+                                  : "text-primary"
+                              }`}
+                              onClick={() => handleOpenReview(scan)}
+                            >
+                              {scan.status === "Needs Review"
+                                ? "Resolve"
+                                : "Review"}
+                            </button>
+                            <ActionMenu
+                              label={`More actions for ${scan.student_name}`}
+                              items={[
+                                scan.original_image_url && {
+                                  label: "Delete paper image…",
+                                  icon: ImageMinus,
+                                  variant: "danger",
+                                  onSelect: () =>
+                                    handleDeleteImage(scan.scan_id),
+                                },
+                                {
+                                  label: "Delete record…",
+                                  icon: Trash2,
+                                  variant: "danger",
+                                  onSelect: () =>
+                                    handleDeleteRecord(scan.scan_id),
+                                },
+                              ]}
+                            />
+                          </div>
+                        ) : (
+                          <span className="block pr-3 text-right text-xs text-gray-300">
+                            —
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
           )}
         </div>
       </Card>
@@ -718,8 +787,7 @@ function ScoreIndicator({ score, total, bar = false, className = "" }) {
   if (score === null || score === undefined) {
     return bar ? null : <span className="text-sm text-gray-300">—</span>;
   }
-  const pct =
-    total > 0 ? Math.max(0, Math.min(100, (score / total) * 100)) : 0;
+  const pct = total > 0 ? Math.max(0, Math.min(100, (score / total) * 100)) : 0;
   const color =
     pct >= 75 ? "bg-success" : pct >= 50 ? "bg-warning" : "bg-danger";
   const track = (
