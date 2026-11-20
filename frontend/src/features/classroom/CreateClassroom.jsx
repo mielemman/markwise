@@ -1,4 +1,4 @@
-import Card from "../../components/common/Card";
+import SecondaryButton from "../../components/common/SecondaryButton";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import Input from "../../components/common/Input";
 
@@ -9,9 +9,9 @@ export default function CreateClassroom({
   onCancel,
 }) {
   return (
-    <div className="flex h-full items-center justify-center p-5">
-      <div className="w-full max-w-[400px]">
-        <div className="mb-8 text-center">
+    <div className="px-page pb-12 pt-6 md:px-page-lg md:pt-8">
+      <div className="w-full max-w-md">
+        <div className="mb-6 border-b border-stone-200 pb-4">
           <h2 className="type-page-title mb-title text-stone-900">
             Create New Classroom
           </h2>
@@ -20,7 +20,6 @@ export default function CreateClassroom({
           </p>
         </div>
 
-        <Card className="p-5">
           <form onSubmit={handleCreateClass} className="flex flex-col gap-stack">
             <label className="block">
               <span className="mb-field block type-label text-stone-700">
@@ -73,19 +72,10 @@ export default function CreateClassroom({
             </label>
 
             <div className="flex gap-3 pt-2">
-              <button
-                type="button"
-                onClick={onCancel}
-                className="w-full rounded-control border border-stone-200 px-4 py-2 text-sm font-semibold text-stone-600 transition-colors hover:bg-stone-50"
-              >
-                Cancel
-              </button>
-              <PrimaryButton type="submit" fullWidth>
-                Create
-              </PrimaryButton>
+              <PrimaryButton type="submit">Create</PrimaryButton>
+              <SecondaryButton onClick={onCancel}>Cancel</SecondaryButton>
             </div>
           </form>
-        </Card>
       </div>
     </div>
   );

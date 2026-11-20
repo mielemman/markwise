@@ -4,7 +4,6 @@ import { downloadCSV } from "../../utils/csvExport";
 import toast from "react-hot-toast";
 import Papa from "papaparse";
 
-import Card from "../../components/common/Card";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import Button from "../../components/common/Button";
@@ -370,8 +369,8 @@ export default function RosterManager({ classroomId, onRosterChange }) {
         </p>
       </Modal>
 
-      <Card padding="none">
-        <div className="flex flex-col gap-2 border-b border-stone-100 p-3 sm:flex-row sm:items-center">
+      <div>
+        <div className="flex flex-col gap-2 pb-4 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search
               size={14}
@@ -397,7 +396,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
           </Select>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto border-t border-stone-200">
           {students.length === 0 ? (
             <EmptyState
               title="No students yet"
@@ -414,9 +413,9 @@ export default function RosterManager({ classroomId, onRosterChange }) {
           ) : (
             <>
               {/* Below md: one card per student instead of the table. */}
-              <ul className="divide-y divide-stone-100 md:hidden">
+              <ul className="divide-y divide-stone-200 md:hidden">
                 {filteredAndSorted.map((student) => (
-                  <li key={student.id} className="px-4 py-3">
+                  <li key={student.id} className="py-3">
                     {editingId === student.id ? (
                       <div className="space-y-2">
                         <FormField label="Full name">
@@ -481,26 +480,26 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                   </li>
                 ))}
               </ul>
-              <table className="hidden w-full min-w-[560px] text-left md:table">
-                <thead className="bg-stone-50/60">
+              <table className="hidden w-full min-w-[560px] text-left md:table [&_tr>*:first-child]:pl-0 [&_tr>*:last-child]:pr-0">
+                <thead>
                   <tr>
-                    <th className="border-b border-stone-100 px-5 py-3 text-xs font-medium text-stone-500">
+                    <th className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-500">
                       Student ID
                     </th>
-                    <th className="border-b border-stone-100 px-5 py-3 text-xs font-medium text-stone-500">
+                    <th className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-500">
                       Name
                     </th>
-                    <th className="border-b border-stone-100 px-5 py-3 text-xs font-medium text-stone-500 text-right">
+                    <th className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-500 text-right">
                       Actions
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100">
+                <tbody className="divide-y divide-stone-200">
                   {filteredAndSorted.map((student) => (
-                    <tr key={student.id} className="hover:bg-stone-50">
+                    <tr key={student.id} className="hover:bg-stone-100/60">
                       {editingId === student.id ? (
                         <>
-                          <td className="px-5 py-2">
+                          <td className="px-3 py-2">
                             <Input
                               value={editForm.student_id}
                               onChange={(e) =>
@@ -511,7 +510,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                               }
                             />
                           </td>
-                          <td className="px-5 py-2">
+                          <td className="px-3 py-2">
                             <Input
                               value={editForm.student_name}
                               onChange={(e) =>
@@ -522,7 +521,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                               }
                             />
                           </td>
-                          <td className="px-5 py-2 text-right">
+                          <td className="px-3 py-2 text-right">
                             <div className="flex justify-end gap-2">
                               <button
                                 onClick={() => saveEdit(student.id)}
@@ -541,13 +540,13 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                         </>
                       ) : (
                         <>
-                          <td className="px-5 py-3 type-num text-xs text-stone-600">
+                          <td className="px-3 py-3 type-num text-xs text-stone-600">
                             {student.student_id || "—"}
                           </td>
-                          <td className="px-5 py-3 text-sm font-medium text-stone-900">
+                          <td className="px-3 py-3 text-sm font-medium text-stone-900">
                             {student.name}
                           </td>
-                          <td className="px-5 py-3 text-right">
+                          <td className="px-3 py-3 text-right">
                             <div className="flex justify-end gap-3">
                               <button
                                 onClick={() => startEditing(student)}
@@ -572,7 +571,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
             </>
           )}
         </div>
-      </Card>
+      </div>
     </div>
   );
 }

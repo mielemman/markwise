@@ -1,19 +1,10 @@
-import {
-  AlertTriangle,
-  BarChart3,
-  Camera,
-  CheckCircle2,
-  ChevronDown,
-  LayoutTemplate,
-  Users,
-} from "lucide-react";
+import { AlertTriangle, ChevronDown } from "lucide-react";
 
 // Collapsible quick-start guide. Native <details> keeps it keyboard and
 // screen-reader friendly without extra state. Copy reflects the current UI.
 const SECTIONS = [
   {
     id: "setup",
-    icon: Users,
     title: "Set up your classroom",
     summary: "Create a class and import your roster.",
     steps: [
@@ -44,7 +35,6 @@ const SECTIONS = [
   },
   {
     id: "design",
-    icon: LayoutTemplate,
     title: "Design the answer sheet",
     summary: "Build the layout, then set the answer key.",
     steps: [
@@ -87,7 +77,6 @@ const SECTIONS = [
   },
   {
     id: "grade",
-    icon: Camera,
     title: "Print and grade papers",
     summary: "Print sheets, photograph them, upload.",
     steps: [
@@ -128,7 +117,6 @@ const SECTIONS = [
   },
   {
     id: "results",
-    icon: BarChart3,
     title: "Review results",
     summary: "Gradebook, flagged papers, item analysis.",
     steps: [
@@ -189,20 +177,10 @@ export default function Help() {
         </p>
       </div>
 
-      <div className="space-y-3">
+      <div className="divide-y divide-stone-200 border-y border-stone-200">
         {SECTIONS.map((section, index) => (
-          <details
-            key={section.id}
-            open={index === 0}
-            className="group overflow-hidden rounded-card border border-stone-200 bg-white"
-          >
-            <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-stone-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/30 [&::-webkit-details-marker]:hidden">
-              <span
-                aria-hidden="true"
-                className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary-subtle text-primary"
-              >
-                <section.icon size={17} />
-              </span>
+          <details key={section.id} open={index === 0} className="group">
+            <summary className="flex cursor-pointer list-none items-center gap-4 rounded-control py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
               <span className="min-w-0 flex-1">
                 <span className="block type-caption text-stone-500">
                   Step {index + 1}
@@ -217,18 +195,18 @@ export default function Help() {
               <ChevronDown
                 size={18}
                 aria-hidden="true"
-                className="shrink-0 text-stone-400 transition-transform group-open:rotate-180"
+                className="shrink-0 text-stone-500 transition-transform group-open:rotate-180"
               />
             </summary>
 
-            <ol className="space-y-5 border-t border-stone-100 px-5 py-5">
+            <ol className="space-y-5 pb-6 pt-1">
               {section.steps.map((step, i) => (
                 <li key={step.title} className="flex gap-3">
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-stone-100 text-[11px] font-semibold text-stone-600"
+                    className="w-5 shrink-0 pt-px text-right type-num text-sm text-stone-500"
                   >
-                    {i + 1}
+                    {i + 1}.
                   </span>
                   <div className="min-w-0 flex-1 space-y-2">
                     <h3 className="type-card-title text-stone-900">
@@ -255,26 +233,18 @@ export default function Help() {
                       </div>
                     )}
                     {step.tips && (
-                      <div className="grid gap-3 sm:grid-cols-2">
+                      <ul className="grid gap-3 sm:grid-cols-2">
                         {step.tips.map((tip) => (
-                          <div
-                            key={tip.title}
-                            className="rounded-control border border-stone-100 bg-stone-50 p-3"
-                          >
-                            <p className="flex items-center gap-1.5 type-label font-semibold text-stone-900">
-                              <CheckCircle2
-                                size={14}
-                                aria-hidden="true"
-                                className="text-success"
-                              />
+                          <li key={tip.title}>
+                            <p className="type-label font-semibold text-stone-900">
                               {tip.title}
                             </p>
-                            <p className="mt-1 type-caption text-stone-600">
+                            <p className="mt-0.5 type-caption text-stone-600">
                               {tip.body}
                             </p>
-                          </div>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
                     )}
                   </div>
                 </li>

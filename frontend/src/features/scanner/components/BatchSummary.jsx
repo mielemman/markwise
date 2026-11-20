@@ -1,4 +1,4 @@
-import Card from "../../../components/common/Card";
+import StatusDot from "../../../components/common/StatusDot";
 
 export default function BatchSummary({ batchSession, overview }) {
   if (batchSession.total <= 1) {
@@ -6,7 +6,7 @@ export default function BatchSummary({ batchSession, overview }) {
   }
 
   return (
-    <Card className="p-4 md:p-5">
+    <div>
       <h3 className="type-card-title mb-1 text-stone-900">
         Batch Scan Complete
       </h3>
@@ -31,43 +31,41 @@ export default function BatchSummary({ batchSession, overview }) {
       </p>
 
       {overview && (
-        <div className="grid grid-cols-[1fr_auto] gap-y-3 border-t border-stone-100 pt-4 text-xs">
-          <span className="text-stone-500">Students</span>
-          <span className="font-medium text-stone-900">
+        <dl className="grid grid-cols-[1fr_auto] border-y border-stone-200 text-xs [&>*]:py-2 [&>*:nth-child(n+3)]:border-t [&>*:nth-child(n+3)]:border-stone-200">
+          <dt className="text-stone-500">Students</dt>
+          <dd className="type-num font-medium text-stone-900">
             {overview.progress.total_students}
-          </span>
+          </dd>
 
-          <span className="text-stone-500">Successfully Graded</span>
-          <span className="font-medium text-success">
+          <dt><StatusDot tone="success">Successfully Graded</StatusDot></dt>
+          <dd className="type-num font-medium text-stone-900">
             {overview.progress.scanned_students}
-          </span>
+          </dd>
 
-          <span className="text-stone-500">Needs Review</span>
-          <span className="font-medium text-warning">
+          <dt><StatusDot tone="warning">Needs Review</StatusDot></dt>
+          <dd className="type-num font-medium text-stone-900">
             {overview.progress.needs_review}
-          </span>
+          </dd>
 
-          <span className="text-stone-500">Missing</span>
-          <span className="font-medium text-danger">
+          <dt><StatusDot tone="danger">Missing</StatusDot></dt>
+          <dd className="type-num font-medium text-stone-900">
             {overview.progress.missing_students}
-          </span>
+          </dd>
 
-          <span className="text-stone-500">Completion</span>
-          <span className="font-medium text-stone-900">
+          <dt className="text-stone-500">Completion</dt>
+          <dd className="type-num font-medium text-stone-900">
             {overview.progress.completion_percentage}%
-          </span>
-        </div>
+          </dd>
+        </dl>
       )}
 
-      <div
-        className={`mt-5 rounded-control bg-stone-50 px-3 py-2 text-xs font-semibold ${
-          batchSession.failed === 0 ? "text-success-emphasis" : "text-warning-emphasis"
-        }`}
-      >
-        {batchSession.failed === 0
-          ? "✓ Batch completed successfully."
-          : `⚠ ${batchSession.failed} paper(s) need attention.`}
-      </div>
-    </Card>
+      <p className="mt-4">
+        <StatusDot tone={batchSession.failed === 0 ? "success" : "warning"}>
+          {batchSession.failed === 0
+            ? "Batch completed successfully."
+            : `${batchSession.failed} paper(s) need attention.`}
+        </StatusDot>
+      </p>
+    </div>
   );
 }

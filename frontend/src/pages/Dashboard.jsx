@@ -43,8 +43,8 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
         </PrimaryButton>
       </div>
 
-      <div className="flex rounded-card border border-stone-200 bg-white p-3">
-        <div className="relative flex-1">
+      <div className="flex">
+        <div className="relative flex-1 sm:max-w-md">
           <Search
             size={14}
             className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"
@@ -68,7 +68,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
           return (
             <article
               key={c.id}
-              className="group relative flex min-h-44 flex-col rounded-card border border-stone-200 bg-white transition-all focus-within:border-stone-300 hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-sm"
+              className="group relative flex min-h-44 flex-col rounded-card border border-stone-200 bg-white transition-colors focus-within:border-stone-400 hover:border-stone-400"
             >
               <div className="flex items-start justify-between gap-3 px-5 pt-5">
                 <div className="min-w-0">
@@ -80,7 +80,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                   <h2 className="type-section-title mt-1 truncate text-stone-900">
                     <Link
                       to={`/classrooms/${c.id}`}
-                      className="rounded-sm after:absolute after:inset-0 after:rounded-card after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary/30"
+                      className="rounded-sm after:absolute after:inset-0 after:rounded-card after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary"
                     >
                       {c.name}
                     </Link>

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { gradebookApi } from "../../api/services/gradebookApi";
 import { downloadCSV } from "../../utils/csvExport";
 
-import Card from "../../components/common/Card";
 import EmptyState from "../../components/common/EmptyState";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import { Download } from "lucide-react";
@@ -110,19 +109,19 @@ export default function SemesterGradebook({ classroomId }) {
           }
         />
       ) : (
-        <Card padding="none">
+        <>
           {/* Scrolls sideways on small screens; the student column sticks. */}
-          <div className="overflow-x-auto overscroll-x-contain">
+          <div className="overflow-x-auto overscroll-x-contain border-t border-stone-200">
             <table className="w-full min-w-max text-left md:min-w-[900px]">
-              <thead className="border-b border-stone-100 bg-stone-50/60">
+              <thead className="border-b border-stone-200">
                 <tr>
-                  <th className="sticky left-0 z-10 bg-[color-mix(in_oklab,var(--color-stone-50)_60%,var(--color-white))] px-3 py-3 md:px-5 text-xs font-medium text-stone-500 shadow-[1px_0_0_0_var(--border-light)]">
+                  <th className="sticky left-0 z-10 bg-stone-50 py-2.5 pr-3 text-xs font-medium text-stone-500 shadow-[1px_0_0_0_var(--border-medium)] md:pr-5">
                     Student
                   </th>
                   {gradebook.assessments.map((assessment) => (
                     <th
                       key={assessment.id}
-                      className="max-w-40 px-3 py-3 md:max-w-none md:px-5 text-xs font-medium text-stone-500"
+                      className="max-w-40 px-3 py-2.5 text-xs font-medium text-stone-500 md:max-w-none md:px-5"
                     >
                       {assessment.name}
                     </th>
@@ -130,10 +129,10 @@ export default function SemesterGradebook({ classroomId }) {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-stone-100">
+              <tbody className="divide-y divide-stone-200">
                 {gradebook.records.map((student) => (
-                  <tr key={student.student_id} className="hover:bg-stone-50">
-                    <td className="sticky left-0 z-10 max-w-36 bg-white px-3 py-3 shadow-[1px_0_0_0_var(--border-light)] md:max-w-none md:px-5">
+                  <tr key={student.student_id}>
+                    <td className="sticky left-0 z-10 max-w-36 bg-stone-50 py-3 pr-3 shadow-[1px_0_0_0_var(--border-medium)] md:max-w-none md:pr-5">
                       <p className="text-sm font-medium text-stone-900">
                         {student.student_name}
                       </p>
@@ -169,7 +168,7 @@ export default function SemesterGradebook({ classroomId }) {
               </tbody>
             </table>
           </div>
-        </Card>
+        </>
       )}
     </div>
   );

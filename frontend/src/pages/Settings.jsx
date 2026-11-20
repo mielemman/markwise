@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import toast from "react-hot-toast";
 
-import Card from "../components/common/Card";
+import Section from "../components/common/Section";
 import Input from "../components/common/Input";
 import PrimaryButton from "../components/common/PrimaryButton";
 import useAuthStore from "../store/useAuthStore";
@@ -47,12 +47,8 @@ export default function Settings() {
         </p>
       </div>
 
-      <Card className="p-4 sm:p-6">
-        <h3 className="type-card-title mb-4 text-stone-900 border-b border-stone-100 pb-2">
-          Profile Details
-        </h3>
-
-        <dl className="max-w-md divide-y divide-stone-100">
+      <Section title="Profile Details">
+        <dl className="max-w-md divide-y divide-stone-200">
           <div className="grid grid-cols-[6rem_1fr] gap-3 py-2.5 sm:grid-cols-[8rem_1fr]">
             <dt className="type-label text-stone-500">Username</dt>
             <dd className="type-body font-medium text-stone-900 break-words">
@@ -69,13 +65,9 @@ export default function Settings() {
         <p className="mt-3 type-caption text-stone-500">
           Profile details can't be edited here.
         </p>
-      </Card>
-      <Card className="p-4 sm:p-6">
-        <h3 className="type-card-title mb-4 border-b border-stone-100 pb-2 text-stone-900">
-          Security
-        </h3>
-
-        <div className="max-w-md space-y-4">
+      </Section>
+      <Section title="Security">
+        <div className="max-w-md space-y-4 pt-4">
           <label className="block">
             <span className="mb-field block type-label text-stone-700">
               Current Password
@@ -156,7 +148,7 @@ export default function Settings() {
             Update Password
           </PrimaryButton>
         </div>
-      </Card>
+      </Section>
     </div>
   );
 }

@@ -221,7 +221,7 @@ export default function Workspace({
     <main className="flex-1 overflow-y-auto bg-stone-50 p-page md:p-page-lg relative">
       {storageUsage && storageUsage.percent_used >= 90 && (
         <div
-          className={`mb-section flex items-center gap-3 rounded-card border p-4 text-sm font-medium shadow-sm transition-all ${
+          className={`mb-section flex items-center gap-3 rounded-card border p-4 text-sm font-medium ${
             storageUsage.percent_used >= 100
               ? "border-danger-line bg-danger-subtle text-danger-strong"
               : "border-warning-line bg-warning-subtle text-warning-strong"
@@ -341,7 +341,7 @@ export default function Workspace({
           path="templates/builder"
           element={
             <div className="flex flex-col gap-5">
-              <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-card border border-stone-200 bg-white p-4 shadow-sm">
+              <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-stone-200 pb-3">
                 <div className="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2">
                   <h2 className="type-section-title min-w-0 break-words text-stone-900">
                     {draftTemplate?.name || "Untitled Assessment"}

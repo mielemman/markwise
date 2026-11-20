@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import api from "../../api/client";
 import PrimaryButton from "../../components/common/PrimaryButton";
-import Card from "../../components/common/Card";
 
 export default function AnswerKeyGrid({
   template,
@@ -97,7 +96,7 @@ export default function AnswerKeyGrid({
   const numRows = Math.ceil(template.num_items / numColumns);
 
   return (
-    <Card className="mt-5 p-4 md:p-5">
+    <div className="mt-5 border-t border-stone-200 pt-5">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           {/* 2. Add the Back Button here */}
@@ -141,7 +140,7 @@ export default function AnswerKeyGrid({
       <div
         // Below md: one item per row, full height (the inline grid rows and
         // 400px cap only apply from md up).
-        className="grid auto-cols-max auto-flow-col gap-x-8 gap-y-3 overflow-x-auto rounded-control border border-stone-200 bg-stone-50 p-4 max-md:flex max-md:max-h-none! max-md:flex-col max-md:gap-2 max-md:p-3"
+        className="grid auto-cols-max auto-flow-col gap-x-8 gap-y-3 overflow-x-auto rounded-card border border-stone-200 bg-white p-4 max-md:flex max-md:max-h-none! max-md:flex-col max-md:gap-2 max-md:p-3"
         style={{
           gridTemplateRows: `repeat(${numRows}, auto)`,
           maxHeight: "400px",
@@ -174,6 +173,6 @@ export default function AnswerKeyGrid({
           </div>
         ))}
       </div>
-    </Card>
+    </div>
   );
 }

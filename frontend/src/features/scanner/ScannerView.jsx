@@ -9,7 +9,6 @@ import BatchSummary from "./components/BatchSummary";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import Button from "../../components/common/Button";
 import SecondaryButton from "../../components/common/SecondaryButton";
-import Card from "../../components/common/Card";
 import Modal from "../../components/common/Modal";
 import { RefreshCw } from "lucide-react";
 import { useConfirm } from "../../components/common/confirmContext";
@@ -291,8 +290,7 @@ export default function ScannerView({
 
       {/*  Tightly Constrained Dropzone Area */}
       <div className="mx-auto max-w-2xl">
-        <Card padding="none">
-          <div className="p-4 sm:p-8">
+          <div>
             {quotaExceeded ? (
               <div className="py-8">
                 <h3 className="type-card-title text-danger-strong">
@@ -322,7 +320,6 @@ export default function ScannerView({
               <StatusBanner status={status} />
             </div>
           </div>
-        </Card>
       </div>
 
       {/* Pop-up Modal for Batch Summary & Success Prompt */}
@@ -335,15 +332,15 @@ export default function ScannerView({
         <div className="mt-2 space-y-4 pb-2 md:space-y-6">
           <BatchSummary batchSession={batchSession} overview={overview} />
 
-          <div className="flex flex-col items-center justify-center rounded-card border border-success-line bg-success-subtle p-4 text-center shadow-sm md:p-6">
-            <h3 className="type-section-title text-success-strong">
-              ✓ Papers Saved Successfully
+          <div className="border-t border-stone-200 pt-4">
+            <h3 className="type-card-title text-stone-900">
+              Papers Saved Successfully
             </h3>
-            <p className="mt-2 text-sm text-success-emphasis max-w-md">
+            <p className="mt-1 max-w-prose type-body text-stone-600">
               Your results have been logged in the gradebook and item analysis
               has been updated.
             </p>
-            <div className="mt-6 flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3">
+            <div className="mt-5 flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-3">
               <SecondaryButton onClick={resetScanner}>
                 Scan More Papers
               </SecondaryButton>

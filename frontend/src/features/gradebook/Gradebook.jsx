@@ -4,7 +4,6 @@ import api from "../../api/client";
 import { downloadCSV } from "../../utils/csvExport";
 import toast from "react-hot-toast";
 
-import Card from "../../components/common/Card";
 import Modal from "../../components/common/Modal";
 import EmptyState from "../../components/common/EmptyState";
 import LoadingState from "../../components/common/LoadingState";
@@ -329,8 +328,8 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
         </div>
       </div>
 
-      <Card padding="none">
-        <div className="flex flex-col gap-3 border-b border-stone-100 p-3">
+      <div>
+        <div className="flex flex-col gap-3 pb-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search
@@ -396,7 +395,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto border-t border-stone-200">
           {loading ? (
             <LoadingState label="Loading gradebook..." />
           ) : scans.length === 0 ? (
@@ -431,16 +430,9 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
           ) : (
             <>
               {/* Below md: one card per student instead of the table. */}
-              <ul className="divide-y divide-stone-100 md:hidden">
+              <ul className="divide-y divide-stone-200 md:hidden">
                 {processedScans.map((scan) => (
-                  <li
-                    key={scan.scan_id ?? scan.student_id}
-                    className={`px-4 py-3 ${
-                      scan.status === "Needs Review"
-                        ? "bg-warning-subtle/40"
-                        : ""
-                    }`}
-                  >
+                  <li key={scan.scan_id ?? scan.student_id} className="py-3">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium text-stone-900">
@@ -496,48 +488,44 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   </li>
                 ))}
               </ul>
-              <table className="hidden w-full min-w-[720px] text-left md:table">
-                <thead className="bg-stone-50/60">
+              <table className="hidden w-full min-w-[720px] text-left md:table [&_tr>*:first-child]:pl-0 [&_tr>*:last-child]:pr-0">
+                <thead>
                   <tr>
                     {["Student ID", "Student", "Score", "Status"].map((h) => (
                       <th
                         key={h}
-                        className="border-b border-stone-100 px-5 py-3 text-xs font-medium text-stone-500"
+                        className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-500"
                       >
                         {h}
                       </th>
                     ))}
-                    <th className="border-b border-stone-100 px-5 py-3">
+                    <th className="border-b border-stone-200 px-3 py-2.5">
                       <span className="sr-only">Actions</span>
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-100">
+                <tbody className="divide-y divide-stone-200">
                   {processedScans.map((scan) => (
                     <tr
                       key={scan.scan_id ?? scan.student_id}
-                      className={
-                        scan.status === "Needs Review"
-                          ? "bg-warning-subtle/40 hover:bg-warning-subtle/70"
-                          : "hover:bg-stone-50"
-                      }
+                      className="hover:bg-stone-100/60"
                     >
-                      <td className="px-5 py-3 text-xs type-num text-stone-500">
+                      <td className="px-3 py-3 text-xs type-num text-stone-500">
                         {scan.student_id || "—"}
                       </td>
-                      <td className="px-5 py-3 text-sm font-medium text-stone-900">
+                      <td className="px-3 py-3 text-sm font-medium text-stone-900">
                         {scan.student_name}
                       </td>
-                      <td className="px-5 py-3">
+                      <td className="px-3 py-3">
                         <ScoreIndicator
                           score={scan.score}
                           total={scan.total_items}
                         />
                       </td>
-                      <td className="px-5 py-3">
+                      <td className="px-3 py-3">
                         <StatusChip status={scan.status} />
                       </td>
-                      <td className="px-5 py-3">
+                      <td className="px-3 py-3">
                         {scan.scan_id ? (
                           <div className="flex items-center justify-end gap-1">
                             <button
@@ -586,7 +574,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
             </>
           )}
         </div>
-      </Card>
+      </div>
 
       <Modal
         open={!!selectedScan}
@@ -619,9 +607,9 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
             </div>
 
             {/* RIGHT COLUMN: The Control Panel */}
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col divide-y divide-stone-200">
               {/* Paper summary */}
-              <section className="rounded-card border border-stone-200 bg-white p-4">
+              <section className="pb-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="type-caption text-stone-500">Current score</p>
@@ -640,7 +628,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   total={selectedScan.total_items}
                   className="mt-3"
                 />
-                <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-stone-100 pt-3 text-xs">
+                <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-xs">
                   <dt className="text-stone-500">Student</dt>
                   <dd className="truncate font-medium text-stone-900">
                     {selectedScan.student_name}
@@ -654,18 +642,18 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
 
               {/* Identity Resolution Card */}
               {selectedScan.status === "Needs Review" && (
-                <section className="rounded-card border border-warning-line bg-warning-subtle p-4">
+                <section className="py-4">
                   <div className="mb-1.5 flex items-center gap-2">
                     <AlertTriangle
                       size={15}
                       className="shrink-0 text-warning"
                       aria-hidden="true"
                     />
-                    <h3 className="type-card-title text-warning-strong">
+                    <h3 className="type-card-title text-stone-900">
                       Confirm the student
                     </h3>
                   </div>
-                  <p className="mb-3 type-caption text-warning-strong/80">
+                  <p className="mb-3 type-caption text-stone-600">
                     The scanner couldn't verify this student, or the ID was a
                     duplicate. Check the handwritten name on the paper and pick
                     the right student.
@@ -700,7 +688,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
               )}
 
               {/* Score Override Card */}
-              <section className="rounded-card border border-stone-200 bg-white p-4">
+              <section className="pt-4">
                 <h3 className="type-card-title text-stone-900">
                   Override score
                 </h3>

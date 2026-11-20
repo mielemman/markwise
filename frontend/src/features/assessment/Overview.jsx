@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
 import { scannerApi } from "../../api/services/scannerApi";
-import Card from "../../components/common/Card";
 import { useNavigate } from "react-router-dom";
-import { Camera, Eye, KeyRound } from "lucide-react";
+import { Camera, Eye } from "lucide-react";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import LoadingState from "../../components/common/LoadingState";
@@ -79,18 +78,10 @@ export default function Overview({ templateId }) {
         />
       </StatStrip>
 
-      <Card padding="none" className="mt-5">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <div
-              aria-hidden="true"
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-control bg-primary-subtle text-primary"
-            >
-              <KeyRound size={16} />
-            </div>
-            <div className="min-w-0">
-              <h2 className="type-card-title text-stone-900">Answer key</h2>
-              <p className="type-caption text-stone-500">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-stone-200 py-3">
+        <div className="min-w-0">
+          <h2 className="type-card-title text-stone-900">Answer key</h2>
+          <p className="type-caption text-stone-500">
                 {assessment.answer_key?.length > 0
                   ? [
                       `${assessment.answer_key.length} items`,
@@ -100,31 +91,27 @@ export default function Overview({ templateId }) {
                       .filter(Boolean)
                       .join(" · ")
                   : "No answer key saved yet"}
-              </p>
-            </div>
-          </div>
-          <SecondaryButton
-            size="sm"
-            onClick={() => setShowAnswerKey(true)}
-            disabled={!assessment.answer_key?.length}
-          >
-            <Eye size={14} aria-hidden="true" /> Preview key
-          </SecondaryButton>
+          </p>
         </div>
-      </Card>
+        <SecondaryButton
+          size="sm"
+          onClick={() => setShowAnswerKey(true)}
+          disabled={!assessment.answer_key?.length}
+        >
+          <Eye size={14} aria-hidden="true" /> Preview key
+        </SecondaryButton>
+      </div>
 
       {!hasScannedPapers && (
-        <Card padding="none" className="mt-5">
-          <EmptyState
-            title="No graded papers yet"
-            description="Upload photos of completed answer sheets to see scores here."
-            action={
-              <PrimaryButton onClick={() => navigate("scanner")}>
-                <Camera size={14} aria-hidden="true" /> Grade papers
-              </PrimaryButton>
-            }
-          />
-        </Card>
+        <EmptyState
+          title="No graded papers yet"
+          description="Upload photos of completed answer sheets to see scores here."
+          action={
+            <PrimaryButton onClick={() => navigate("scanner")}>
+              <Camera size={14} aria-hidden="true" /> Grade papers
+            </PrimaryButton>
+          }
+        />
       )}
 
       <Modal
@@ -133,25 +120,25 @@ export default function Overview({ templateId }) {
         onClose={() => setShowAnswerKey(false)}
         width="500px"
       >
-        <div className="overflow-x-auto rounded-control border border-stone-200">
+        <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-stone-50/60">
+            <thead>
               <tr>
-                <th className="border-b border-stone-100 px-4 py-3 text-xs font-medium text-stone-500">
+                <th className="border-b border-stone-200 py-2.5 pr-4 text-xs font-medium text-stone-500">
                   Item
                 </th>
-                <th className="border-b border-stone-100 px-4 py-3 text-xs font-medium text-stone-500">
+                <th className="border-b border-stone-200 py-2.5 text-xs font-medium text-stone-500">
                   Answer
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-100">
               {assessment.answer_key.map((answer, index) => (
-                <tr key={index} className="hover:bg-stone-50">
-                  <td className="px-4 py-2.5 type-num text-xs text-stone-600">
+                <tr key={index}>
+                  <td className="py-2 pr-4 type-num text-xs text-stone-600">
                     {index + 1}
                   </td>
-                  <td className="px-4 py-2.5 text-sm font-semibold text-stone-900">
+                  <td className="py-2 text-sm font-semibold text-stone-900">
                     {answer}
                   </td>
                 </tr>

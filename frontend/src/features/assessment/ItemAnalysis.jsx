@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { scannerApi } from "../../api/services/scannerApi";
 import { downloadCSV } from "../../utils/csvExport";
 
-import Card from "../../components/common/Card";
+import Section from "../../components/common/Section";
 import EmptyState from "../../components/common/EmptyState";
 import Select from "../../components/common/Select";
 import StatusDot from "../../components/common/StatusDot";
@@ -68,8 +68,7 @@ export default function ItemAnalysis({ templateId }) {
 
   if (analysis.summary.valid_scans === 0) {
     return (
-      <Card padding="none">
-        <EmptyState
+      <EmptyState
           title="No item analysis yet"
           description="Grade at least one paper to see how each question performed."
           action={
@@ -78,7 +77,6 @@ export default function ItemAnalysis({ templateId }) {
             </PrimaryButton>
           }
         />
-      </Card>
     );
   }
 
@@ -152,13 +150,11 @@ export default function ItemAnalysis({ templateId }) {
         />
       </StatStrip>
 
-      <Card padding="none">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-100 px-5 py-3">
-          <div>
-            <h2 className="type-card-title text-stone-900">
-              Per-item results
-            </h2>
-            <ul className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 type-caption text-stone-500">
+      <Section
+        className="pt-4"
+        title="Per-item results"
+        description={
+            <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
               {Object.values(DIFFICULTY).map((d) => (
                 <li key={d.label} className="inline-flex items-center gap-1.5">
                   <span
@@ -169,7 +165,8 @@ export default function ItemAnalysis({ templateId }) {
                 </li>
               ))}
             </ul>
-          </div>
+        }
+        actions={
           <Select
             className="h-8 w-full sm:w-auto"
             value={sortBy}
@@ -179,19 +176,18 @@ export default function ItemAnalysis({ templateId }) {
             <option value="item">Sort: Item number</option>
             <option value="lowest">Sort: Lowest success first</option>
           </Select>
-        </div>
+        }
+      >
 
         {/* Below md: one row card per item instead of the table. */}
-        <ul className="divide-y divide-stone-100 md:hidden">
+        <ul className="divide-y divide-stone-200 md:hidden">
           {sortedItems.map((item) => {
             const level = levelFor(item.correct_percentage);
             const pct = Math.max(0, Math.min(100, item.correct_percentage));
             return (
               <li
                 key={item.item_number}
-                className={`px-4 py-3 ${
-                  level === DIFFICULTY.hard ? "bg-danger-subtle/30" : ""
-                }`}
+                className="py-3"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
@@ -233,8 +229,8 @@ export default function ItemAnalysis({ templateId }) {
         </ul>
 
         <div className="hidden overflow-x-auto md:block">
-          <table className="w-full min-w-[640px] text-left">
-            <thead className="bg-stone-50/60">
+          <table className="w-full min-w-[640px] text-left [&_tr>*:first-child]:pl-0 [&_tr>*:last-child]:pr-0">
+            <thead>
               <tr>
                 {[
                   ["Item", ""],
@@ -246,14 +242,14 @@ export default function ItemAnalysis({ templateId }) {
                 ].map(([h, cls]) => (
                   <th
                     key={h}
-                    className={`border-b border-stone-100 px-5 py-3 text-xs font-medium text-stone-500 ${cls}`}
+                    className={`border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-500 ${cls}`}
                   >
                     {h}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-100">
+            <tbody className="divide-y divide-stone-200">
               {sortedItems.map((item) => {
                 const isHard = item.correct_percentage < 50;
                 const isEasy = item.correct_percentage >= 90;
@@ -268,29 +264,22 @@ export default function ItemAnalysis({ templateId }) {
                 );
 
                 return (
-                  <tr
-                    key={item.item_number}
-                    className={
-                      isHard
-                        ? "bg-danger-subtle/30 hover:bg-danger-subtle/50"
-                        : "hover:bg-stone-50"
-                    }
-                  >
-                    <td className="px-5 py-2.5 text-sm font-semibold type-num text-stone-800">
+                  <tr key={item.item_number}>
+                    <td className="px-3 py-2.5 text-sm font-semibold type-num text-stone-800">
                       {item.item_number}
                     </td>
-                    <td className="px-5 py-2.5">
+                    <td className="px-3 py-2.5">
                       <span className="grid h-6 w-6 place-items-center rounded-full border border-stone-300 text-xs font-semibold text-stone-800">
                         {item.correct_answer}
                       </span>
                     </td>
-                    <td className="px-5 py-2.5 text-right text-sm type-num text-stone-700">
+                    <td className="px-3 py-2.5 text-right text-sm type-num text-stone-700">
                       {item.correct_count}
                     </td>
-                    <td className="px-5 py-2.5 text-right text-sm type-num text-stone-700">
+                    <td className="px-3 py-2.5 text-right text-sm type-num text-stone-700">
                       {analysis.summary.valid_scans - item.correct_count}
                     </td>
-                    <td className="px-5 py-2.5">
+                    <td className="px-3 py-2.5">
                       <div className="flex items-center gap-3">
                         <div
                           aria-hidden="true"
@@ -308,7 +297,7 @@ export default function ItemAnalysis({ templateId }) {
                         </span>
                       </div>
                     </td>
-                    <td className="px-5 py-2.5">
+                    <td className="px-3 py-2.5">
                       <StatusDot tone={level.badge}>{level.label}</StatusDot>
                     </td>
                   </tr>
@@ -317,7 +306,7 @@ export default function ItemAnalysis({ templateId }) {
             </tbody>
           </table>
         </div>
-      </Card>
+      </Section>
     </div>
   );
 }
