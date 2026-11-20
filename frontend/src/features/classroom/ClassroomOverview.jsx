@@ -2,7 +2,8 @@ import Card from "../../components/common/Card";
 import StatCard from "../../components/common/StatCard";
 import Badge from "../../components/common/Badge";
 import EmptyState from "../../components/common/EmptyState";
-import { ChevronRight } from "lucide-react";
+import PrimaryButton from "../../components/common/PrimaryButton";
+import { CheckCircle2, ChevronRight, ClipboardList } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export default function ClassroomOverview({ classroom }) {
@@ -61,13 +62,22 @@ export default function ClassroomOverview({ classroom }) {
 
           <div className="divide-y divide-gray-100">
             {classroom.recent_assessments.length === 0 ? (
-              <div className="p-5">
-                <EmptyState
-                  icon=""
-                  title="No Assessments"
-                  description="Assessments will appear here once you create one."
-                />
-              </div>
+              <EmptyState
+                bare
+                icon={ClipboardList}
+                tone="primary"
+                title="No assessments yet"
+                description="Create an assessment to print answer sheets and start grading."
+                action={
+                  <PrimaryButton
+                    onClick={() =>
+                      navigate(`/classrooms/${classroom.id}/templates`)
+                    }
+                  >
+                    Go to Assessments
+                  </PrimaryButton>
+                }
+              />
             ) : (
               classroom.recent_assessments.map((assessment) => (
                 <button
@@ -116,13 +126,13 @@ export default function ClassroomOverview({ classroom }) {
           </div>
 
           {reviewAssessments.length === 0 ? (
-            <div className="px-5 py-8">
-              <EmptyState
-                icon=""
-                title="Everything looks good"
-                description="No assessments require manual review."
-              />
-            </div>
+            <EmptyState
+              bare
+              icon={CheckCircle2}
+              tone="success"
+              title="All caught up"
+              description="No papers need manual review."
+            />
           ) : (
             <div className="divide-y divide-gray-100">
               {reviewAssessments.map((assessment) => (
