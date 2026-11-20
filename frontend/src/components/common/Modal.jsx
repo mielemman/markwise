@@ -1,13 +1,40 @@
+import { useEffect, useId, useRef } from "react";
 import SecondaryButton from "./SecondaryButton";
 import { cn } from "../../lib/cn";
+
+const openModals = [];
 
 export default function Modal({
   open,
   title,
   children,
   onClose,
+  footer,
+  showClose = true,
   width = "600px",
 }) {
+  const titleId = useId();
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+
+  // Escape closes only the topmost open modal (e.g. a confirm over a modal).
+  useEffect(() => {
+    if (!open) return;
+    openModals.push(titleId);
+    const onKeyDown = (e) => {
+      if (e.key === "Escape" && openModals.at(-1) === titleId) {
+        onCloseRef.current?.();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      openModals.splice(openModals.indexOf(titleId), 1);
+    };
+  }, [open, titleId]);
+
   if (!open) return null;
 
   return (
@@ -16,6 +43,9 @@ export default function Modal({
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
         style={{ maxWidth: width }}
         onClick={(e) => e.stopPropagation()}
         className={cn(
@@ -29,12 +59,18 @@ export default function Modal({
         )}
       >
         <div className="mb-5 flex items-center justify-between border-b border-gray-100 pb-3">
-          <h2 className="text-base font-semibold text-gray-900">{title}</h2>
+          <h2 id={titleId} className="text-base font-semibold text-gray-900">
+            {title}
+          </h2>
 
-          <SecondaryButton onClick={onClose}>Close</SecondaryButton>
+          {showClose && <SecondaryButton onClick={onClose}>Close</SecondaryButton>}
         </div>
 
         <div className="flex flex-col gap-4">{children}</div>
+
+        {footer && (
+          <div className="mt-6 flex justify-end gap-3">{footer}</div>
+        )}
       </div>
     </div>
   );

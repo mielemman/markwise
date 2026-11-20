@@ -11,6 +11,8 @@ import { refresh, me } from "./api/services/authApi";
 import useAuthStore from "./store/useAuthStore";
 import useAppStore from "./store/useAppStore";
 import { classroomApi } from "./api/services/classroomApi";
+import { CheckCircle2, Loader2 } from "lucide-react";
+import { useConfirm } from "./components/common/confirmContext";
 
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
@@ -34,6 +36,7 @@ function AuthenticatedApp() {
 
   const navigate = useNavigate();
   const location = useLocation();
+  const confirm = useConfirm();
 
   const [quotaRefreshTrigger, setQuotaRefreshTrigger] = useState(0);
   const triggerQuotaRefresh = () => setQuotaRefreshTrigger((prev) => prev + 1);
@@ -71,12 +74,14 @@ function AuthenticatedApp() {
   };
 
   const handleDeleteClassroom = async (classroomId) => {
-    if (
-      !window.confirm(
-        "Delete this classroom?\n\nThis will permanently delete all assessments, scans, and students.",
-      )
-    )
-      return;
+    const confirmed = await confirm({
+      title: "Delete this classroom?",
+      message:
+        "This will permanently delete all assessments, scans, and students.",
+      confirmLabel: "Delete classroom",
+      variant: "danger",
+    });
+    if (!confirmed) return;
     try {
       await classroomApi.remove(classroomId);
       removeClassroom(classroomId);
@@ -155,6 +160,27 @@ function AuthenticatedApp() {
   );
 }
 
+function AppLoading() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex h-screen w-full flex-col items-center justify-center gap-4 bg-gray-50"
+    >
+      <div className="flex items-center gap-2.5">
+        <div className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-white">
+          <CheckCircle2 size={18} />
+        </div>
+        <span className="text-lg font-semibold text-gray-900">Markwise</span>
+      </div>
+      <div className="flex items-center gap-2 text-xs text-gray-500">
+        <Loader2 size={14} className="animate-spin" />
+        Loading your workspace…
+      </div>
+    </div>
+  );
+}
+
 export default function App() {
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const setAccessToken = useAuthStore((s) => s.setAccessToken);
@@ -178,7 +204,7 @@ export default function App() {
     restoreSession();
   }, [logout, setAccessToken, setUser]);
 
-  if (loading) return <h2>Loading...</h2>;
+  if (loading) return <AppLoading />;
 
   return isAuthenticated ? <AuthenticatedApp /> : <Login />;
 }

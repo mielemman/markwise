@@ -1,41 +1,31 @@
-import SecondaryButton from "./SecondaryButton";
 import { cn } from "../../lib/cn";
 
-export default function Modal({
-  open,
-  title,
+/**
+ * Label + control wrapper. Wraps its control in a <label> so clicking the
+ * text focuses the field without needing ids.
+ */
+export default function FormField({
+  label,
+  required = false,
+  hint,
+  error,
+  className,
   children,
-  onClose,
-  width = "600px",
 }) {
-  if (!open) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 p-4"
-      onClick={onClose}
-    >
-      <div
-        style={{ maxWidth: width }}
-        onClick={(e) => e.stopPropagation()}
-        className={cn(
-          "w-full",
-          "max-h-[80vh]",
-          "overflow-y-auto",
-          "rounded-lg",
-          "bg-white",
-          "p-6",
-          "shadow-xl",
-        )}
-      >
-        <div className="mb-5 flex items-center justify-between border-b border-gray-100 pb-3">
-          <h2 className="text-base font-semibold text-gray-900">{title}</h2>
-
-          <SecondaryButton onClick={onClose}>Close</SecondaryButton>
-        </div>
-
-        <div className="flex flex-col gap-4">{children}</div>
-      </div>
-    </div>
+    <label className={cn("block", className)}>
+      {label && (
+        <span className="mb-1.5 block text-xs font-medium text-gray-700">
+          {label}
+          {required && <span className="text-danger"> *</span>}
+        </span>
+      )}
+      {children}
+      {error ? (
+        <span className="mt-1 block text-xs text-danger">{error}</span>
+      ) : (
+        hint && <span className="mt-1 block text-xs text-gray-500">{hint}</span>
+      )}
+    </label>
   );
 }

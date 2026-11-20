@@ -19,9 +19,13 @@ import useAppStore from "../../store/useAppStore";
 import { templateApi } from "../../api/services/templateApi";
 import { getStorageUsage } from "../../api/services/storageApi";
 import { AlertTriangle, ArrowLeft, CheckCircle, XCircle } from "lucide-react";
-import Card from "../../components/common/Card";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import SecondaryButton from "../../components/common/SecondaryButton";
+import Modal from "../../components/common/Modal";
+import FormField from "../../components/common/FormField";
+import Input from "../../components/common/Input";
+import Select from "../../components/common/Select";
+import { useConfirm } from "../../components/common/confirmContext";
 
 export default function Workspace({
   activeClassroom,
@@ -29,6 +33,7 @@ export default function Workspace({
   onQuotaChange,
 }) {
   const navigate = useNavigate();
+  const confirm = useConfirm();
   const selectedTemplateId = useAppStore((state) => state.selectedTemplateId);
   const draftTemplate = useAppStore((state) => state.draftTemplate);
 
@@ -153,9 +158,16 @@ export default function Workspace({
 
   const handleCancelWizard = async () => {
     if (wizardStep === 2) {
-      const confirmDelete = window.confirm(
-        "Your layout is already saved. Do you want to DELETE this unfinished template?\n\n• Click OK to permanently delete it.\n• Click Cancel to keep it in your library.",
-      );
+      // Dismissing (Escape/backdrop) resolves false = keep, matching the
+      // old window.confirm Cancel.
+      const confirmDelete = await confirm({
+        title: "Delete unfinished template?",
+        message:
+          "Your layout is already saved. Delete this unfinished template permanently, or keep it in your library?",
+        confirmLabel: "Delete template",
+        cancelLabel: "Keep in library",
+        variant: "danger",
+      });
 
       if (!confirmDelete) {
         setWizardStep(1);
@@ -224,52 +236,42 @@ export default function Workspace({
       )}
 
       {/* EXAM SETTINGS POPUP MODAL */}
-      {showSettingsModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 p-4">
-          <Card className="w-full max-w-md p-6">
-            <h3 className="text-lg font-bold text-gray-900">
-              Assessment Settings
-            </h3>
-            <div className="mt-5 space-y-4">
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Assessment Name
-                </label>
-                <input
-                  type="text"
-                  placeholder="e.g. Midterm Exam"
-                  value={examName}
-                  onChange={(e) => setExamName(e.target.value)}
-                  className="w-full rounded-md border border-gray-300 p-2 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Exam Type
-                </label>
-                <select
-                  value={examType}
-                  onChange={(e) => setExamType(e.target.value)}
-                  className="w-full rounded-md border border-gray-300 p-2 focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-                >
-                  <option value="Quiz">Quiz</option>
-                  <option value="Exam">Exam</option>
-                  <option value="Midterm">Midterm</option>
-                  <option value="Final">Final</option>
-                </select>
-              </div>
-            </div>
-            <div className="mt-6 flex justify-end gap-3">
-              <SecondaryButton onClick={() => setShowSettingsModal(false)}>
-                Cancel
-              </SecondaryButton>
-              <PrimaryButton onClick={handleConfirmSettings}>
-                Open Builder
-              </PrimaryButton>
-            </div>
-          </Card>
-        </div>
-      )}
+      <Modal
+        open={showSettingsModal}
+        title="Assessment Settings"
+        onClose={() => setShowSettingsModal(false)}
+        showClose={false}
+        width="448px"
+        footer={
+          <>
+            <SecondaryButton onClick={() => setShowSettingsModal(false)}>
+              Cancel
+            </SecondaryButton>
+            <PrimaryButton onClick={handleConfirmSettings}>
+              Open Builder
+            </PrimaryButton>
+          </>
+        }
+      >
+        <FormField label="Assessment Name">
+          <Input
+            placeholder="e.g. Midterm Exam"
+            value={examName}
+            onChange={(e) => setExamName(e.target.value)}
+          />
+        </FormField>
+        <FormField label="Exam Type">
+          <Select
+            value={examType}
+            onChange={(e) => setExamType(e.target.value)}
+          >
+            <option value="Quiz">Quiz</option>
+            <option value="Exam">Exam</option>
+            <option value="Midterm">Midterm</option>
+            <option value="Final">Final</option>
+          </Select>
+        </FormField>
+      </Modal>
 
       <Routes>
         <Route
