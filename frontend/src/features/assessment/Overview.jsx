@@ -138,7 +138,7 @@ export default function Overview({ templateId }) {
         onClose={() => setShowAnswerKey(false)}
         width="500px"
       >
-        <div className="overflow-hidden rounded-md border border-gray-200">
+        <div className="overflow-x-auto rounded-md border border-gray-200">
           <table className="w-full border-collapse text-left text-sm">
             <thead className="bg-gray-50/60">
               <tr>
