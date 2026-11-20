@@ -97,14 +97,14 @@ export default function AnswerKeyGrid({
   const numRows = Math.ceil(template.num_items / numColumns);
 
   return (
-    <Card className="mt-5 p-5">
-      <div className="mb-5 flex items-center justify-between">
+    <Card className="mt-5 p-4 md:p-5">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           {/* 2. Add the Back Button here */}
           {onBack && (
             <button
               onClick={onBack}
-              className="flex items-center gap-1 text-xs font-medium text-gray-500 hover:text-gray-800 mb-2 transition-colors"
+              className="-ml-1 mb-1 flex h-10 items-center gap-1 px-1 text-xs font-medium text-gray-500 transition-colors hover:text-gray-800 md:mb-2 md:ml-0 md:h-auto md:px-0"
             >
               ← Back to Layout Editor
             </button>
@@ -139,7 +139,9 @@ export default function AnswerKeyGrid({
       )}
 
       <div
-        className="grid auto-cols-max auto-flow-col gap-x-8 gap-y-3 overflow-x-auto rounded-md border border-gray-200 bg-gray-50 p-4"
+        // Below md: one item per row, full height (the inline grid rows and
+        // 400px cap only apply from md up).
+        className="grid auto-cols-max auto-flow-col gap-x-8 gap-y-3 overflow-x-auto rounded-md border border-gray-200 bg-gray-50 p-4 max-md:flex max-md:max-h-none! max-md:flex-col max-md:gap-2 max-md:p-3"
         style={{
           gridTemplateRows: `repeat(${numRows}, auto)`,
           maxHeight: "400px",
@@ -147,18 +149,18 @@ export default function AnswerKeyGrid({
       >
         {answers.map((answer, index) => (
           <div key={index} className="flex items-center gap-2">
-            <span className="w-5 text-right text-xs font-semibold text-gray-600">
+            <span className="w-5 text-right text-xs font-semibold text-gray-600 max-md:w-7 max-md:text-sm">
               {index + 1}.
             </span>
 
-            <div className="flex gap-1.5">
+            <div className="flex gap-1.5 max-md:gap-2">
               {choiceLabels.slice(0, template.num_choices).map((choice) => {
                 const isSelected = answer === choice;
                 return (
                   <div
                     key={choice}
                     onClick={() => handleBubbleClick(index, choice)}
-                    className={`flex h-6 w-6 cursor-pointer items-center justify-center rounded border text-[10px] font-semibold transition-colors ${
+                    className={`flex h-6 w-6 cursor-pointer items-center justify-center rounded border text-[10px] font-semibold transition-colors max-md:h-10 max-md:w-10 max-md:text-sm ${
                       isSelected
                         ? "border-primary bg-primary-subtle text-primary"
                         : "border-gray-200 bg-white text-gray-500 hover:border-primary/40 hover:bg-gray-50"
