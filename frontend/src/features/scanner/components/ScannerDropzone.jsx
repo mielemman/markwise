@@ -1,5 +1,7 @@
+import { useRef } from "react";
 import PrimaryButton from "../../../components/common/PrimaryButton";
-import { Upload, Camera, AlertTriangle } from "lucide-react";
+import SecondaryButton from "../../../components/common/SecondaryButton";
+import { Upload, Camera, AlertTriangle, ImagePlus } from "lucide-react";
 
 export default function ScannerDropzone({
   selectedTemplateId,
@@ -13,6 +15,12 @@ export default function ScannerDropzone({
   handleGradeSubmission,
   quotaExceeded = false, // NEW: Quota check prop
 }) {
+  // Phones: a second picker that opens the rear camera directly. It feeds
+  // the same handleChange as the regular picker (which still offers the
+  // camera, gallery and multi-select through the OS chooser).
+  const cameraInputRef = useRef(null);
+  const canPick = !quotaExceeded && !!selectedTemplateId;
+
   return (
     <>
       <div className="mb-4 flex items-start justify-between">
@@ -70,6 +78,19 @@ export default function ScannerDropzone({
           disabled={quotaExceeded}
           className="hidden"
         />
+        <input
+          ref={cameraInputRef}
+          type="file"
+          accept="image/*"
+          capture="environment"
+          onClick={(e) => {
+            // Allow re-taking after a reset.
+            e.currentTarget.value = "";
+          }}
+          onChange={handleChange}
+          disabled={quotaExceeded}
+          className="hidden"
+        />
 
         {quotaExceeded ? (
           <>
@@ -85,9 +106,16 @@ export default function ScannerDropzone({
           <>
             <Upload size={20} className="mb-2 text-primary" />
             <p className="text-sm font-medium text-gray-800">
-              {selectedTemplateId
-                ? "Drop papers here or choose files"
-                : "No assessment selected"}
+              {selectedTemplateId ? (
+                <>
+                  <span className="md:hidden">Tap to choose photos</span>
+                  <span className="hidden md:inline">
+                    Drop papers here or choose files
+                  </span>
+                </>
+              ) : (
+                "No assessment selected"
+              )}
             </p>
             {selectedTemplateId && (
               <p className="mt-1 text-xs text-gray-500">
@@ -101,7 +129,7 @@ export default function ScannerDropzone({
               <h4 className="type-label font-semibold text-gray-700">Preview</h4>
               <button
                 type="button"
-                className="text-xs text-gray-400 hover:text-gray-700 hover:underline"
+                className="-mr-2 inline-flex h-10 items-center rounded px-2 text-xs text-gray-500 hover:text-gray-700 hover:underline md:mr-0 md:h-auto md:px-0 md:text-gray-400"
                 onClick={() => fileInputRef.current?.click()}
               >
                 Change file
@@ -111,7 +139,7 @@ export default function ScannerDropzone({
             <img
               src={previewUrl}
               alt="Exam Preview"
-              className="mb-4 max-h-[300px] w-full rounded border border-gray-200 bg-white object-contain"
+              className="mb-4 max-h-[60dvh] w-full rounded border border-gray-200 bg-white object-contain md:max-h-[300px]"
             />
 
             <PrimaryButton
@@ -127,6 +155,17 @@ export default function ScannerDropzone({
           </div>
         )}
       </div>
+
+      {canPick && !previewUrl && (
+        <div className="mt-3 grid grid-cols-2 gap-2 md:hidden">
+          <PrimaryButton onClick={() => cameraInputRef.current?.click()}>
+            <Camera size={15} aria-hidden="true" /> Take photo
+          </PrimaryButton>
+          <SecondaryButton onClick={() => fileInputRef.current?.click()}>
+            <ImagePlus size={15} aria-hidden="true" /> Choose photos
+          </SecondaryButton>
+        </div>
+      )}
     </>
   );
 }

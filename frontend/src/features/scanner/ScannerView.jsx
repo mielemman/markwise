@@ -292,7 +292,7 @@ export default function ScannerView({
       {/*  Tightly Constrained Dropzone Area */}
       <div className="mx-auto max-w-2xl">
         <Card padding="none">
-          <div className="p-6 sm:p-8">
+          <div className="p-4 sm:p-8">
             {quotaExceeded ? (
               <div className="flex h-64 flex-col items-center justify-center rounded-xl border-2 border-dashed border-danger-line bg-danger-subtle p-6 text-center transition-all">
                 <div className="mb-3 grid h-12 w-12 place-items-center rounded-full bg-danger-muted text-danger shadow-sm">
@@ -335,10 +335,10 @@ export default function ScannerView({
         onClose={resetScanner}
         width="600px"
       >
-        <div className="space-y-6 pb-2 mt-2">
+        <div className="mt-2 space-y-4 pb-2 md:space-y-6">
           <BatchSummary batchSession={batchSession} overview={overview} />
 
-          <div className="flex flex-col items-center justify-center rounded-lg border border-success-line bg-success-subtle p-6 text-center shadow-sm">
+          <div className="flex flex-col items-center justify-center rounded-lg border border-success-line bg-success-subtle p-4 text-center shadow-sm md:p-6">
             <h3 className="type-section-title text-success-strong">
               ✓ Papers Saved Successfully
             </h3>
@@ -346,7 +346,7 @@ export default function ScannerView({
               Your results have been logged in the gradebook and item analysis
               has been updated.
             </p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <div className="mt-6 flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center sm:gap-3">
               <SecondaryButton onClick={resetScanner}>
                 Scan More Papers
               </SecondaryButton>
