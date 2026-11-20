@@ -114,17 +114,18 @@ export default function SemesterGradebook({ classroomId }) {
         />
       ) : (
         <Card padding="none">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[900px] text-left">
+          {/* Scrolls sideways on small screens; the student column sticks. */}
+          <div className="overflow-x-auto overscroll-x-contain">
+            <table className="w-full min-w-max text-left md:min-w-[900px]">
               <thead className="border-b border-gray-100 bg-gray-50/60">
                 <tr>
-                  <th className="sticky left-0 bg-gray-50/60 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500 shadow-[1px_0_0_0_var(--border-light)]">
+                  <th className="sticky left-0 z-10 bg-[color-mix(in_oklab,var(--color-gray-50)_60%,var(--color-white))] px-3 py-3 md:px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500 shadow-[1px_0_0_0_var(--border-light)]">
                     Student
                   </th>
                   {gradebook.assessments.map((assessment) => (
                     <th
                       key={assessment.id}
-                      className="px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500"
+                      className="max-w-40 px-3 py-3 md:max-w-none md:px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500"
                     >
                       {assessment.name}
                     </th>
@@ -135,7 +136,7 @@ export default function SemesterGradebook({ classroomId }) {
               <tbody className="divide-y divide-gray-100">
                 {gradebook.records.map((student) => (
                   <tr key={student.student_id} className="hover:bg-gray-50">
-                    <td className="sticky left-0 bg-white px-5 py-3 shadow-[1px_0_0_0_var(--border-light)]">
+                    <td className="sticky left-0 z-10 max-w-36 bg-white px-3 py-3 shadow-[1px_0_0_0_var(--border-light)] md:max-w-none md:px-5">
                       <p className="text-sm font-medium text-gray-900">
                         {student.student_name}
                       </p>
@@ -145,7 +146,10 @@ export default function SemesterGradebook({ classroomId }) {
                     </td>
 
                     {gradebook.assessments.map((assessment) => (
-                      <td key={assessment.id} className="px-5 py-3">
+                      <td
+                        key={assessment.id}
+                        className="whitespace-nowrap px-3 py-3 md:px-5"
+                      >
                         {student.assessments[assessment.id] ? (
                           <p className="text-sm font-semibold text-gray-900">
                             {student.assessments[assessment.id].score} /{" "}
