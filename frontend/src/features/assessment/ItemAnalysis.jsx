@@ -5,7 +5,7 @@ import { downloadCSV } from "../../utils/csvExport";
 import Card from "../../components/common/Card";
 import EmptyState from "../../components/common/EmptyState";
 import Select from "../../components/common/Select";
-import Badge from "../../components/common/Badge";
+import StatusDot from "../../components/common/StatusDot";
 import { Camera, Download } from "lucide-react";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import StatCard, { StatStrip } from "../../components/common/StatCard";
@@ -205,7 +205,7 @@ export default function ItemAnalysis({ templateId }) {
                       {item.correct_answer}
                     </span>
                   </div>
-                  <Badge variant={level.badge}>{level.label}</Badge>
+                  <StatusDot tone={level.badge}>{level.label}</StatusDot>
                 </div>
                 <div className="mt-2 flex items-center gap-3">
                   <div
@@ -309,7 +309,7 @@ export default function ItemAnalysis({ templateId }) {
                       </div>
                     </td>
                     <td className="px-5 py-2.5">
-                      <Badge variant={level.badge}>{level.label}</Badge>
+                      <StatusDot tone={level.badge}>{level.label}</StatusDot>
                     </td>
                   </tr>
                 );

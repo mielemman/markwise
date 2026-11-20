@@ -2,7 +2,6 @@ import { Link, useLocation, useNavigate, matchPath } from "react-router-dom";
 import { CheckCircle2, ChevronRight, Menu } from "lucide-react";
 import Tabs from "../common/Tabs";
 import UserMenu from "../common/UserMenu";
-import Badge from "../common/Badge";
 
 export default function Header({ navExpanded, onToggleNav, classroom }) {
   const location = useLocation();
@@ -175,7 +174,9 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
                   {assessment.name}
                 </h1>
                 {assessment.exam_type && (
-                  <Badge variant="neutral">{assessment.exam_type}</Badge>
+                  <span className="text-xs text-stone-500">
+                    {assessment.exam_type}
+                  </span>
                 )}
               </div>
               <p className="mt-0.5 text-xs text-stone-500">

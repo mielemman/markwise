@@ -1,6 +1,6 @@
 import Card from "../../components/common/Card";
 import StatCard, { StatStrip } from "../../components/common/StatCard";
-import Badge from "../../components/common/Badge";
+import StatusDot from "../../components/common/StatusDot";
 import EmptyState from "../../components/common/EmptyState";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import { ChevronRight } from "lucide-react";
@@ -94,9 +94,9 @@ export default function ClassroomOverview({ classroom }) {
 
                   <div className="flex items-center gap-3">
                     {assessment.review > 0 && (
-                      <Badge variant="warning">
+                      <StatusDot tone="warning">
                         {assessment.review} need review
-                      </Badge>
+                      </StatusDot>
                     )}
                     <ChevronRight size={15} className="text-stone-300" />
                   </div>

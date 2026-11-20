@@ -9,6 +9,7 @@ import Modal from "../../components/common/Modal";
 import EmptyState from "../../components/common/EmptyState";
 import LoadingState from "../../components/common/LoadingState";
 import ActionMenu from "../../components/common/ActionMenu";
+import StatusDot from "../../components/common/StatusDot";
 import AnnotationViewer from "../scanner/components/AnnotationViewer";
 import Input from "../../components/common/Input";
 import Select from "../../components/common/Select";
@@ -371,10 +372,10 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setStatusFilter(f.id)}
-                  className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-3 max-md:h-10 max-md:px-3.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 ${
+                  className={`inline-flex h-7 items-center gap-1.5 rounded-control border px-2.5 max-md:h-10 max-md:px-3.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     active
-                      ? "border-primary/30 bg-primary-subtle text-primary"
-                      : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
+                      ? "border-primary-line bg-primary-subtle text-primary"
+                      : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
                   }`}
                 >
                   {f.dot && (
@@ -385,7 +386,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   )}
                   {f.label}
                   <span
-                    className={`tabular-nums ${active ? "text-primary/70" : "text-stone-400"}`}
+                    className={`type-num ${active ? "text-primary" : "text-stone-500"}`}
                   >
                     {f.count}
                   </span>
@@ -737,39 +738,14 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
 }
 
 const STATUS_STYLES = {
-  Scanned: {
-    label: "Graded",
-    className: "bg-success-subtle text-success-emphasis ring-success-line",
-    dot: "bg-success",
-  },
-  "Needs Review": {
-    label: "Needs review",
-    className: "bg-warning-subtle text-warning-emphasis ring-warning-line",
-    dot: "bg-warning",
-  },
-  "Not Scanned": {
-    label: "Missing",
-    className: "bg-stone-100 text-stone-600 ring-stone-200",
-    dot: "bg-stone-400",
-  },
+  Scanned: { label: "Graded", tone: "success" },
+  "Needs Review": { label: "Needs review", tone: "warning" },
+  "Not Scanned": { label: "Missing", tone: "neutral" },
 };
 
 function StatusChip({ status }) {
-  const style = STATUS_STYLES[status] ?? {
-    ...STATUS_STYLES["Not Scanned"],
-    label: status,
-  };
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[11px] font-medium ring-1 ring-inset ${style.className}`}
-    >
-      <span
-        aria-hidden="true"
-        className={`h-1.5 w-1.5 rounded-full ${style.dot}`}
-      />
-      {style.label}
-    </span>
-  );
+  const style = STATUS_STYLES[status] ?? { tone: "neutral", label: status };
+  return <StatusDot tone={style.tone}>{style.label}</StatusDot>;
 }
 
 // Visual only: colour bands are 75%+ / 50%+ / below 50% of total items.

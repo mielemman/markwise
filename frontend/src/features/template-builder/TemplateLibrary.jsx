@@ -5,7 +5,7 @@ import useAppStore from "../../store/useAppStore";
 import { generatePDF } from "../../utils/pdfGenerator";
 import { templateApi } from "../../api/services/templateApi";
 import PrimaryButton from "../../components/common/PrimaryButton";
-import Badge from "../../components/common/Badge";
+import StatusDot from "../../components/common/StatusDot";
 import ActionMenu from "../../components/common/ActionMenu";
 import EmptyState from "../../components/common/EmptyState";
 import HiddenCanvas from "./components/HiddenCanvas";
@@ -127,8 +127,10 @@ export default function TemplateLibrary({
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <Badge variant="neutral">{template.exam_type}</Badge>
-                  <h3 className="type-section-title mt-2 text-stone-900">
+                  <p className="type-caption text-stone-500">
+                    {template.exam_type}
+                  </p>
+                  <h3 className="type-section-title mt-1 text-stone-900">
                     {template.name}
                   </h3>
                 </div>
@@ -176,7 +178,7 @@ export default function TemplateLibrary({
                     {template.answer_key.length === 1 ? "question" : "questions"}
                   </>
                 ) : (
-                  <Badge variant="warning">No answer key</Badge>
+                  <StatusDot tone="warning">No answer key</StatusDot>
                 )}
               </div>
 
