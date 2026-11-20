@@ -9,7 +9,10 @@ import PrimaryButton from "../../components/common/PrimaryButton";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import Input from "../../components/common/Input";
 import EmptyState from "../../components/common/EmptyState";
-import { Download, Search, Upload, UserPlus } from "lucide-react";
+import FormField from "../../components/common/FormField";
+import Modal from "../../components/common/Modal";
+import ActionMenu from "../../components/common/ActionMenu";
+import { Download, Search, Trash2, Upload, UserPlus } from "lucide-react";
 import Select from "../../components/common/Select";
 import { useConfirm } from "../../components/common/confirmContext";
 
@@ -23,6 +26,7 @@ export default function RosterManager({ classroomId }) {
     student_id: "",
   });
   const [isAdding, setIsAdding] = useState(false);
+  const [showAddModal, setShowAddModal] = useState(false);
   const [isUploading, setIsUploading] = useState(false);
   const fileInputRef = useRef(null);
 
@@ -200,8 +204,9 @@ export default function RosterManager({ classroomId }) {
   async function handleClearRoster() {
     const confirmed = await confirm({
       title: "Delete the entire roster?",
-      message:
-        "This will permanently remove every student in this classroom.",
+      message: `This will permanently remove all ${students.length} ${
+        students.length === 1 ? "student" : "students"
+      } from this classroom. This cannot be undone.`,
       confirmLabel: "Clear roster",
       variant: "danger",
     });
@@ -249,15 +254,11 @@ export default function RosterManager({ classroomId }) {
   return (
     <div className="mx-auto max-w-7xl space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <p className="mt-1 text-xs text-gray-500">
-            {students.length} enrolled students
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <SecondaryButton onClick={handleExport}>
-            <Download size={14} /> Export
-          </SecondaryButton>
+        <p className="type-caption text-gray-500">
+          {students.length} enrolled{" "}
+          {students.length === 1 ? "student" : "students"}
+        </p>
+        <div className="flex flex-wrap items-center gap-2">
           <input
             type="file"
             accept=".csv"
@@ -265,68 +266,115 @@ export default function RosterManager({ classroomId }) {
             onChange={handleFileUpload}
             className="hidden"
           />
-
           <SecondaryButton
             onClick={() => fileInputRef.current?.click()}
             disabled={isUploading}
           >
-            <Upload size={14} /> {isUploading ? "..." : "Upload CSV"}
+            <Upload size={14} aria-hidden="true" />{" "}
+            {isUploading ? "Uploading..." : "Upload CSV"}
           </SecondaryButton>
-          <SecondaryButton
-            onClick={handleClearRoster}
-            disabled={students.length === 0}
-            className="border-danger-line text-danger hover:bg-danger-subtle hover:text-danger-emphasis"
-          >
-            Clear Roster
+          <SecondaryButton onClick={handleExport} disabled={students.length === 0}>
+            <Download size={14} aria-hidden="true" /> Export
           </SecondaryButton>
+          <PrimaryButton onClick={() => setShowAddModal(true)}>
+            <UserPlus size={14} aria-hidden="true" /> Add student
+          </PrimaryButton>
+          <ActionMenu
+            label="More roster actions"
+            items={[
+              {
+                label: "Clear roster…",
+                icon: Trash2,
+                variant: "danger",
+                disabled: students.length === 0,
+                onSelect: handleClearRoster,
+              },
+            ]}
+          />
         </div>
       </div>
 
+      <Modal
+        open={showAddModal}
+        title="Add student"
+        onClose={() => setShowAddModal(false)}
+        showClose={false}
+        width="440px"
+        footer={
+          <>
+            <SecondaryButton onClick={() => setShowAddModal(false)}>
+              Done
+            </SecondaryButton>
+            <PrimaryButton
+              type="submit"
+              form="add-student-form"
+              disabled={isAdding}
+            >
+              <UserPlus size={14} aria-hidden="true" />
+              {isAdding ? "Adding..." : "Add student"}
+            </PrimaryButton>
+          </>
+        }
+      >
+        <form
+          id="add-student-form"
+          onSubmit={handleAddStudent}
+          className="flex flex-col gap-stack"
+        >
+          <FormField label="Full name" required>
+            <Input
+              required
+              autoFocus
+              placeholder="e.g. Maria Santos"
+              value={formData.student_name}
+              onChange={(e) =>
+                setFormData({ ...formData, student_name: e.target.value })
+              }
+            />
+          </FormField>
+          <FormField
+            label="Student ID"
+            hint="Papers are matched to students by the ID bubbled on the answer sheet."
+          >
+            <Input
+              placeholder="e.g. 2024001"
+              value={formData.student_id}
+              onChange={(e) =>
+                setFormData({ ...formData, student_id: e.target.value })
+              }
+            />
+          </FormField>
+        </form>
+        <p className="type-caption text-gray-500">
+          The form stays open so you can add several students in a row.
+        </p>
+      </Modal>
+
       <Card padding="none">
-        <div className="flex flex-col gap-2 border-b border-gray-100 p-3 lg:flex-row lg:items-center">
+        <div className="flex flex-col gap-2 border-b border-gray-100 p-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search
               size={14}
+              aria-hidden="true"
               className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
             />
             <Input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="pl-8"
-              placeholder="Search name or student ID"
+              placeholder="Search by name or student ID"
+              aria-label="Search students"
             />
           </div>
           <Select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="w-full lg:w-48"
+            className="w-full sm:w-48"
+            aria-label="Sort students"
           >
             <option>Alphabetical (A–Z)</option>
             <option>Alphabetical (Z–A)</option>
           </Select>
-
-          <div className="h-px w-full bg-gray-200 lg:h-9 lg:w-px" />
-
-          <form onSubmit={handleAddStudent} className="flex flex-1 gap-2">
-            <Input
-              required
-              placeholder="New student name"
-              value={formData.student_name}
-              onChange={(e) =>
-                setFormData({ ...formData, student_name: e.target.value })
-              }
-            />
-            <Input
-              placeholder="ID (e.g. 01)"
-              value={formData.student_id}
-              onChange={(e) =>
-                setFormData({ ...formData, student_id: e.target.value })
-              }
-            />
-            <PrimaryButton type="submit" disabled={isAdding}>
-              <UserPlus size={14} /> Add
-            </PrimaryButton>
-          </form>
         </div>
 
         <div className="overflow-x-auto">
@@ -339,7 +387,7 @@ export default function RosterManager({ classroomId }) {
               />
             </div>
           ) : (
-            <table className="w-full min-w-[1200px] text-left">
+            <table className="w-full min-w-[560px] text-left">
               <thead className="bg-gray-50/60">
                 <tr>
                   <th className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
