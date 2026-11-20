@@ -537,9 +537,10 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
         width="1100px" // Wider modal to fit both panels comfortably
       >
         {selectedScan && (
-          <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 mt-2">
+          <div className="mt-2 grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-[2fr_1fr]">
             {/* LEFT COLUMN: The Visual Paper */}
-            <div className="bg-gray-50 rounded-lg overflow-hidden border border-gray-200">
+            {/* Container only; AnnotationViewer brings its own frame. */}
+            <div className="overflow-hidden rounded-lg border-gray-200 md:border md:bg-gray-50">
               {selectedScan.original_image_url ? (
                 <AnnotationViewer
                   imageUrl={selectedScan.original_image_url}

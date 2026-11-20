@@ -137,7 +137,7 @@ export default function ActionMenu({
         }}
         onKeyDown={onTriggerKeyDown}
         className={cn(
-          "grid h-8 w-8 place-items-center rounded-md text-gray-400 transition-colors",
+          "grid h-8 w-8 place-items-center rounded-md text-gray-400 transition-colors max-md:h-10 max-md:w-10",
           "hover:bg-gray-100 hover:text-gray-700",
           "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
           open && "bg-gray-100 text-gray-700",
@@ -176,7 +176,7 @@ export default function ActionMenu({
                   item.onSelect?.(e);
                 }}
                 className={cn(
-                  "flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-medium transition-colors",
+                  "flex w-full items-center gap-2 px-3 py-2 text-left text-xs font-medium transition-colors max-md:min-h-11 max-md:text-sm",
                   "focus:outline-none disabled:cursor-not-allowed disabled:opacity-50",
                   item.variant === "danger"
                     ? "text-danger hover:bg-danger-subtle focus:bg-danger-subtle"

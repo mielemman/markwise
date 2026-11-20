@@ -14,9 +14,11 @@ const variants = {
     "bg-warning text-white font-semibold hover:bg-warning-emphasis focus:ring-warning/30",
 };
 
+// max-md:h-10 keeps every button a 40px tap target on phones without
+// changing the desktop sizes (and survives a caller's own h-* override).
 const sizes = {
-  sm: "h-8 px-3 text-[11px]",
-  md: "h-9 px-3 text-xs", // Updated to Figma standard
+  sm: "h-8 px-3 text-[11px] max-md:h-10",
+  md: "h-9 px-3 text-xs max-md:h-10", // Updated to Figma standard
   lg: "h-10 px-5 text-sm",
 };
 

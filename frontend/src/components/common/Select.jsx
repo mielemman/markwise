@@ -4,12 +4,12 @@ export default function Select({ className, children, ...props }) {
   return (
     <select
       className={cn(
-        "h-9 w-full",
+        "h-9 w-full max-md:h-10",
         "rounded-md",
         "border border-gray-200",
         "bg-white",
         "px-3",
-        "text-xs text-gray-700",
+        "text-xs text-gray-700 max-md:text-base",
         "outline-none",
         "transition-colors",
         "focus:border-primary/60 focus:ring-2 focus:ring-primary/15",
