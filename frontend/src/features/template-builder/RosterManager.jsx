@@ -259,7 +259,7 @@ export default function RosterManager({ classroomId }) {
     });
 
   return (
-    <div className="mx-auto max-w-7xl space-y-4">
+    <div className="mx-auto w-full max-w-7xl space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <p className="type-caption text-gray-500">
           {students.length} enrolled{" "}
