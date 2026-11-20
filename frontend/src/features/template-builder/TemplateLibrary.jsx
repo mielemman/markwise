@@ -10,6 +10,7 @@ import SecondaryButton from "../../components/common/SecondaryButton";
 import DangerButton from "../../components/common/DangerButton";
 import EmptyState from "../../components/common/EmptyState";
 import HiddenCanvas from "./components/HiddenCanvas";
+import { useConfirm } from "../../components/common/confirmContext";
 
 export default function TemplateLibrary({
   templates,
@@ -18,6 +19,7 @@ export default function TemplateLibrary({
   onEdit,
 }) {
   const navigate = useNavigate();
+  const confirm = useConfirm();
   const selectedTemplateId = useAppStore((state) => state.selectedTemplateId);
   const setSelectedTemplateId = useAppStore(
     (state) => state.setSelectedTemplateId,
@@ -54,9 +56,13 @@ export default function TemplateLibrary({
 
   const handleDelete = async (e, id) => {
     e.stopPropagation();
-    const confirmed = window.confirm(
-      "Delete this template?\n\nThis will also delete:\n• Answer Key\n• Scan Results\n\nThis action cannot be undone.",
-    );
+    const confirmed = await confirm({
+      title: "Delete this template?",
+      message:
+        "This will also delete:\n• Answer Key\n• Scan Results\n\nThis action cannot be undone.",
+      confirmLabel: "Delete template",
+      variant: "danger",
+    });
 
     if (!confirmed) return;
 

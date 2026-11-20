@@ -11,6 +11,7 @@ import SecondaryButton from "../../components/common/SecondaryButton";
 import Card from "../../components/common/Card";
 import Modal from "../../components/common/Modal";
 import { RefreshCw, XCircle } from "lucide-react";
+import { useConfirm } from "../../components/common/confirmContext";
 
 export default function ScannerView({
   templates = [],
@@ -18,6 +19,7 @@ export default function ScannerView({
   quotaExceeded = false,
 }) {
   const navigate = useNavigate();
+  const confirm = useConfirm();
   const [selectedTemplateId, setSelectedTemplateId] = useState("");
   const [dragActive, setDragActive] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
@@ -158,7 +160,12 @@ export default function ScannerView({
   };
 
   const handleRegrade = async () => {
-    if (!window.confirm("Regrade every scanned paper in this assessment?")) {
+    const confirmed = await confirm({
+      title: "Regrade assessment",
+      message: "Regrade every scanned paper in this assessment?",
+      confirmLabel: "Regrade",
+    });
+    if (!confirmed) {
       return;
     }
     try {

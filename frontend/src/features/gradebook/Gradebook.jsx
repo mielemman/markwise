@@ -21,8 +21,10 @@ import {
   ImageMinus,
   AlertTriangle,
 } from "lucide-react";
+import { useConfirm } from "../../components/common/confirmContext";
 
 export default function Gradebook({ classroomId, onQuotaChange }) {
+  const confirm = useConfirm();
   const [scans, setScans] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -68,12 +70,14 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
 
   // --- SEAMLESS DELETION METHODS ---
   const handleDeleteRecord = async (scanId) => {
-    if (
-      !window.confirm(
+    const confirmed = await confirm({
+      title: "Delete record",
+      message:
         "Delete this record permanently? The grade and image will be lost.",
-      )
-    )
-      return;
+      confirmLabel: "Delete record",
+      variant: "danger",
+    });
+    if (!confirmed) return;
     try {
       setScans((prev) => prev.filter((s) => s.scan_id !== scanId));
       await api.delete(`/scans/${scanId}`);
@@ -84,8 +88,13 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
   };
 
   const handleDeleteImage = async (scanId) => {
-    if (!window.confirm("Delete the paper image? The grade will be kept."))
-      return;
+    const confirmed = await confirm({
+      title: "Delete paper image",
+      message: "Delete the paper image? The grade will be kept.",
+      confirmLabel: "Delete image",
+      variant: "danger",
+    });
+    if (!confirmed) return;
     try {
       setScans((prev) =>
         prev.map((s) =>
@@ -100,12 +109,14 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
   };
 
   const handleBulkDeleteImages = async () => {
-    if (
-      !window.confirm(
+    const confirmed = await confirm({
+      title: "Delete all paper images",
+      message:
         "Are you sure? This will delete all paper images to free up space. Grades will NOT be affected.",
-      )
-    )
-      return;
+      confirmLabel: "Delete images",
+      variant: "danger",
+    });
+    if (!confirmed) return;
     setIsDeleting(true);
     try {
       const scansWithImages = scans.filter(
@@ -125,12 +136,14 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
   };
 
   const handleBulkDeleteRecords = async () => {
-    if (
-      !window.confirm(
+    const confirmed = await confirm({
+      title: "Delete all records",
+      message:
         "WARNING: This will wipe out EVERY grade and image in this assessment. This cannot be undone.",
-      )
-    )
-      return;
+      confirmLabel: "Delete everything",
+      variant: "danger",
+    });
+    if (!confirmed) return;
     setIsDeleting(true);
     try {
       const validScans = scans.filter((s) => s.scan_id);

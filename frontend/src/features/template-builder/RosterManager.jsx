@@ -11,8 +11,10 @@ import Input from "../../components/common/Input";
 import EmptyState from "../../components/common/EmptyState";
 import { Download, Search, Upload, UserPlus } from "lucide-react";
 import Select from "../../components/common/Select";
+import { useConfirm } from "../../components/common/confirmContext";
 
 export default function RosterManager({ classroomId }) {
+  const confirm = useConfirm();
   const [students, setStudents] = useState([]);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("Alphabetical (A–Z)");
@@ -179,7 +181,13 @@ export default function RosterManager({ classroomId }) {
   }
 
   async function handleDelete(studentId) {
-    if (!window.confirm("Remove this student?")) return;
+    const confirmed = await confirm({
+      title: "Remove student",
+      message: "Remove this student?",
+      confirmLabel: "Remove student",
+      variant: "danger",
+    });
+    if (!confirmed) return;
     try {
       await api.delete(`/roster/student/${studentId}`);
       await fetchRoster();
@@ -190,12 +198,14 @@ export default function RosterManager({ classroomId }) {
   }
 
   async function handleClearRoster() {
-    if (
-      !window.confirm(
-        "Delete the entire roster?\n\nThis will permanently remove every student in this classroom.",
-      )
-    )
-      return;
+    const confirmed = await confirm({
+      title: "Delete the entire roster?",
+      message:
+        "This will permanently remove every student in this classroom.",
+      confirmLabel: "Clear roster",
+      variant: "danger",
+    });
+    if (!confirmed) return;
 
     try {
       await api.delete(`/roster/class/${classroomId}`);
