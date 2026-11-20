@@ -73,94 +73,98 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
   // scrolls; the title + tabs scroll away to save vertical space.
   return (
     <>
-    <header
-      className={`sticky top-0 z-30 shrink-0 border-b bg-white md:static ${
-        showClassroomHeader
-          ? "border-gray-100 md:border-b-0"
-          : "border-gray-200"
-      }`}
-    >
-      <div className="flex h-14 items-center gap-2 px-3 md:gap-3 md:px-5">
-        <button
-          type="button"
-          onClick={onToggleNav}
-          aria-label="Toggle navigation"
-          aria-controls="app-sidebar"
-          aria-expanded={!!navExpanded}
-          className="grid h-10 w-10 place-items-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-700 md:h-auto md:w-auto md:p-1.5 md:text-gray-400"
-        >
-          <Menu size={18} className="md:h-[17px] md:w-[17px]" aria-hidden="true" />
-        </button>
+      <header
+        className={`sticky top-0 z-30 shrink-0 border-b bg-white md:static ${
+          showClassroomHeader
+            ? "border-gray-100 md:border-b-0"
+            : "border-gray-200"
+        }`}
+      >
+        <div className="flex h-14 items-center gap-2 px-3 md:gap-3 md:px-5">
+          <button
+            type="button"
+            onClick={onToggleNav}
+            aria-label="Toggle navigation"
+            aria-controls="app-sidebar"
+            aria-expanded={!!navExpanded}
+            className="grid h-10 w-10 place-items-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-700 md:h-auto md:w-auto md:p-1.5 md:text-gray-400"
+          >
+            <Menu
+              size={18}
+              className="md:h-[17px] md:w-[17px]"
+              aria-hidden="true"
+            />
+          </button>
 
-        <Link
-          to="/"
-          aria-label="Markwise home"
-          className="flex h-10 items-center gap-2 md:hidden"
-        >
-          <span className="grid h-7 w-7 place-items-center rounded-md bg-primary text-white">
-            <CheckCircle2 size={15} aria-hidden="true" />
-          </span>
-          <span className="text-sm font-semibold tracking-[-0.02em] text-gray-900 sm:hidden">
-            Markwise
-          </span>
-        </Link>
-
-        <div className="hidden items-center gap-1.5 text-xs text-black-400 sm:flex">
-          <Link to="/" className="hover:text-gray-700">
-            Dashboard
+          <Link
+            to="/"
+            aria-label="Markwise home"
+            className="flex h-10 items-center gap-2 md:hidden"
+          >
+            <span className="grid h-7 w-7 place-items-center rounded-md bg-primary text-white">
+              <CheckCircle2 size={15} aria-hidden="true" />
+            </span>
+            <span className="text-sm font-semibold tracking-[-0.02em] text-gray-900 sm:hidden">
+              Markwise
+            </span>
           </Link>
 
-          {isClassroomView && classroom && (
-            <>
-              <ChevronRight size={12} />
-              <Link
-                to={`/classrooms/${classroom.id}`}
-                className="font-medium text-gray-700 hover:text-gray-900"
-              >
-                {classroom.code || classroom.name}
-              </Link>
+          <div className="hidden items-center gap-1.5 text-xs text-black-400 sm:flex">
+            <Link to="/" className="hover:text-gray-700">
+              Dashboard
+            </Link>
 
-              {isAssessmentView && assessment && (
-                <>
-                  <ChevronRight size={12} />
-                  <span className="max-w-48 truncate font-medium text-primary">
-                    {assessment.name}
-                  </span>
-                </>
-              )}
+            {isClassroomView && classroom && (
+              <>
+                <ChevronRight size={12} />
+                <Link
+                  to={`/classrooms/${classroom.id}`}
+                  className="font-medium text-gray-700 hover:text-gray-900"
+                >
+                  {classroom.code || classroom.name}
+                </Link>
 
-              {isBuilderView && (
-                <>
-                  <ChevronRight size={12} />
-                  <span className="max-w-48 truncate font-medium text-primary">
-                    Template Builder
-                  </span>
-                </>
-              )}
-            </>
-          )}
+                {isAssessmentView && assessment && (
+                  <>
+                    <ChevronRight size={12} />
+                    <span className="max-w-48 truncate font-medium text-primary">
+                      {assessment.name}
+                    </span>
+                  </>
+                )}
 
-          {isArchive && (
-            <>
-              <ChevronRight size={12} />
-              <span className="font-medium text-gray-700">Archive</span>
-            </>
-          )}
+                {isBuilderView && (
+                  <>
+                    <ChevronRight size={12} />
+                    <span className="max-w-48 truncate font-medium text-primary">
+                      Template Builder
+                    </span>
+                  </>
+                )}
+              </>
+            )}
 
-          {isSettings && (
-            <>
-              <ChevronRight size={12} />
-              <span className="font-medium text-gray-700">Settings</span>
-            </>
-          )}
+            {isArchive && (
+              <>
+                <ChevronRight size={12} />
+                <span className="font-medium text-gray-700">Archive</span>
+              </>
+            )}
+
+            {isSettings && (
+              <>
+                <ChevronRight size={12} />
+                <span className="font-medium text-gray-700">Settings</span>
+              </>
+            )}
+          </div>
+
+          {/* RIGHT SIDE MENU */}
+          <div className="ml-auto flex items-center gap-2">
+            <UserMenu />
+          </div>
         </div>
-
-        {/* RIGHT SIDE MENU */}
-        <div className="ml-auto flex items-center gap-2">
-          <UserMenu />
-        </div>
-      </div>
-    </header>
+      </header>
 
       {showClassroomHeader && (
         <div className="shrink-0 border-b border-gray-200 bg-white px-4 md:px-7">
