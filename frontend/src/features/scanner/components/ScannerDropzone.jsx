@@ -17,9 +17,9 @@ export default function ScannerDropzone({
     <>
       <div className="mb-4 flex items-start justify-between">
         <div>
-          <h3 className="type-card-title text-gray-900">Image Input</h3>
+          <h3 className="type-card-title text-gray-900">Upload answer sheets</h3>
           <p className="mt-0.5 text-xs text-gray-500">
-            Select an exam above, then upload the paper here.
+            Upload photos of completed answer sheets.
           </p>
         </div>
         <Camera size={18} className="text-primary" />
@@ -87,11 +87,11 @@ export default function ScannerDropzone({
             <p className="text-sm font-medium text-gray-800">
               {selectedTemplateId
                 ? "Drop papers here or choose files"
-                : "Select an exam above first"}
+                : "No assessment selected"}
             </p>
             {selectedTemplateId && (
               <p className="mt-1 text-xs text-gray-500">
-                PDF, JPG, or PNG · up to 50 files per batch
+                Image files (JPG, PNG) · select several to grade a batch
               </p>
             )}
           </>

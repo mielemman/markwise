@@ -7,6 +7,7 @@ import TemplateSelector from "./components/TemplateSelector";
 import StatusBanner from "./components/StatusBanner";
 import BatchSummary from "./components/BatchSummary";
 import PrimaryButton from "../../components/common/PrimaryButton";
+import Button from "../../components/common/Button";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import Card from "../../components/common/Card";
 import Modal from "../../components/common/Modal";
@@ -211,7 +212,7 @@ export default function ScannerView({
       setStatus({
         loading: false,
         message:
-          "Please select a valid exam with a saved answer key from the dropdown above!",
+          "This assessment has no saved answer key yet. Set one via Edit layout on the Assessments tab, then try again.",
         error: true,
       });
       return;
@@ -268,15 +269,18 @@ export default function ScannerView({
   return (
     <div className="mx-auto max-w-7xl space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <p className="mt-1 text-xs text-gray-500">
-            Upload scans individually or in a batch. Markwise will match
-            students and score responses.
-          </p>
-        </div>
-        <SecondaryButton onClick={handleRegrade}>
-          <RefreshCw size={14} /> Regrade Assessment
-        </SecondaryButton>
+        <p className="type-caption text-gray-500">
+          Upload one paper or a whole batch. Markwise matches each paper to a
+          student and scores it.
+        </p>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={handleRegrade}
+          title="Re-score every scanned paper against the current answer key"
+        >
+          <RefreshCw size={13} aria-hidden="true" /> Regrade all papers
+        </Button>
       </div>
 
       <TemplateSelector

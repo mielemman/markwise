@@ -6,6 +6,8 @@ const variants = {
     "bg-primary text-white font-semibold hover:bg-primary-hover focus:ring-primary/30",
   secondary:
     "border border-gray-200 bg-white text-gray-700 font-medium hover:bg-gray-50 focus:ring-gray-200",
+  ghost:
+    "bg-transparent text-gray-600 font-medium hover:bg-gray-100 hover:text-gray-900 focus:ring-gray-200",
   danger:
     "bg-danger text-white font-semibold hover:bg-danger-emphasis focus:ring-danger/30",
   warning:
