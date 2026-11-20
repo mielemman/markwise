@@ -54,7 +54,7 @@ export default function ClassroomOverview({ classroom }) {
             </div>
             <button
               onClick={() => navigate(`/classrooms/${classroom.id}/templates`)}
-              className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-primary hover:underline"
+              className="-mr-2 inline-flex min-h-10 shrink-0 items-center gap-1 px-2 text-xs font-semibold text-primary hover:underline md:mr-0 md:min-h-0 md:px-0"
             >
               View all <ChevronRight size={14} aria-hidden="true" />
             </button>
@@ -149,7 +149,7 @@ export default function ClassroomOverview({ classroom }) {
                         `/classrooms/${classroom.id}/templates/${assessment.id}/gradebook`,
                       )
                     }
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                    className="-ml-2 inline-flex min-h-10 items-center gap-1 px-2 text-xs font-semibold text-primary hover:underline md:ml-0 md:min-h-0 md:px-0"
                   >
                     Review papers
                   </button>
