@@ -73,7 +73,7 @@ export default function SemesterGradebook({ classroomId }) {
     <div className="mx-auto max-w-7xl space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-1 text-xs text-stone-500">
             Raw scores of all created assessments by class.
           </p>
         </div>
@@ -117,15 +117,15 @@ export default function SemesterGradebook({ classroomId }) {
           {/* Scrolls sideways on small screens; the student column sticks. */}
           <div className="overflow-x-auto overscroll-x-contain">
             <table className="w-full min-w-max text-left md:min-w-[900px]">
-              <thead className="border-b border-gray-100 bg-gray-50/60">
+              <thead className="border-b border-stone-100 bg-stone-50/60">
                 <tr>
-                  <th className="sticky left-0 z-10 bg-[color-mix(in_oklab,var(--color-gray-50)_60%,var(--color-white))] px-3 py-3 md:px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500 shadow-[1px_0_0_0_var(--border-light)]">
+                  <th className="sticky left-0 z-10 bg-[color-mix(in_oklab,var(--color-stone-50)_60%,var(--color-white))] px-3 py-3 md:px-5 text-[11px] font-semibold uppercase tracking-wide text-stone-500 shadow-[1px_0_0_0_var(--border-light)]">
                     Student
                   </th>
                   {gradebook.assessments.map((assessment) => (
                     <th
                       key={assessment.id}
-                      className="max-w-40 px-3 py-3 md:max-w-none md:px-5 text-[11px] font-semibold uppercase tracking-wide text-gray-500"
+                      className="max-w-40 px-3 py-3 md:max-w-none md:px-5 text-[11px] font-semibold uppercase tracking-wide text-stone-500"
                     >
                       {assessment.name}
                     </th>
@@ -133,14 +133,14 @@ export default function SemesterGradebook({ classroomId }) {
                 </tr>
               </thead>
 
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-stone-100">
                 {gradebook.records.map((student) => (
-                  <tr key={student.student_id} className="hover:bg-gray-50">
+                  <tr key={student.student_id} className="hover:bg-stone-50">
                     <td className="sticky left-0 z-10 max-w-36 bg-white px-3 py-3 shadow-[1px_0_0_0_var(--border-light)] md:max-w-none md:px-5">
-                      <p className="text-sm font-medium text-gray-900">
+                      <p className="text-sm font-medium text-stone-900">
                         {student.student_name}
                       </p>
-                      <p className="mt-0.5 text-[11px] text-gray-500">
+                      <p className="mt-0.5 text-[11px] text-stone-500">
                         {student.student_id}
                       </p>
                     </td>
@@ -151,16 +151,16 @@ export default function SemesterGradebook({ classroomId }) {
                         className="whitespace-nowrap px-3 py-3 md:px-5"
                       >
                         {student.assessments[assessment.id] ? (
-                          <p className="text-sm font-semibold text-gray-900">
+                          <p className="text-sm font-semibold text-stone-900">
                             {student.assessments[assessment.id].score} /{" "}
                             {student.assessments[assessment.id].total_items}
                           </p>
                         ) : (
                           <>
-                            <p className="text-sm font-medium text-gray-400">
+                            <p className="text-sm font-medium text-stone-400">
                               Pending
                             </p>
-                            <p className="mt-0.5 text-[11px] text-gray-400">
+                            <p className="mt-0.5 text-[11px] text-stone-400">
                               —
                             </p>
                           </>

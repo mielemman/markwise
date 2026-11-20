@@ -128,7 +128,7 @@ function AuthenticatedApp() {
   };
 
   return (
-    <div className="flex min-h-dvh w-full bg-gray-50 text-gray-900 md:h-screen md:overflow-hidden">
+    <div className="flex min-h-dvh w-full bg-stone-50 text-stone-900 md:h-screen md:overflow-hidden">
       {drawerOpen && (
         <div
           aria-hidden="true"
@@ -153,7 +153,7 @@ function AuthenticatedApp() {
           classroom={activeClassroom}
           onLogout={logout}
         />
-        <main className="flex-1 bg-gray-50 md:overflow-y-auto">
+        <main className="flex-1 bg-stone-50 md:overflow-y-auto">
           <Routes>
             <Route
               path="/"
@@ -200,15 +200,15 @@ function AppLoading() {
     <div
       role="status"
       aria-live="polite"
-      className="flex h-screen w-full flex-col items-center justify-center gap-4 bg-gray-50"
+      className="flex h-screen w-full flex-col items-center justify-center gap-4 bg-stone-50"
     >
       <div className="flex items-center gap-2.5">
         <div className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-white">
           <CheckCircle2 size={18} />
         </div>
-        <span className="text-lg font-semibold text-gray-900">Markwise</span>
+        <span className="text-lg font-semibold text-stone-900">Markwise</span>
       </div>
-      <div className="flex items-center gap-2 text-xs text-gray-500">
+      <div className="flex items-center gap-2 text-xs text-stone-500">
         <Loader2 size={14} className="animate-spin" />
         Loading your workspace…
       </div>

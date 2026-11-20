@@ -20,7 +20,7 @@ export default function ToolboxSidebar({
 }) {
   return (
     <Card className="flex w-64 flex-col gap-3 p-4">
-      <h3 className="type-card-title text-gray-900">Workspace</h3>
+      <h3 className="type-card-title text-stone-900">Workspace</h3>
 
       <div className="flex gap-2">
         <button
@@ -39,7 +39,7 @@ export default function ToolboxSidebar({
         </button>
       </div>
 
-      <div className="flex items-center gap-2 rounded border bg-gray-50 p-1">
+      <div className="flex items-center gap-2 rounded border bg-stone-50 p-1">
         <button
           onClick={() => setZoom(Math.max(0.5, zoom - 0.1))}
           className="px-2 text-lg font-bold"
@@ -59,7 +59,7 @@ export default function ToolboxSidebar({
 
       <button
         onClick={() => setIsPreviewMode(!isPreviewMode)}
-        className={`rounded border p-2 text-xs font-medium transition-colors ${isPreviewMode ? "bg-primary text-white border-primary" : "bg-white hover:bg-gray-50"}`}
+        className={`rounded border p-2 text-xs font-medium transition-colors ${isPreviewMode ? "bg-primary text-white border-primary" : "bg-white hover:bg-stone-50"}`}
       >
         {isPreviewMode ? "Exit Preview" : "Print Preview"}
       </button>
@@ -74,30 +74,30 @@ export default function ToolboxSidebar({
         <option value="LEGAL">Legal (Long)</option>
       </Select>
 
-      <hr className="my-2 border-gray-200" />
+      <hr className="my-2 border-stone-200" />
 
-      <h3 className="type-card-title text-gray-900">Add Blocks</h3>
+      <h3 className="type-card-title text-stone-900">Add Blocks</h3>
       <button
         onClick={() => addElement("header_block")}
-        className="rounded border bg-white p-2 text-xs font-medium hover:bg-gray-50 shadow-sm"
+        className="rounded border bg-white p-2 text-xs font-medium hover:bg-stone-50 shadow-sm"
       >
         + Student Info Header
       </button>
       <button
         onClick={() => addElement("text_field")}
-        className="rounded border bg-white p-2 text-xs hover:bg-gray-50 shadow-sm"
+        className="rounded border bg-white p-2 text-xs hover:bg-stone-50 shadow-sm"
       >
         + Custom Text
       </button>
       <button
         onClick={() => addElement("id_grid")}
-        className="rounded border bg-white p-2 text-xs hover:bg-gray-50 shadow-sm"
+        className="rounded border bg-white p-2 text-xs hover:bg-stone-50 shadow-sm"
       >
         + Student ID Grid
       </button>
       <button
         onClick={() => addElement("question_block")}
-        className="rounded border bg-white p-2 text-xs hover:bg-gray-50 shadow-sm"
+        className="rounded border bg-white p-2 text-xs hover:bg-stone-50 shadow-sm"
       >
         + Question Block
       </button>

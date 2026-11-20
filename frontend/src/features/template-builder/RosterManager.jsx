@@ -269,7 +269,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
   return (
     <div className="mx-auto w-full max-w-7xl space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <p className="type-caption text-gray-500">
+        <p className="type-caption text-stone-500">
           {students.length} enrolled{" "}
           {students.length === 1 ? "student" : "students"}
         </p>
@@ -366,18 +366,18 @@ export default function RosterManager({ classroomId, onRosterChange }) {
             />
           </FormField>
         </form>
-        <p className="type-caption text-gray-500">
+        <p className="type-caption text-stone-500">
           The form stays open so you can add several students in a row.
         </p>
       </Modal>
 
       <Card padding="none">
-        <div className="flex flex-col gap-2 border-b border-gray-100 p-3 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-2 border-b border-stone-100 p-3 sm:flex-row sm:items-center">
           <div className="relative flex-1">
             <Search
               size={14}
               aria-hidden="true"
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"
             />
             <Input
               value={query}
@@ -423,7 +423,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
           ) : (
             <>
               {/* Below md: one card per student instead of the table. */}
-              <ul className="divide-y divide-gray-100 md:hidden">
+              <ul className="divide-y divide-stone-100 md:hidden">
                 {filteredAndSorted.map((student) => (
                   <li key={student.id} className="px-4 py-3">
                     {editingId === student.id ? (
@@ -462,10 +462,10 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                     ) : (
                       <div className="flex items-center justify-between gap-3">
                         <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-gray-900">
+                          <p className="truncate text-sm font-medium text-stone-900">
                             {student.name}
                           </p>
-                          <p className="mt-0.5 text-xs tabular-nums text-gray-500">
+                          <p className="mt-0.5 text-xs tabular-nums text-stone-500">
                             {student.student_id || "No student ID"}
                           </p>
                         </div>
@@ -491,22 +491,22 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                 ))}
               </ul>
               <table className="hidden w-full min-w-[560px] text-left md:table">
-                <thead className="bg-gray-50/60">
+                <thead className="bg-stone-50/60">
                   <tr>
-                    <th className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                    <th className="border-b border-stone-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-stone-500">
                       Student ID
                     </th>
-                    <th className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                    <th className="border-b border-stone-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-stone-500">
                       Name
                     </th>
-                    <th className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500 text-right">
+                    <th className="border-b border-stone-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-stone-500 text-right">
                       Actions
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-stone-100">
                   {filteredAndSorted.map((student) => (
-                    <tr key={student.id} className="hover:bg-gray-50">
+                    <tr key={student.id} className="hover:bg-stone-50">
                       {editingId === student.id ? (
                         <>
                           <td className="px-5 py-2">
@@ -541,7 +541,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                               </button>
                               <button
                                 onClick={() => setEditingId(null)}
-                                className="text-xs font-medium text-gray-500 hover:underline"
+                                className="text-xs font-medium text-stone-500 hover:underline"
                               >
                                 Cancel
                               </button>
@@ -550,10 +550,10 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                         </>
                       ) : (
                         <>
-                          <td className="px-5 py-3 text-xs font-medium text-gray-600">
+                          <td className="px-5 py-3 text-xs font-medium text-stone-600">
                             {student.student_id || "—"}
                           </td>
-                          <td className="px-5 py-3 text-sm font-medium text-gray-900">
+                          <td className="px-5 py-3 text-sm font-medium text-stone-900">
                             {student.name}
                           </td>
                           <td className="px-5 py-3 text-right">

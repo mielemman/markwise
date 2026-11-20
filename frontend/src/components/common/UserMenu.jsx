@@ -44,24 +44,24 @@ export default function UserMenu() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-9 z-40 w-44 overflow-hidden rounded-md border border-gray-200 bg-white py-1 shadow-lg">
-          <button className="flex w-full items-center gap-2 px-3 py-3 text-left text-xs text-gray-700 hover:bg-gray-50 md:py-2">
+        <div className="absolute right-0 top-9 z-40 w-44 overflow-hidden rounded-md border border-stone-200 bg-white py-1 shadow-lg">
+          <button className="flex w-full items-center gap-2 px-3 py-3 text-left text-xs text-stone-700 hover:bg-stone-50 md:py-2">
             <GraduationCap size={14} /> Profile
           </button>
 
           <Link
             to="/settings"
             onClick={() => setOpen(false)}
-            className="flex w-full items-center gap-2 px-3 py-3 text-left text-xs text-gray-700 hover:bg-gray-50 md:py-2"
+            className="flex w-full items-center gap-2 px-3 py-3 text-left text-xs text-stone-700 hover:bg-stone-50 md:py-2"
           >
             <Settings size={14} /> Settings
           </Link>
 
-          <div className="my-1 border-t border-gray-100" />
+          <div className="my-1 border-t border-stone-100" />
 
           <button
             onClick={handleLogout}
-            className="flex w-full items-center gap-2 px-3 py-3 text-left text-xs text-gray-700 hover:bg-gray-50 md:py-2"
+            className="flex w-full items-center gap-2 px-3 py-3 text-left text-xs text-stone-700 hover:bg-stone-50 md:py-2"
           >
             <LogOut size={14} /> Logout
           </button>

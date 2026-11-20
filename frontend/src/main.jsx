@@ -14,7 +14,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         position="top-right"
         toastOptions={{
           className:
-            "bg-white text-gray-800 shadow-md rounded-lg border border-gray-100 px-4 py-3 text-sm",
+            "bg-white text-stone-800 shadow-md rounded-lg border border-stone-100 px-4 py-3 text-sm",
           success: {
             iconTheme: {
               primary: "var(--success)",

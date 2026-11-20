@@ -7,7 +7,7 @@ export default function Login() {
   const [mode, setMode] = useState("signin");
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-gray-50/50 p-4 sm:p-8 text-gray-900">
+    <main className="flex min-h-screen items-center justify-center bg-stone-50/50 p-4 sm:p-8 text-stone-900">
       <style>{`
         @keyframes fadeSlideIn {
           from { opacity: 0; transform: translateY(8px); }
@@ -17,7 +17,7 @@ export default function Login() {
       `}</style>
 
       {/* This locks the max width to 1080px so it never stretches too far on large monitors */}
-      <div className="flex w-full max-w-[1080px] min-h-[640px] overflow-hidden rounded-2xl bg-white shadow-[0_8px_40px_rgb(0,0,0,0.06)] border border-gray-100">
+      <div className="flex w-full max-w-[1080px] min-h-[640px] overflow-hidden rounded-2xl bg-white shadow-[0_8px_40px_rgb(0,0,0,0.06)] border border-stone-100">
         {/* Left Red Panel (Now bounded by the card, no longer infinite height) */}
         <div className="hidden w-[40%] lg:w-[45%] bg-primary md:flex flex-col p-8 lg:p-12 text-white relative shrink-0">
           {/* Subtle grid background */}
@@ -107,13 +107,13 @@ export default function Login() {
               </span>
             </div>
 
-            <div className="mb-8 flex gap-6 border-b border-gray-100">
+            <div className="mb-8 flex gap-6 border-b border-stone-100">
               <button
                 onClick={() => setMode("signin")}
                 className={`pb-3 text-sm font-semibold transition-all max-md:pt-2 ${
                   mode === "signin"
-                    ? "border-b-2 border-primary text-gray-900"
-                    : "text-gray-400 hover:text-gray-600"
+                    ? "border-b-2 border-primary text-stone-900"
+                    : "text-stone-400 hover:text-stone-600"
                 }`}
               >
                 Sign in
@@ -122,8 +122,8 @@ export default function Login() {
                 onClick={() => setMode("register")}
                 className={`pb-3 text-sm font-semibold transition-all max-md:pt-2 ${
                   mode === "register"
-                    ? "border-b-2 border-primary text-gray-900"
-                    : "text-gray-400 hover:text-gray-600"
+                    ? "border-b-2 border-primary text-stone-900"
+                    : "text-stone-400 hover:text-stone-600"
                 }`}
               >
                 Create Account

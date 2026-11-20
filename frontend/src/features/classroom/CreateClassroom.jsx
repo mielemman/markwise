@@ -12,10 +12,10 @@ export default function CreateClassroom({
     <div className="flex h-full items-center justify-center p-5">
       <div className="w-full max-w-[400px]">
         <div className="mb-8 text-center">
-          <h2 className="type-page-title mb-title text-gray-900">
+          <h2 className="type-page-title mb-title text-stone-900">
             Create New Classroom
           </h2>
-          <p className="type-body text-gray-500">
+          <p className="type-body text-stone-500">
             Set up a new space to manage your students and assessments.
           </p>
         </div>
@@ -23,7 +23,7 @@ export default function CreateClassroom({
         <Card className="p-5">
           <form onSubmit={handleCreateClass} className="flex flex-col gap-stack">
             <label className="block">
-              <span className="mb-field block type-label text-gray-700">
+              <span className="mb-field block type-label text-stone-700">
                 Class Name <span className="text-danger">*</span>
               </span>
               <Input
@@ -40,7 +40,7 @@ export default function CreateClassroom({
             </label>
 
             <label className="block">
-              <span className="mb-field block type-label text-gray-700">
+              <span className="mb-field block type-label text-stone-700">
                 Subject <span className="text-danger">*</span>
               </span>
               <Input
@@ -57,7 +57,7 @@ export default function CreateClassroom({
             </label>
 
             <label className="block">
-              <span className="mb-field block type-label text-gray-700">
+              <span className="mb-field block type-label text-stone-700">
                 Academic Term
               </span>
               <Input
@@ -76,7 +76,7 @@ export default function CreateClassroom({
               <button
                 type="button"
                 onClick={onCancel}
-                className="w-full rounded-md border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-600 transition-colors hover:bg-gray-50"
+                className="w-full rounded-md border border-stone-200 px-4 py-2 text-sm font-semibold text-stone-600 transition-colors hover:bg-stone-50"
               >
                 Cancel
               </button>

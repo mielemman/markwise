@@ -21,10 +21,10 @@ export default function Card({
       className={cn(
         "overflow-hidden",
         "rounded-lg",
-        "border border-gray-200",
+        "border border-stone-200",
         "bg-white",
         hover &&
-          "transition-all hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-sm",
+          "transition-all hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-sm",
         paddingClasses[padding],
         className,
       )}

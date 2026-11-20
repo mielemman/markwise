@@ -15,7 +15,7 @@ export default function FormField({
   return (
     <label className={cn("block", className)}>
       {label && (
-        <span className="mb-field block type-label text-gray-700">
+        <span className="mb-field block type-label text-stone-700">
           {label}
           {required && <span className="text-danger"> *</span>}
         </span>
@@ -24,7 +24,7 @@ export default function FormField({
       {error ? (
         <span className="mt-1 block type-caption text-danger">{error}</span>
       ) : (
-        hint && <span className="mt-1 block type-caption text-gray-500">{hint}</span>
+        hint && <span className="mt-1 block type-caption text-stone-500">{hint}</span>
       )}
     </label>
   );

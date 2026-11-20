@@ -46,7 +46,7 @@ export default function LoginForm() {
       )}
 
       <div>
-        <label className="mb-field block type-label text-gray-700">
+        <label className="mb-field block type-label text-stone-700">
           Email
         </label>
         <Input
@@ -61,7 +61,7 @@ export default function LoginForm() {
       </div>
 
       <div>
-        <label className="mb-field block type-label text-gray-700">
+        <label className="mb-field block type-label text-stone-700">
           Password
         </label>
         <div className="relative">
@@ -78,7 +78,7 @@ export default function LoginForm() {
             type="button"
             aria-label={showPass ? "Hide password" : "Show password"}
             onClick={() => setShowPass(!showPass)}
-            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded text-gray-400 md:right-3 md:h-auto md:w-auto hover:text-gray-600"
+            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded text-stone-400 md:right-3 md:h-auto md:w-auto hover:text-stone-600"
             tabIndex={-1}
           >
             {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -87,11 +87,11 @@ export default function LoginForm() {
       </div>
 
       <div className="flex items-center justify-between text-sm">
-        <label className="flex min-h-10 cursor-pointer items-center gap-2 text-gray-600 md:min-h-0">
+        <label className="flex min-h-10 cursor-pointer items-center gap-2 text-stone-600 md:min-h-0">
           <input
             type="checkbox"
             defaultChecked
-            className="accent-primary h-4 w-4 rounded border-gray-300"
+            className="accent-primary h-4 w-4 rounded border-stone-300"
           />
           Keep me signed in
         </label>

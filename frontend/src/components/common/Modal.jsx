@@ -59,8 +59,8 @@ export default function Modal({
           "shadow-xl",
         )}
       >
-        <div className="mx-4 flex shrink-0 items-center justify-between gap-3 border-b border-gray-100 pb-3 pt-4 md:mx-6 md:mb-5 md:pt-6">
-          <h2 id={titleId} className="type-section-title min-w-0 text-gray-900">
+        <div className="mx-4 flex shrink-0 items-center justify-between gap-3 border-b border-stone-100 pb-3 pt-4 md:mx-6 md:mb-5 md:pt-6">
+          <h2 id={titleId} className="type-section-title min-w-0 text-stone-900">
             {title}
           </h2>
 
@@ -77,7 +77,7 @@ export default function Modal({
         </div>
 
         {footer && (
-          <div className="flex shrink-0 justify-end gap-3 border-t border-gray-100 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 max-md:[&>*]:flex-1 md:mt-6 md:border-t-0 md:px-6 md:pb-6 md:pt-0">
+          <div className="flex shrink-0 justify-end gap-3 border-t border-stone-100 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 max-md:[&>*]:flex-1 md:mt-6 md:border-t-0 md:px-6 md:pb-6 md:pt-0">
             {footer}
           </div>
         )}

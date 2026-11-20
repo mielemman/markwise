@@ -25,8 +25,8 @@ export default function ScannerDropzone({
     <>
       <div className="mb-4 flex items-start justify-between">
         <div>
-          <h3 className="type-card-title text-gray-900">Upload answer sheets</h3>
-          <p className="mt-0.5 text-xs text-gray-500">
+          <h3 className="type-card-title text-stone-900">Upload answer sheets</h3>
+          <p className="mt-0.5 text-xs text-stone-500">
             Upload photos of completed answer sheets.
           </p>
         </div>
@@ -60,7 +60,7 @@ export default function ScannerDropzone({
             ? "border-danger-line bg-danger-subtle/20 cursor-not-allowed opacity-75"
             : dragActive
               ? "border-primary/60 bg-primary-subtle/50"
-              : "border-gray-300 bg-gray-50"
+              : "border-stone-300 bg-stone-50"
         } ${
           !quotaExceeded && selectedTemplateId
             ? !previewUrl
@@ -105,7 +105,7 @@ export default function ScannerDropzone({
         ) : !previewUrl ? (
           <>
             <Upload size={20} className="mb-2 text-primary" />
-            <p className="text-sm font-medium text-gray-800">
+            <p className="text-sm font-medium text-stone-800">
               {selectedTemplateId ? (
                 <>
                   <span className="md:hidden">Tap to choose photos</span>
@@ -118,7 +118,7 @@ export default function ScannerDropzone({
               )}
             </p>
             {selectedTemplateId && (
-              <p className="mt-1 text-xs text-gray-500">
+              <p className="mt-1 text-xs text-stone-500">
                 Image files (JPG, PNG) · select several to grade a batch
               </p>
             )}
@@ -126,10 +126,10 @@ export default function ScannerDropzone({
         ) : (
           <div className="w-full" onClick={(e) => e.stopPropagation()}>
             <div className="mb-3 flex items-center justify-between">
-              <h4 className="type-label font-semibold text-gray-700">Preview</h4>
+              <h4 className="type-label font-semibold text-stone-700">Preview</h4>
               <button
                 type="button"
-                className="-mr-2 inline-flex h-10 items-center rounded px-2 text-xs text-gray-500 hover:text-gray-700 hover:underline md:mr-0 md:h-auto md:px-0 md:text-gray-400"
+                className="-mr-2 inline-flex h-10 items-center rounded px-2 text-xs text-stone-500 hover:text-stone-700 hover:underline md:mr-0 md:h-auto md:px-0 md:text-stone-400"
                 onClick={() => fileInputRef.current?.click()}
               >
                 Change file
@@ -139,7 +139,7 @@ export default function ScannerDropzone({
             <img
               src={previewUrl}
               alt="Exam Preview"
-              className="mb-4 max-h-[60dvh] w-full rounded border border-gray-200 bg-white object-contain md:max-h-[300px]"
+              className="mb-4 max-h-[60dvh] w-full rounded border border-stone-200 bg-white object-contain md:max-h-[300px]"
             />
 
             <PrimaryButton

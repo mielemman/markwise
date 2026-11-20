@@ -1,7 +1,7 @@
 import { cn } from "../../lib/cn";
 
 const accents = {
-  neutral: "border-l-gray-200",
+  neutral: "border-l-stone-200",
   primary: "border-l-primary",
   success: "border-l-success",
   warning: "border-l-warning",
@@ -24,15 +24,15 @@ export default function StatCard({
         className,
       )}
     >
-      <p className="text-[11px] font-medium uppercase tracking-wide text-gray-500">
+      <p className="text-[11px] font-medium uppercase tracking-wide text-stone-500">
         {title}
       </p>
 
-      <p className="mt-1 text-2xl font-semibold leading-none text-gray-900">
+      <p className="mt-1 text-2xl font-semibold leading-none text-stone-900">
         {value}
       </p>
 
-      {subtitle && <p className="mt-1.5 text-xs text-gray-500">{subtitle}</p>}
+      {subtitle && <p className="mt-1.5 text-xs text-stone-500">{subtitle}</p>}
     </div>
   );
 }

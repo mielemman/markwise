@@ -269,7 +269,7 @@ export default function ScannerView({
   return (
     <div className="mx-auto max-w-7xl space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <p className="type-caption text-gray-500">
+        <p className="type-caption text-stone-500">
           Upload one paper or a whole batch. Markwise matches each paper to a
           student and scores it.
         </p>

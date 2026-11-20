@@ -34,10 +34,10 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary">
             Academic workspace
           </p>
-          <h1 className="type-page-title mt-title text-gray-900">
+          <h1 className="type-page-title mt-title text-stone-900">
             Your classrooms
           </h1>
-          <p className="mt-title type-body text-gray-500">
+          <p className="mt-title type-body text-stone-500">
             Choose a class to manage assessment activity and results.
           </p>
         </div>
@@ -47,11 +47,11 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
         </PrimaryButton>
       </div>
 
-      <div className="flex rounded-lg border border-gray-200 bg-white p-3">
+      <div className="flex rounded-lg border border-stone-200 bg-white p-3">
         <div className="relative flex-1">
           <Search
             size={14}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"
           />
           <Input
             value={search}
@@ -72,7 +72,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
           return (
             <article
               key={c.id}
-              className="group relative flex min-h-44 flex-col rounded-lg border border-gray-200 bg-white transition-all focus-within:border-gray-300 hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-sm"
+              className="group relative flex min-h-44 flex-col rounded-lg border border-stone-200 bg-white transition-all focus-within:border-stone-300 hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-sm"
             >
               <div className="flex items-start justify-between gap-3 px-5 pt-5">
                 <div className="min-w-0">
@@ -81,7 +81,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                       {c.code}
                     </p>
                   )}
-                  <h2 className="type-section-title mt-1 truncate text-gray-900">
+                  <h2 className="type-section-title mt-1 truncate text-stone-900">
                     <Link
                       to={`/classrooms/${c.id}`}
                       className="rounded-sm after:absolute after:inset-0 after:rounded-lg after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary/30"
@@ -89,7 +89,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                       {c.name}
                     </Link>
                   </h2>
-                  <p className="mt-1 truncate type-caption text-gray-500">
+                  <p className="mt-1 truncate type-caption text-stone-500">
                     {[c.subject_name, c.academic_term]
                       .filter(Boolean)
                       .join(" · ")}
@@ -109,12 +109,12 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                 />
               </div>
 
-              <div className="mt-auto flex items-center justify-between gap-3 border-t border-gray-100 px-5 py-3">
-                <div className="flex items-center gap-4 type-caption text-gray-600">
+              <div className="mt-auto flex items-center justify-between gap-3 border-t border-stone-100 px-5 py-3">
+                <div className="flex items-center gap-4 type-caption text-stone-600">
                   <span className="inline-flex items-center gap-1.5">
                     <Users
                       size={14}
-                      className="text-gray-400"
+                      className="text-stone-400"
                       aria-hidden="true"
                     />
                     {students} {students === 1 ? "student" : "students"}
@@ -122,7 +122,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                   <span className="inline-flex items-center gap-1.5">
                     <ClipboardList
                       size={14}
-                      className="text-gray-400"
+                      className="text-stone-400"
                       aria-hidden="true"
                     />
                     {assessments}{" "}
@@ -132,7 +132,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                 <ChevronRight
                   size={16}
                   aria-hidden="true"
-                  className="text-gray-300 transition-colors group-hover:text-primary"
+                  className="text-stone-300 transition-colors group-hover:text-primary"
                 />
               </div>
             </article>

@@ -6,10 +6,10 @@ export default function Select({ className, children, ...props }) {
       className={cn(
         "h-9 w-full max-md:h-10",
         "rounded-md",
-        "border border-gray-200",
+        "border border-stone-200",
         "bg-white",
         "px-3",
-        "text-xs text-gray-700 max-md:text-base",
+        "text-xs text-stone-700 max-md:text-base",
         "outline-none",
         "transition-colors",
         "focus:border-primary/60 focus:ring-2 focus:ring-primary/15",

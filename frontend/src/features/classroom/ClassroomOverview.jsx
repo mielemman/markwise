@@ -15,7 +15,7 @@ export default function ClassroomOverview({ classroom }) {
   return (
     <div className="mx-auto grid max-w-7xl gap-5 xl:grid-cols-[minmax(0,1.55fr)_340px]">
       <div className="space-y-5">
-        <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-gray-200 bg-white lg:grid-cols-4">
+        <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-stone-200 bg-white lg:grid-cols-4">
           <StatCard
             title="Students"
             value={classroom.total_students}
@@ -43,12 +43,12 @@ export default function ClassroomOverview({ classroom }) {
         </div>
 
         <Card padding="none">
-          <div className="flex min-h-14 items-center justify-between gap-3 border-b border-gray-100 px-5 py-3">
+          <div className="flex min-h-14 items-center justify-between gap-3 border-b border-stone-100 px-5 py-3">
             <div>
-              <h2 className="type-card-title text-gray-900">
+              <h2 className="type-card-title text-stone-900">
                 Assessment overview
               </h2>
-              <p className="mt-0.5 text-xs text-gray-500">
+              <p className="mt-0.5 text-xs text-stone-500">
                 Recent assessment activity
               </p>
             </div>
@@ -60,7 +60,7 @@ export default function ClassroomOverview({ classroom }) {
             </button>
           </div>
 
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-stone-100">
             {classroom.recent_assessments.length === 0 ? (
               <EmptyState
                 bare
@@ -87,13 +87,13 @@ export default function ClassroomOverview({ classroom }) {
                       `/classrooms/${classroom.id}/templates/${assessment.id}`,
                     )
                   }
-                  className="flex w-full items-center justify-between gap-3 px-5 py-3 text-left transition-colors hover:bg-gray-50"
+                  className="flex w-full items-center justify-between gap-3 px-5 py-3 text-left transition-colors hover:bg-stone-50"
                 >
                   <div>
-                    <p className="text-sm font-medium text-gray-900">
+                    <p className="text-sm font-medium text-stone-900">
                       {assessment.name}
                     </p>
-                    <p className="mt-0.5 text-xs text-gray-500">
+                    <p className="mt-0.5 text-xs text-stone-500">
                       {assessment.total_students} students · {assessment.graded}
                       /{assessment.total_students} graded
                     </p>
@@ -105,7 +105,7 @@ export default function ClassroomOverview({ classroom }) {
                         {assessment.review} need review
                       </Badge>
                     )}
-                    <ChevronRight size={15} className="text-gray-300" />
+                    <ChevronRight size={15} className="text-stone-300" />
                   </div>
                 </button>
               ))
@@ -116,11 +116,11 @@ export default function ClassroomOverview({ classroom }) {
 
       <aside className="space-y-5">
         <Card padding="none">
-          <div className="border-b border-gray-100 px-5 py-4">
-            <h2 className="type-card-title text-gray-900">
+          <div className="border-b border-stone-100 px-5 py-4">
+            <h2 className="type-card-title text-stone-900">
               Needs attention
             </h2>
-            <p className="mt-0.5 text-xs text-gray-500">
+            <p className="mt-0.5 text-xs text-stone-500">
               Assessments requiring manual review
             </p>
           </div>
@@ -134,13 +134,13 @@ export default function ClassroomOverview({ classroom }) {
               description="No papers need manual review."
             />
           ) : (
-            <div className="divide-y divide-gray-100">
+            <div className="divide-y divide-stone-100">
               {reviewAssessments.map((assessment) => (
                 <div key={assessment.id} className="px-5 py-3">
-                  <p className="text-sm font-medium text-gray-900">
+                  <p className="text-sm font-medium text-stone-900">
                     {assessment.review} paper(s) need review
                   </p>
-                  <p className="mt-1 text-xs text-gray-500">
+                  <p className="mt-1 text-xs text-stone-500">
                     {assessment.name}
                   </p>
                   <button

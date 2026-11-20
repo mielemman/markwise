@@ -16,7 +16,7 @@ export default function EmptyState({
   className,
 }) {
   const tones = {
-    neutral: "bg-gray-100 text-gray-500",
+    neutral: "bg-stone-100 text-stone-500",
     primary: "bg-primary-subtle text-primary",
     success: "bg-success-subtle text-success",
   };
@@ -27,7 +27,7 @@ export default function EmptyState({
         "flex flex-col items-center justify-center px-6 text-center",
         bare
           ? "py-10"
-          : "rounded-lg border border-dashed border-gray-300 bg-gray-50 py-14",
+          : "rounded-lg border border-dashed border-stone-300 bg-stone-50 py-14",
         className,
       )}
     >
@@ -47,10 +47,10 @@ export default function EmptyState({
         </div>
       )}
 
-      <h3 className="type-card-title text-gray-900">{title}</h3>
+      <h3 className="type-card-title text-stone-900">{title}</h3>
 
       {description && (
-        <p className="mt-1 max-w-sm type-caption text-gray-500">
+        <p className="mt-1 max-w-sm type-caption text-stone-500">
           {description}
         </p>
       )}

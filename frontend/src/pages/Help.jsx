@@ -182,8 +182,8 @@ export default function Help() {
   return (
     <div className="mx-auto max-w-3xl space-y-section p-page pb-12 md:p-page-lg">
       <div>
-        <h1 className="type-page-title text-gray-900">Help & quick start</h1>
-        <p className="mt-title type-body text-gray-500">
+        <h1 className="type-page-title text-stone-900">Help & quick start</h1>
+        <p className="mt-title type-body text-stone-500">
           Everything you need to go from a new class to graded papers in
           Markwise. Open a section to see the steps.
         </p>
@@ -194,9 +194,9 @@ export default function Help() {
           <details
             key={section.id}
             open={index === 0}
-            className="group overflow-hidden rounded-lg border border-gray-200 bg-white"
+            className="group overflow-hidden rounded-lg border border-stone-200 bg-white"
           >
-            <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/30 [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center gap-4 px-5 py-4 transition-colors hover:bg-stone-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/30 [&::-webkit-details-marker]:hidden">
               <span
                 aria-hidden="true"
                 className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-primary-subtle text-primary"
@@ -204,41 +204,41 @@ export default function Help() {
                 <section.icon size={17} />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block type-caption font-semibold uppercase tracking-wide text-gray-400">
+                <span className="block type-caption font-semibold uppercase tracking-wide text-stone-400">
                   Step {index + 1}
                 </span>
-                <span className="block type-section-title text-gray-900">
+                <span className="block type-section-title text-stone-900">
                   {section.title}
                 </span>
-                <span className="block type-caption text-gray-500">
+                <span className="block type-caption text-stone-500">
                   {section.summary}
                 </span>
               </span>
               <ChevronDown
                 size={18}
                 aria-hidden="true"
-                className="shrink-0 text-gray-400 transition-transform group-open:rotate-180"
+                className="shrink-0 text-stone-400 transition-transform group-open:rotate-180"
               />
             </summary>
 
-            <ol className="space-y-5 border-t border-gray-100 px-5 py-5">
+            <ol className="space-y-5 border-t border-stone-100 px-5 py-5">
               {section.steps.map((step, i) => (
                 <li key={step.title} className="flex gap-3">
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gray-100 text-[11px] font-semibold text-gray-600"
+                    className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-stone-100 text-[11px] font-semibold text-stone-600"
                   >
                     {i + 1}
                   </span>
                   <div className="min-w-0 flex-1 space-y-2">
-                    <h3 className="type-card-title text-gray-900">
+                    <h3 className="type-card-title text-stone-900">
                       {step.title}
                     </h3>
                     {step.body && (
-                      <p className="type-body text-gray-600">{step.body}</p>
+                      <p className="type-body text-stone-600">{step.body}</p>
                     )}
                     {step.note && (
-                      <p className="type-caption text-gray-500">{step.note}</p>
+                      <p className="type-caption text-stone-500">{step.note}</p>
                     )}
                     {step.warning && (
                       <div className="flex items-start gap-2.5 rounded-md border border-warning-line bg-warning-subtle p-3 type-caption text-warning-strong">
@@ -259,9 +259,9 @@ export default function Help() {
                         {step.tips.map((tip) => (
                           <div
                             key={tip.title}
-                            className="rounded-md border border-gray-100 bg-gray-50 p-3"
+                            className="rounded-md border border-stone-100 bg-stone-50 p-3"
                           >
-                            <p className="flex items-center gap-1.5 type-label font-semibold text-gray-900">
+                            <p className="flex items-center gap-1.5 type-label font-semibold text-stone-900">
                               <CheckCircle2
                                 size={14}
                                 aria-hidden="true"
@@ -269,7 +269,7 @@ export default function Help() {
                               />
                               {tip.title}
                             </p>
-                            <p className="mt-1 type-caption text-gray-600">
+                            <p className="mt-1 type-caption text-stone-600">
                               {tip.body}
                             </p>
                           </div>

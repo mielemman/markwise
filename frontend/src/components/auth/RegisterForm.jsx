@@ -8,7 +8,7 @@ import PrimaryButton from "../common/PrimaryButton";
 
 const getPasswordStrength = (pass) => {
   let score = 0;
-  if (!pass) return { label: "", color: "bg-gray-200", w: "w-0" };
+  if (!pass) return { label: "", color: "bg-stone-200", w: "w-0" };
   if (pass.length >= 8) score++;
   if (/[A-Z]/.test(pass)) score++;
   if (/[a-z]/.test(pass)) score++;
@@ -95,7 +95,7 @@ export default function RegisterForm({ setMode }) {
       )}
 
       <div>
-        <label className="mb-field block type-label text-gray-700">
+        <label className="mb-field block type-label text-stone-700">
           Username
         </label>
         <Input
@@ -108,7 +108,7 @@ export default function RegisterForm({ setMode }) {
       </div>
 
       <div>
-        <label className="mb-field block type-label text-gray-700">
+        <label className="mb-field block type-label text-stone-700">
           Email Address
         </label>
         <Input
@@ -121,7 +121,7 @@ export default function RegisterForm({ setMode }) {
       </div>
 
       <div>
-        <label className="mb-field block type-label text-gray-700">
+        <label className="mb-field block type-label text-stone-700">
           Password
         </label>
         <div className="relative">
@@ -137,7 +137,7 @@ export default function RegisterForm({ setMode }) {
             type="button"
             onClick={() => setShowPass(!showPass)}
             aria-label={showPass ? "Hide password" : "Show password"}
-            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded text-gray-400 md:right-3 md:h-auto md:w-auto"
+            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded text-stone-400 md:right-3 md:h-auto md:w-auto"
           >
             {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
@@ -145,12 +145,12 @@ export default function RegisterForm({ setMode }) {
         {/* Strength Meter */}
         {formData.password && (
           <div className="mt-2 flex items-center gap-2">
-            <div className="h-1.5 w-full bg-gray-200 rounded-full overflow-hidden">
+            <div className="h-1.5 w-full bg-stone-200 rounded-full overflow-hidden">
               <div
                 className={`h-full transition-all duration-300 ${strength.color} ${strength.w}`}
               />
             </div>
-            <span className="text-xs font-medium text-gray-500 w-12 text-right">
+            <span className="text-xs font-medium text-stone-500 w-12 text-right">
               {strength.label}
             </span>
           </div>
@@ -158,7 +158,7 @@ export default function RegisterForm({ setMode }) {
       </div>
 
       <div>
-        <label className="mb-field block type-label text-gray-700">
+        <label className="mb-field block type-label text-stone-700">
           Confirm Password
         </label>
         <Input
@@ -171,7 +171,7 @@ export default function RegisterForm({ setMode }) {
       </div>
 
       {/* Live Requirement Checklist */}
-      <div className="bg-gray-50 p-3 rounded-lg space-y-1.5 mt-2">
+      <div className="bg-stone-50 p-3 rounded-lg space-y-1.5 mt-2">
         <ReqItem met={isNameValid} text="Username provided" />
         <ReqItem met={isProviderValid} text="Standard or .edu email provider" />
         <ReqItem met={isPassValid} text="At least 8 characters long" />
@@ -192,7 +192,7 @@ export default function RegisterForm({ setMode }) {
 
 const ReqItem = ({ met, text }) => (
   <div
-    className={`flex items-center gap-2 text-xs font-medium transition-colors ${met ? "text-success" : "text-gray-400"}`}
+    className={`flex items-center gap-2 text-xs font-medium transition-colors ${met ? "text-success" : "text-stone-400"}`}
   >
     {met ? <Check size={14} /> : <X size={14} />} {text}
   </div>

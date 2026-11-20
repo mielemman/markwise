@@ -3,18 +3,35 @@
  * Components use Tailwind classes generated from these (see @theme in
  * index.css): bg-primary, text-danger, border-success-line, gray-*, …
  *
- * To re-brand, change --primary. Every brand shade is derived from it.
+ * Brand: ink blue. Neutrals: warm stone (the stone-* classes).
+ *
+ * gray-* is NOT the app's neutral. It stays on the original cool scale
+ * because the printed answer sheet (PreviewBlocks.jsx) uses gray-400/500/
+ * 700/800, and the sheet must not change. App UI uses stone-* instead.
  */
 :root {
   /* ---------- Brand ---------- */
-  --primary: #c8102e;
-  --primary-hover: color-mix(in srgb, var(--primary) 84%, black);
-  --primary-subtle: color-mix(in srgb, var(--primary) 6%, white);
-  --primary-line: color-mix(in srgb, var(--primary) 25%, white);
+  --primary: #1f3a5f;
+  --primary-hover: #162c4a;
+  --primary-subtle: #e8eef6;
+  --primary-line: #c3d1e3;
   --accent: var(--primary);
   --accent-hover: var(--primary-hover);
 
-  /* ---------- Neutral scale (backs every gray-* class) ---------- */
+  /* ---------- App neutral scale (backs every stone-* class) ---------- */
+  --stone-50: #fafaf9;
+  --stone-100: #f5f5f4;
+  --stone-200: #e7e5e4;
+  --stone-300: #d6d3d1;
+  --stone-400: #a8a29e;
+  --stone-500: #78716c;
+  --stone-600: #57534e;
+  --stone-700: #44403c;
+  --stone-800: #292524;
+  --stone-900: #1c1917;
+  --stone-950: #0c0a09;
+
+  /* ---------- Print-sheet neutral scale (backs gray-*; do not change) ---------- */
   --neutral-0: #ffffff;
   --neutral-50: oklch(98.5% 0.002 247.839);
   --neutral-100: oklch(96.7% 0.003 264.542);
@@ -58,31 +75,32 @@
   --warning-muted: oklch(96.2% 0.059 95.617);
   --warning-subtle: oklch(98.7% 0.022 95.277);
 
-  --info: oklch(54.6% 0.245 262.881);
-  --info-emphasis: oklch(48.8% 0.243 264.376);
-  --info-strong: oklch(42.4% 0.199 265.638);
-  --info-line: oklch(88.2% 0.059 254.128);
-  --info-muted: oklch(93.2% 0.032 255.585);
-  --info-subtle: oklch(97% 0.014 254.604);
+  /* info is deliberately neutral: plain stone, no extra hue */
+  --info: var(--stone-600);
+  --info-emphasis: var(--stone-700);
+  --info-strong: var(--stone-800);
+  --info-line: var(--stone-300);
+  --info-muted: var(--stone-100);
+  --info-subtle: var(--stone-50);
 
   /* ---------- Surfaces ---------- */
-  --bg-app: var(--neutral-50);
-  --bg-surface: var(--neutral-0);
-  --bg-sidebar: var(--neutral-0);
-  --bg-hover: var(--neutral-100);
+  --bg-app: var(--stone-50); /* warm paper */
+  --bg-surface: #ffffff; /* cards, panels, inputs */
+  --bg-sidebar: #ffffff;
+  --bg-hover: var(--stone-100);
 
   /* ---------- Borders ---------- */
-  --border-light: var(--neutral-100);
-  --border-medium: var(--neutral-200);
-  --border-strong: var(--neutral-300);
-  --border-focus: var(--primary-line);
+  --border-light: var(--stone-100);
+  --border-medium: var(--stone-200);
+  --border-strong: var(--stone-300);
+  --border-focus: var(--primary);
 
   /* ---------- Text ---------- */
-  --text-main: var(--neutral-900);
-  --text-body: var(--neutral-700);
-  --text-secondary: var(--neutral-500);
-  --text-muted: var(--neutral-400);
-  --text-inverse: var(--neutral-0);
+  --text-main: var(--stone-900);
+  --text-body: var(--stone-700);
+  --text-secondary: var(--stone-500);
+  --text-muted: var(--stone-400);
+  --text-inverse: #ffffff;
 
   /* ---------- Typography (Inter) ----------
    * One scale, applied with the type-* utilities in index.css.
@@ -128,6 +146,10 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
+  /* App-only radii (rounded-control / rounded-card). The global sm/md/lg
+     scale above is left alone: builder canvas files rely on rounded-lg. */
+  --radius-control: 8px; /* buttons, inputs, selects */
+  --radius-card: 10px; /* classroom & assessment tiles, dialogs */
 
   /* ---------- Depth ---------- */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);

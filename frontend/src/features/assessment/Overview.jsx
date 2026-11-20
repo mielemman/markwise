@@ -43,7 +43,7 @@ export default function Overview({ templateId }) {
 
   return (
     <>
-      <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-gray-200 bg-white lg:grid-cols-5">
+      <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-stone-200 bg-white lg:grid-cols-5">
         <StatCard
           title="Average"
           value={show(performance.average_raw)}
@@ -91,8 +91,8 @@ export default function Overview({ templateId }) {
               <KeyRound size={16} />
             </div>
             <div className="min-w-0">
-              <h2 className="type-card-title text-gray-900">Answer key</h2>
-              <p className="type-caption text-gray-500">
+              <h2 className="type-card-title text-stone-900">Answer key</h2>
+              <p className="type-caption text-stone-500">
                 {assessment.answer_key?.length > 0
                   ? [
                       `${assessment.answer_key.length} items`,
@@ -138,25 +138,25 @@ export default function Overview({ templateId }) {
         onClose={() => setShowAnswerKey(false)}
         width="500px"
       >
-        <div className="overflow-x-auto rounded-md border border-gray-200">
+        <div className="overflow-x-auto rounded-md border border-stone-200">
           <table className="w-full border-collapse text-left text-sm">
-            <thead className="bg-gray-50/60">
+            <thead className="bg-stone-50/60">
               <tr>
-                <th className="border-b border-gray-100 px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                <th className="border-b border-stone-100 px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-stone-500">
                   Item
                 </th>
-                <th className="border-b border-gray-100 px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                <th className="border-b border-stone-100 px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-stone-500">
                   Answer
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-stone-100">
               {assessment.answer_key.map((answer, index) => (
-                <tr key={index} className="hover:bg-gray-50">
-                  <td className="px-4 py-2.5 text-xs font-medium text-gray-600">
+                <tr key={index} className="hover:bg-stone-50">
+                  <td className="px-4 py-2.5 text-xs font-medium text-stone-600">
                     {index + 1}
                   </td>
-                  <td className="px-4 py-2.5 text-sm font-semibold text-gray-900">
+                  <td className="px-4 py-2.5 text-sm font-semibold text-stone-900">
                     {answer}
                   </td>
                 </tr>

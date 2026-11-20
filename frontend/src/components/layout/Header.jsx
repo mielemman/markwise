@@ -76,8 +76,8 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
       <header
         className={`sticky top-0 z-30 shrink-0 border-b bg-white md:static ${
           showClassroomHeader
-            ? "border-gray-100 md:border-b-0"
-            : "border-gray-200"
+            ? "border-stone-100 md:border-b-0"
+            : "border-stone-200"
         }`}
       >
         <div className="flex h-14 items-center gap-2 px-3 md:gap-3 md:px-5">
@@ -87,7 +87,7 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
             aria-label="Toggle navigation"
             aria-controls="app-sidebar"
             aria-expanded={!!navExpanded}
-            className="grid h-10 w-10 place-items-center rounded-md text-gray-500 hover:bg-gray-100 hover:text-gray-700 md:h-auto md:w-auto md:p-1.5 md:text-gray-400"
+            className="grid h-10 w-10 place-items-center rounded-md text-stone-500 hover:bg-stone-100 hover:text-stone-700 md:h-auto md:w-auto md:p-1.5 md:text-stone-400"
           >
             <Menu
               size={18}
@@ -104,13 +104,13 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
             <span className="grid h-7 w-7 place-items-center rounded-md bg-primary text-white">
               <CheckCircle2 size={15} aria-hidden="true" />
             </span>
-            <span className="text-sm font-semibold tracking-[-0.02em] text-gray-900 sm:hidden">
+            <span className="text-sm font-semibold tracking-[-0.02em] text-stone-900 sm:hidden">
               Markwise
             </span>
           </Link>
 
           <div className="hidden items-center gap-1.5 text-xs text-black-400 sm:flex">
-            <Link to="/" className="hover:text-gray-700">
+            <Link to="/" className="hover:text-stone-700">
               Dashboard
             </Link>
 
@@ -119,7 +119,7 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
                 <ChevronRight size={12} />
                 <Link
                   to={`/classrooms/${classroom.id}`}
-                  className="font-medium text-gray-700 hover:text-gray-900"
+                  className="font-medium text-stone-700 hover:text-stone-900"
                 >
                   {classroom.code || classroom.name}
                 </Link>
@@ -147,14 +147,14 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
             {isArchive && (
               <>
                 <ChevronRight size={12} />
-                <span className="font-medium text-gray-700">Archive</span>
+                <span className="font-medium text-stone-700">Archive</span>
               </>
             )}
 
             {isSettings && (
               <>
                 <ChevronRight size={12} />
-                <span className="font-medium text-gray-700">Settings</span>
+                <span className="font-medium text-stone-700">Settings</span>
               </>
             )}
           </div>
@@ -167,21 +167,21 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
       </header>
 
       {showClassroomHeader && (
-        <div className="shrink-0 border-b border-gray-200 bg-white px-4 md:px-7">
+        <div className="shrink-0 border-b border-stone-200 bg-white px-4 md:px-7">
           {isAssessmentView && assessment ? (
             <div className="mb-3 pt-4">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="type-section-title text-gray-900">
+                <h1 className="type-section-title text-stone-900">
                   {assessment.name}
                 </h1>
                 {assessment.exam_type && (
                   <Badge variant="neutral">{assessment.exam_type}</Badge>
                 )}
               </div>
-              <p className="mt-0.5 text-xs text-gray-500">
+              <p className="mt-0.5 text-xs text-stone-500">
                 <Link
                   to={`/classrooms/${classroom.id}`}
-                  className="font-medium text-gray-600 hover:text-primary hover:underline max-md:-my-3 max-md:inline-block max-md:py-3"
+                  className="font-medium text-stone-600 hover:text-primary hover:underline max-md:-my-3 max-md:inline-block max-md:py-3"
                 >
                   {classroom.name}
                 </Link>
@@ -190,10 +190,10 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
             </div>
           ) : (
             <div className="mb-3 pt-4">
-              <h1 className="type-section-title text-gray-900">
+              <h1 className="type-section-title text-stone-900">
                 {classroom.name}
               </h1>
-              <p className="mt-0.5 text-xs text-gray-500">
+              <p className="mt-0.5 text-xs text-stone-500">
                 {[classroom.subject_name, classroom.academic_term]
                   .filter(Boolean)
                   .join(" · ")}

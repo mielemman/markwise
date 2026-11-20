@@ -104,15 +104,15 @@ export default function AnswerKeyGrid({
           {onBack && (
             <button
               onClick={onBack}
-              className="-ml-1 mb-1 flex h-10 items-center gap-1 px-1 text-xs font-medium text-gray-500 transition-colors hover:text-gray-800 md:mb-2 md:ml-0 md:h-auto md:px-0"
+              className="-ml-1 mb-1 flex h-10 items-center gap-1 px-1 text-xs font-medium text-stone-500 transition-colors hover:text-stone-800 md:mb-2 md:ml-0 md:h-auto md:px-0"
             >
               ← Back to Layout Editor
             </button>
           )}
-          <h3 className="type-card-title text-gray-900">
+          <h3 className="type-card-title text-stone-900">
             Answer Key Manager
           </h3>
-          <p className="mt-0.5 text-xs text-gray-500">
+          <p className="mt-0.5 text-xs text-stone-500">
             {template.num_items} items · {template.name}
           </p>
         </div>
@@ -141,7 +141,7 @@ export default function AnswerKeyGrid({
       <div
         // Below md: one item per row, full height (the inline grid rows and
         // 400px cap only apply from md up).
-        className="grid auto-cols-max auto-flow-col gap-x-8 gap-y-3 overflow-x-auto rounded-md border border-gray-200 bg-gray-50 p-4 max-md:flex max-md:max-h-none! max-md:flex-col max-md:gap-2 max-md:p-3"
+        className="grid auto-cols-max auto-flow-col gap-x-8 gap-y-3 overflow-x-auto rounded-md border border-stone-200 bg-stone-50 p-4 max-md:flex max-md:max-h-none! max-md:flex-col max-md:gap-2 max-md:p-3"
         style={{
           gridTemplateRows: `repeat(${numRows}, auto)`,
           maxHeight: "400px",
@@ -149,7 +149,7 @@ export default function AnswerKeyGrid({
       >
         {answers.map((answer, index) => (
           <div key={index} className="flex items-center gap-2">
-            <span className="w-5 text-right text-xs font-semibold text-gray-600 max-md:w-7 max-md:text-sm">
+            <span className="w-5 text-right text-xs font-semibold text-stone-600 max-md:w-7 max-md:text-sm">
               {index + 1}.
             </span>
 
@@ -163,7 +163,7 @@ export default function AnswerKeyGrid({
                     className={`flex h-6 w-6 cursor-pointer items-center justify-center rounded border text-[10px] font-semibold transition-colors max-md:h-10 max-md:w-10 max-md:text-sm ${
                       isSelected
                         ? "border-primary bg-primary-subtle text-primary"
-                        : "border-gray-200 bg-white text-gray-500 hover:border-primary/40 hover:bg-gray-50"
+                        : "border-stone-200 bg-white text-stone-500 hover:border-primary/40 hover:bg-stone-50"
                     }`}
                   >
                     {choice}

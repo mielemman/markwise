@@ -17,9 +17,9 @@ export default function PropertiesPanel({
 
   return (
     <Card className="flex w-72 flex-col gap-4 p-4 overflow-y-auto">
-      <h3 className="type-card-title text-gray-900">Properties</h3>
+      <h3 className="type-card-title text-stone-900">Properties</h3>
       {!selectedElement ? (
-        <p className="text-xs text-gray-500">Select an element to edit.</p>
+        <p className="text-xs text-stone-500">Select an element to edit.</p>
       ) : (
         <div className="flex flex-col gap-3">
           {selectedElement.type === "header_block" && (
@@ -107,7 +107,7 @@ export default function PropertiesPanel({
               </div>
 
               {/* THE FIX: Font properties added to the Header Block */}
-              <div className="border-t border-gray-100 pt-3 mt-1">
+              <div className="border-t border-stone-100 pt-3 mt-1">
                 <label className="type-label">
                   Font Family{" "}
                   <Select

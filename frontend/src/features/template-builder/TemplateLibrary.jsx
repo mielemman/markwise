@@ -95,7 +95,7 @@ export default function TemplateLibrary({
 
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <p className="mt-1 text-xs text-gray-500">
+          <p className="mt-1 text-xs text-stone-500">
             Manage your classroom assessments and templates.
           </p>
         </div>
@@ -124,14 +124,14 @@ export default function TemplateLibrary({
               className={`flex min-h-44 cursor-pointer flex-col rounded-lg border bg-white p-5 transition ${
                 selectedTemplateId === template.id
                   ? "border-primary shadow-sm"
-                  : "border-gray-200 hover:border-gray-300 hover:shadow-sm"
+                  : "border-stone-200 hover:border-stone-300 hover:shadow-sm"
               }`}
               onClick={() => setSelectedTemplateId(template.id)}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <Badge variant="neutral">{template.exam_type}</Badge>
-                  <h3 className="type-section-title mt-2 text-gray-900">
+                  <h3 className="type-section-title mt-2 text-stone-900">
                     {template.name}
                   </h3>
                 </div>
@@ -167,12 +167,12 @@ export default function TemplateLibrary({
                 />
               </div>
 
-              <div className="mt-3 flex items-center gap-1.5 type-caption text-gray-500">
+              <div className="mt-3 flex items-center gap-1.5 type-caption text-stone-500">
                 {template.answer_key?.length > 0 ? (
                   <>
                     <ListChecks
                       size={14}
-                      className="text-gray-400"
+                      className="text-stone-400"
                       aria-hidden="true"
                     />
                     {template.answer_key.length}{" "}

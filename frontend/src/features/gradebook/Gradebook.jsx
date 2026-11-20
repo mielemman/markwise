@@ -287,7 +287,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
       id: "Not Scanned",
       label: "Missing",
       count: scans.filter((s) => s.status === "Not Scanned").length,
-      dot: "bg-gray-300",
+      dot: "bg-stone-300",
     },
   ];
   const hasImages = scans.some((s) => s.original_image_url && s.scan_id);
@@ -297,7 +297,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <p className="type-caption text-gray-500">
+        <p className="type-caption text-stone-500">
           Raw scores for every student in this class.
           {isDeleting && (
             <span className="ml-2 inline-flex items-center gap-1 text-danger">
@@ -333,13 +333,13 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
       </div>
 
       <Card padding="none">
-        <div className="flex flex-col gap-3 border-b border-gray-100 p-3">
+        <div className="flex flex-col gap-3 border-b border-stone-100 p-3">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
             <div className="relative flex-1">
               <Search
                 size={14}
                 aria-hidden="true"
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400"
               />
               <Input
                 value={searchTerm}
@@ -378,7 +378,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   className={`inline-flex h-7 items-center gap-1.5 rounded-full border px-3 max-md:h-10 max-md:px-3.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 ${
                     active
                       ? "border-primary/30 bg-primary-subtle text-primary"
-                      : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
+                      : "border-stone-200 bg-white text-stone-600 hover:bg-stone-50"
                   }`}
                 >
                   {f.dot && (
@@ -389,7 +389,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   )}
                   {f.label}
                   <span
-                    className={`tabular-nums ${active ? "text-primary/70" : "text-gray-400"}`}
+                    className={`tabular-nums ${active ? "text-primary/70" : "text-stone-400"}`}
                   >
                     {f.count}
                   </span>
@@ -438,7 +438,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
           ) : (
             <>
               {/* Below md: one card per student instead of the table. */}
-              <ul className="divide-y divide-gray-100 md:hidden">
+              <ul className="divide-y divide-stone-100 md:hidden">
                 {processedScans.map((scan) => (
                   <li
                     key={scan.scan_id ?? scan.student_id}
@@ -450,10 +450,10 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-gray-900">
+                        <p className="truncate text-sm font-medium text-stone-900">
                           {scan.student_name}
                         </p>
-                        <p className="mt-0.5 text-xs tabular-nums text-gray-500">
+                        <p className="mt-0.5 text-xs tabular-nums text-stone-500">
                           {scan.student_id || "—"}
                         </p>
                       </div>
@@ -504,35 +504,35 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                 ))}
               </ul>
               <table className="hidden w-full min-w-[720px] text-left md:table">
-                <thead className="bg-gray-50/60">
+                <thead className="bg-stone-50/60">
                   <tr>
                     {["Student ID", "Student", "Score", "Status"].map((h) => (
                       <th
                         key={h}
-                        className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500"
+                        className="border-b border-stone-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-stone-500"
                       >
                         {h}
                       </th>
                     ))}
-                    <th className="border-b border-gray-100 px-5 py-3">
+                    <th className="border-b border-stone-100 px-5 py-3">
                       <span className="sr-only">Actions</span>
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-stone-100">
                   {processedScans.map((scan) => (
                     <tr
                       key={scan.scan_id ?? scan.student_id}
                       className={
                         scan.status === "Needs Review"
                           ? "bg-warning-subtle/40 hover:bg-warning-subtle/70"
-                          : "hover:bg-gray-50"
+                          : "hover:bg-stone-50"
                       }
                     >
-                      <td className="px-5 py-3 text-xs tabular-nums text-gray-500">
+                      <td className="px-5 py-3 text-xs tabular-nums text-stone-500">
                         {scan.student_id || "—"}
                       </td>
-                      <td className="px-5 py-3 text-sm font-medium text-gray-900">
+                      <td className="px-5 py-3 text-sm font-medium text-stone-900">
                         {scan.student_name}
                       </td>
                       <td className="px-5 py-3">
@@ -581,7 +581,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                             />
                           </div>
                         ) : (
-                          <span className="block pr-3 text-right text-xs text-gray-300">
+                          <span className="block pr-3 text-right text-xs text-stone-300">
                             —
                           </span>
                         )}
@@ -609,7 +609,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
           <div className="mt-2 grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-[2fr_1fr]">
             {/* LEFT COLUMN: The Visual Paper */}
             {/* Container only; AnnotationViewer brings its own frame. */}
-            <div className="overflow-hidden rounded-lg border-gray-200 md:border md:bg-gray-50">
+            <div className="overflow-hidden rounded-lg border-stone-200 md:border md:bg-stone-50">
               {selectedScan.original_image_url ? (
                 <AnnotationViewer
                   imageUrl={selectedScan.original_image_url}
@@ -630,13 +630,13 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
             {/* RIGHT COLUMN: The Control Panel */}
             <div className="flex flex-col gap-3">
               {/* Paper summary */}
-              <section className="rounded-lg border border-gray-200 bg-white p-4">
+              <section className="rounded-lg border border-stone-200 bg-white p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="type-caption text-gray-500">Current score</p>
-                    <p className="mt-1 text-2xl font-semibold leading-none tabular-nums text-gray-900">
+                    <p className="type-caption text-stone-500">Current score</p>
+                    <p className="mt-1 text-2xl font-semibold leading-none tabular-nums text-stone-900">
                       {selectedScan.score !== null ? selectedScan.score : "—"}
-                      <span className="ml-1 text-sm font-medium text-gray-400">
+                      <span className="ml-1 text-sm font-medium text-stone-400">
                         / {selectedScan.total_items}
                       </span>
                     </p>
@@ -649,13 +649,13 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   total={selectedScan.total_items}
                   className="mt-3"
                 />
-                <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-gray-100 pt-3 text-xs">
-                  <dt className="text-gray-500">Student</dt>
-                  <dd className="truncate font-medium text-gray-900">
+                <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-t border-stone-100 pt-3 text-xs">
+                  <dt className="text-stone-500">Student</dt>
+                  <dd className="truncate font-medium text-stone-900">
                     {selectedScan.student_name}
                   </dd>
-                  <dt className="text-gray-500">Student ID</dt>
-                  <dd className="font-medium tabular-nums text-gray-900">
+                  <dt className="text-stone-500">Student ID</dt>
+                  <dd className="font-medium tabular-nums text-stone-900">
                     {selectedScan.student_id || "—"}
                   </dd>
                 </dl>
@@ -709,11 +709,11 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
               )}
 
               {/* Score Override Card */}
-              <section className="rounded-lg border border-gray-200 bg-white p-4">
-                <h3 className="type-card-title text-gray-900">
+              <section className="rounded-lg border border-stone-200 bg-white p-4">
+                <h3 className="type-card-title text-stone-900">
                   Override score
                 </h3>
-                <p className="mt-0.5 mb-3 type-caption text-gray-500">
+                <p className="mt-0.5 mb-3 type-caption text-stone-500">
                   Use this if a smudge or stray mark was graded incorrectly.
                 </p>
                 <div className="flex items-center gap-2">
@@ -726,7 +726,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                     value={newScore}
                     onChange={(e) => setNewScore(e.target.value)}
                   />
-                  <span className="text-sm font-medium text-gray-500">
+                  <span className="text-sm font-medium text-stone-500">
                     / {selectedScan.total_items}
                   </span>
                   <SecondaryButton
@@ -759,8 +759,8 @@ const STATUS_STYLES = {
   },
   "Not Scanned": {
     label: "Missing",
-    className: "bg-gray-100 text-gray-600 ring-gray-200",
-    dot: "bg-gray-400",
+    className: "bg-stone-100 text-stone-600 ring-stone-200",
+    dot: "bg-stone-400",
   },
 };
 
@@ -785,13 +785,13 @@ function StatusChip({ status }) {
 // Visual only: colour bands are 75%+ / 50%+ / below 50% of total items.
 function ScoreIndicator({ score, total, bar = false, className = "" }) {
   if (score === null || score === undefined) {
-    return bar ? null : <span className="text-sm text-gray-300">—</span>;
+    return bar ? null : <span className="text-sm text-stone-300">—</span>;
   }
   const pct = total > 0 ? Math.max(0, Math.min(100, (score / total) * 100)) : 0;
   const color =
     pct >= 75 ? "bg-success" : pct >= 50 ? "bg-warning" : "bg-danger";
   const track = (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-gray-100">
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
       <div
         className={`h-full rounded-full ${color}`}
         style={{ width: `${pct}%` }}
@@ -801,14 +801,14 @@ function ScoreIndicator({ score, total, bar = false, className = "" }) {
   if (bar) return <div className={className}>{track}</div>;
   return (
     <div className={`flex items-center gap-3 ${className}`}>
-      <span className="min-w-14 whitespace-nowrap text-sm font-semibold tabular-nums text-gray-900">
+      <span className="min-w-14 whitespace-nowrap text-sm font-semibold tabular-nums text-stone-900">
         {score}
-        <span className="font-normal text-gray-400"> / {total}</span>
+        <span className="font-normal text-stone-400"> / {total}</span>
       </span>
       <div className="w-20" aria-hidden="true">
         {track}
       </div>
-      <span className="w-9 text-right text-xs tabular-nums text-gray-500">
+      <span className="w-9 text-right text-xs tabular-nums text-stone-500">
         {Math.round(pct)}%
       </span>
     </div>

@@ -41,7 +41,20 @@
   --color-info-muted: var(--info-muted);
   --color-info-subtle: var(--info-subtle);
 
-  /* Neutral: existing gray-* classes resolve to the token scale */
+  /* App neutral (warm stone) */
+  --color-stone-50: var(--stone-50);
+  --color-stone-100: var(--stone-100);
+  --color-stone-200: var(--stone-200);
+  --color-stone-300: var(--stone-300);
+  --color-stone-400: var(--stone-400);
+  --color-stone-500: var(--stone-500);
+  --color-stone-600: var(--stone-600);
+  --color-stone-700: var(--stone-700);
+  --color-stone-800: var(--stone-800);
+  --color-stone-900: var(--stone-900);
+  --color-stone-950: var(--stone-950);
+
+  /* Print-sheet neutral: gray-* keeps its original scale (PreviewBlocks) */
   --color-gray-50: var(--neutral-50);
   --color-gray-100: var(--neutral-100);
   --color-gray-200: var(--neutral-200);
@@ -87,6 +100,8 @@
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
   --radius-lg: var(--radius-lg);
+  --radius-control: var(--radius-control);
+  --radius-card: var(--radius-card);
 
   --shadow-sm: var(--shadow-sm);
   --shadow-md: var(--shadow-md);

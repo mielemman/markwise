@@ -113,7 +113,7 @@ export default function TemplateBuilder({ onSave }) {
       onDragEnd={handleDragEnd}
       modifiers={[restrictToParentElement]}
     >
-      <div className="flex h-[850px] gap-6 bg-gray-50 p-6">
+      <div className="flex h-[850px] gap-6 bg-stone-50 p-6">
         <ToolboxSidebar {...builderState} onSave={onSave} />
         <CanvasArea {...builderState} />
         <PropertiesPanel

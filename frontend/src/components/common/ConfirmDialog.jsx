@@ -30,7 +30,7 @@ export default function ConfirmDialog({
       }
     >
       {message && (
-        <div className="whitespace-pre-line type-body text-gray-600">
+        <div className="whitespace-pre-line type-body text-stone-600">
           {message}
         </div>
       )}
