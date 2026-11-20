@@ -7,6 +7,7 @@ import Papa from "papaparse";
 import Card from "../../components/common/Card";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import SecondaryButton from "../../components/common/SecondaryButton";
+import Button from "../../components/common/Button";
 import Input from "../../components/common/Input";
 import EmptyState from "../../components/common/EmptyState";
 import FormField from "../../components/common/FormField";
@@ -272,7 +273,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
           {students.length} enrolled{" "}
           {students.length === 1 ? "student" : "students"}
         </p>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="grid grid-cols-[1fr_1fr_auto] items-center gap-2 sm:flex sm:flex-wrap">
           <input
             type="file"
             accept=".csv"
@@ -287,10 +288,16 @@ export default function RosterManager({ classroomId, onRosterChange }) {
             <Upload size={14} aria-hidden="true" />{" "}
             {isUploading ? "Uploading..." : "Upload CSV"}
           </SecondaryButton>
-          <SecondaryButton onClick={handleExport} disabled={students.length === 0}>
+          <SecondaryButton
+            onClick={handleExport}
+            disabled={students.length === 0}
+          >
             <Download size={14} aria-hidden="true" /> Export
           </SecondaryButton>
-          <PrimaryButton onClick={() => setShowAddModal(true)}>
+          <PrimaryButton
+            className="max-sm:order-first max-sm:col-span-3"
+            onClick={() => setShowAddModal(true)}
+          >
             <UserPlus size={14} aria-hidden="true" /> Add student
           </PrimaryButton>
           <ActionMenu
@@ -414,37 +421,14 @@ export default function RosterManager({ classroomId, onRosterChange }) {
               }
             />
           ) : (
-            <table className="w-full min-w-[560px] text-left">
-              <thead className="bg-gray-50/60">
-                <tr>
-                  <th className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
-                    Student ID
-                  </th>
-                  <th className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
-                    Name
-                  </th>
-                  <th className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500 text-right">
-                    Actions
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
+            <>
+              {/* Below md: one card per student instead of the table. */}
+              <ul className="divide-y divide-gray-100 md:hidden">
                 {filteredAndSorted.map((student) => (
-                  <tr key={student.id} className="hover:bg-gray-50">
+                  <li key={student.id} className="px-4 py-3">
                     {editingId === student.id ? (
-                      <>
-                        <td className="px-5 py-2">
-                          <Input
-                            value={editForm.student_id}
-                            onChange={(e) =>
-                              setEditForm({
-                                ...editForm,
-                                student_id: e.target.value,
-                              })
-                            }
-                          />
-                        </td>
-                        <td className="px-5 py-2">
+                      <div className="space-y-2">
+                        <FormField label="Full name">
                           <Input
                             value={editForm.student_name}
                             onChange={(e) =>
@@ -454,54 +438,147 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                               })
                             }
                           />
-                        </td>
-                        <td className="px-5 py-2 text-right">
-                          <div className="flex justify-end gap-2">
-                            <button
-                              onClick={() => saveEdit(student.id)}
-                              className="text-xs font-semibold text-primary hover:underline"
-                            >
-                              Save
-                            </button>
-                            <button
-                              onClick={() => setEditingId(null)}
-                              className="text-xs font-medium text-gray-500 hover:underline"
-                            >
-                              Cancel
-                            </button>
-                          </div>
-                        </td>
-                      </>
+                        </FormField>
+                        <FormField label="Student ID">
+                          <Input
+                            value={editForm.student_id}
+                            onChange={(e) =>
+                              setEditForm({
+                                ...editForm,
+                                student_id: e.target.value,
+                              })
+                            }
+                          />
+                        </FormField>
+                        <div className="grid grid-cols-2 gap-2 pt-1">
+                          <SecondaryButton onClick={() => setEditingId(null)}>
+                            Cancel
+                          </SecondaryButton>
+                          <PrimaryButton onClick={() => saveEdit(student.id)}>
+                            Save
+                          </PrimaryButton>
+                        </div>
+                      </div>
                     ) : (
-                      <>
-                        <td className="px-5 py-3 text-xs font-medium text-gray-600">
-                          {student.student_id || "—"}
-                        </td>
-                        <td className="px-5 py-3 text-sm font-medium text-gray-900">
-                          {student.name}
-                        </td>
-                        <td className="px-5 py-3 text-right">
-                          <div className="flex justify-end gap-3">
-                            <button
-                              onClick={() => startEditing(student)}
-                              className="text-xs font-semibold text-primary hover:underline"
-                            >
-                              Edit
-                            </button>
-                            <button
-                              onClick={() => handleDelete(student.id)}
-                              className="text-xs font-medium text-danger hover:underline"
-                            >
-                              Remove
-                            </button>
-                          </div>
-                        </td>
-                      </>
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium text-gray-900">
+                            {student.name}
+                          </p>
+                          <p className="mt-0.5 text-xs tabular-nums text-gray-500">
+                            {student.student_id || "No student ID"}
+                          </p>
+                        </div>
+                        <div className="-mr-2 flex shrink-0 items-center">
+                          <Button
+                            variant="ghost"
+                            className="text-primary hover:text-primary"
+                            onClick={() => startEditing(student)}
+                          >
+                            Edit
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            className="text-danger hover:bg-danger-subtle hover:text-danger"
+                            onClick={() => handleDelete(student.id)}
+                          >
+                            Remove
+                          </Button>
+                        </div>
+                      </div>
                     )}
-                  </tr>
+                  </li>
                 ))}
-              </tbody>
-            </table>
+              </ul>
+              <table className="hidden w-full min-w-[560px] text-left md:table">
+                <thead className="bg-gray-50/60">
+                  <tr>
+                    <th className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                      Student ID
+                    </th>
+                    <th className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500">
+                      Name
+                    </th>
+                    <th className="border-b border-gray-100 px-5 py-3 text-[11px] font-semibold uppercase tracking-wide text-gray-500 text-right">
+                      Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {filteredAndSorted.map((student) => (
+                    <tr key={student.id} className="hover:bg-gray-50">
+                      {editingId === student.id ? (
+                        <>
+                          <td className="px-5 py-2">
+                            <Input
+                              value={editForm.student_id}
+                              onChange={(e) =>
+                                setEditForm({
+                                  ...editForm,
+                                  student_id: e.target.value,
+                                })
+                              }
+                            />
+                          </td>
+                          <td className="px-5 py-2">
+                            <Input
+                              value={editForm.student_name}
+                              onChange={(e) =>
+                                setEditForm({
+                                  ...editForm,
+                                  student_name: e.target.value,
+                                })
+                              }
+                            />
+                          </td>
+                          <td className="px-5 py-2 text-right">
+                            <div className="flex justify-end gap-2">
+                              <button
+                                onClick={() => saveEdit(student.id)}
+                                className="text-xs font-semibold text-primary hover:underline"
+                              >
+                                Save
+                              </button>
+                              <button
+                                onClick={() => setEditingId(null)}
+                                className="text-xs font-medium text-gray-500 hover:underline"
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          </td>
+                        </>
+                      ) : (
+                        <>
+                          <td className="px-5 py-3 text-xs font-medium text-gray-600">
+                            {student.student_id || "—"}
+                          </td>
+                          <td className="px-5 py-3 text-sm font-medium text-gray-900">
+                            {student.name}
+                          </td>
+                          <td className="px-5 py-3 text-right">
+                            <div className="flex justify-end gap-3">
+                              <button
+                                onClick={() => startEditing(student)}
+                                className="text-xs font-semibold text-primary hover:underline"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                onClick={() => handleDelete(student.id)}
+                                className="text-xs font-medium text-danger hover:underline"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                          </td>
+                        </>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
           )}
         </div>
       </Card>
