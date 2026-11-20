@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import Logo from "../components/common/Logo";
 import LoginForm from "../components/auth/LoginForm";
 import RegisterForm from "../components/auth/RegisterForm";
 
@@ -25,14 +25,7 @@ export default function Login() {
 
           <div className="relative z-10 w-full max-w-[360px] mx-auto flex flex-col h-full justify-between py-2">
             {/* Logo Header */}
-            <div className="flex items-center gap-2.5">
-              <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/20 bg-white/10 text-white backdrop-blur-sm shadow-sm">
-                <CheckCircle2 size={16} strokeWidth={2.5} />
-              </div>
-              <span className="text-base font-bold tracking-tight">
-                Markwise
-              </span>
-            </div>
+            <Logo size={32} inverse />
 
             {/* Main Content */}
             <div className="mb-4 mt-auto pt-16">
@@ -98,13 +91,8 @@ export default function Login() {
         {/* Right Panel - Form Container */}
         <div className="flex flex-1 flex-col items-center justify-center p-6 sm:p-12 relative bg-white">
           <div className="w-full max-w-[380px] animate-fade-slide" key={mode}>
-            <div className="mb-8 flex items-center gap-2.5 md:hidden justify-center">
-              <div className="grid h-8 w-8 place-items-center rounded-md bg-primary text-white">
-                <CheckCircle2 size={17} />
-              </div>
-              <span className="text-[17px] font-bold tracking-tight">
-                Markwise
-              </span>
+            <div className="mb-8 flex justify-center md:hidden">
+              <Logo size={32} />
             </div>
 
             <div className="mb-8 flex gap-6 border-b border-stone-100">

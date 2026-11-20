@@ -11,7 +11,7 @@ import { refresh, me } from "./api/services/authApi";
 import useAuthStore from "./store/useAuthStore";
 import useAppStore from "./store/useAppStore";
 import { classroomApi } from "./api/services/classroomApi";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import LoadingState from "./components/common/LoadingState";
 import { useConfirm } from "./components/common/confirmContext";
 import useMediaQuery, { MD_UP } from "./lib/useMediaQuery";
 
@@ -196,24 +196,7 @@ function AuthenticatedApp() {
 }
 
 function AppLoading() {
-  return (
-    <div
-      role="status"
-      aria-live="polite"
-      className="flex h-screen w-full flex-col items-center justify-center gap-4 bg-stone-50"
-    >
-      <div className="flex items-center gap-2.5">
-        <div className="grid h-9 w-9 place-items-center rounded-lg bg-primary text-white">
-          <CheckCircle2 size={18} />
-        </div>
-        <span className="text-lg font-semibold text-stone-900">Markwise</span>
-      </div>
-      <div className="flex items-center gap-2 text-xs text-stone-500">
-        <Loader2 size={14} className="animate-spin" />
-        Loading your workspace…
-      </div>
-    </div>
-  );
+  return <LoadingState fullScreen label="Loading your workspace…" />;
 }
 
 export default function App() {

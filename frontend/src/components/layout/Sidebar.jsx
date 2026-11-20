@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import {
-  CheckCircle2,
   Trash2,
   LayoutDashboard,
   HelpCircle,
@@ -11,6 +10,7 @@ import {
 } from "lucide-react";
 import { getStorageUsage } from "../../api/services/storageApi";
 import { cn } from "../../lib/cn";
+import Logo from "../common/Logo";
 
 export default function Sidebar({
   sidebarOpen: desktopExpanded,
@@ -81,14 +81,7 @@ export default function Sidebar({
           sidebarOpen ? "px-4" : "justify-center"
         }`}
       >
-        <div className="grid h-7 w-7 shrink-0 place-items-center rounded-md bg-primary text-white">
-          <CheckCircle2 size={16} />
-        </div>
-        {sidebarOpen && (
-          <span className="ml-2 whitespace-nowrap text-sm font-semibold tracking-[-0.02em] text-stone-900">
-            Markwise
-          </span>
-        )}
+        <Logo size={28} showWordmark={sidebarOpen} />
         {!isDesktop && (
           <button
             type="button"
