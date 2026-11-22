@@ -163,46 +163,42 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
       </header>
 
       {showClassroomHeader && (
-        <div className="shrink-0 border-b border-stone-200 bg-white px-4 md:px-7">
-          {isAssessmentView && assessment ? (
-            <div className="mb-3 pt-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <h1 className="type-section-title text-stone-900">
-                  {assessment.name}
-                </h1>
-                {assessment.exam_type && (
-                  <span className="text-xs text-stone-600">
-                    {assessment.exam_type}
-                  </span>
-                )}
+        // Full-width white band; its content lines up with the 1152px
+        // page container below.
+        <div className="shrink-0 border-b border-stone-200 bg-white px-page md:px-page-lg">
+          <div className="mx-auto max-w-6xl">
+            {isAssessmentView && assessment ? (
+              // The breadcrumb already names the class, so no subtitle here.
+              <div className="mb-3 pt-5">
+                <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                  <h1 className="type-page-title text-stone-900">
+                    {assessment.name}
+                  </h1>
+                  {assessment.exam_type && (
+                    <span className="text-[13px] text-stone-600">
+                      {assessment.exam_type}
+                    </span>
+                  )}
+                </div>
               </div>
-              <p className="mt-0.5 text-xs text-stone-600">
-                <Link
-                  to={`/classrooms/${classroom.id}`}
-                  className="font-medium text-stone-600 hover:text-primary hover:underline max-md:-my-3 max-md:inline-block max-md:py-3"
-                >
+            ) : (
+              <div className="mb-3 pt-5">
+                <h1 className="type-page-title text-stone-900">
                   {classroom.name}
-                </Link>
-                {classroom.subject_name && ` · ${classroom.subject_name}`}
-              </p>
-            </div>
-          ) : (
-            <div className="mb-3 pt-4">
-              <h1 className="type-section-title text-stone-900">
-                {classroom.name}
-              </h1>
-              <p className="mt-0.5 text-xs text-stone-600">
-                {[classroom.subject_name, classroom.academic_term]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </p>
-            </div>
-          )}
-          <Tabs
-            items={isAssessmentView ? assessmentTabs : classroomTabs}
-            value={activeTab}
-            onChange={handleTabChange}
-          />
+                </h1>
+                <p className="mt-0.5 text-[13px] text-stone-600">
+                  {[classroom.subject_name, classroom.academic_term]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              </div>
+            )}
+            <Tabs
+              items={isAssessmentView ? assessmentTabs : classroomTabs}
+              value={activeTab}
+              onChange={handleTabChange}
+            />
+          </div>
         </div>
       )}
     </>

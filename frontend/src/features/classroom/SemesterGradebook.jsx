@@ -68,7 +68,7 @@ export default function SemesterGradebook({ classroomId }) {
     gradebook.records.length === 0 || gradebook.assessments.length === 0;
 
   return (
-    <div className="mx-auto max-w-7xl space-y-4">
+    <div className="space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <p className="mt-1 text-xs text-stone-600">

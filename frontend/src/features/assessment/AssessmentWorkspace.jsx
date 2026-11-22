@@ -12,7 +12,7 @@ export default function AssessmentWorkspace({
   onQuotaChange,
 }) {
   return (
-    <div className="mx-auto max-w-7xl space-y-section">
+    <div className="space-y-section">
       <div>
         <Routes>
           <Route path="/" element={<Overview templateId={template.id} />} />

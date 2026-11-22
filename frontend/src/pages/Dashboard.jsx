@@ -27,7 +27,8 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
   );
 
   return (
-    <div className="mx-auto max-w-7xl space-y-section px-page pb-12 pt-6 md:px-page-lg md:pt-8">
+    <div className="px-page pb-12 pt-6 md:px-page-lg md:pt-8">
+    <div className="mx-auto max-w-6xl space-y-section">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <h1 className="type-page-title text-stone-900">
@@ -157,6 +158,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
             />
           ))}
       </div>
+    </div>
     </div>
   );
 }

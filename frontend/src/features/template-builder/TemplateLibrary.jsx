@@ -87,7 +87,7 @@ export default function TemplateLibrary({
   };
 
   return (
-    <div className="mx-auto max-w-7xl space-y-5 relative">
+    <div className="relative space-y-5">
       {printingTemplate && (
         <HiddenCanvas template={printingTemplate} canvasId={HIDDEN_CANVAS_ID} />
       )}

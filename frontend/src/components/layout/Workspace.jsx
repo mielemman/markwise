@@ -6,6 +6,7 @@ import {
   useNavigate,
   Navigate,
   useParams,
+  useMatch,
 } from "react-router-dom";
 import AssessmentWorkspace from "../../features/assessment/AssessmentWorkspace";
 import TemplateBuilder from "../../features/template-builder/TemplateBuilder";
@@ -40,6 +41,9 @@ export default function Workspace({
 }) {
   const navigate = useNavigate();
   const confirm = useConfirm();
+  // The answer-sheet builder keeps its full desktop width; every other
+  // classroom page sits in the centered 1152px content container.
+  const isBuilderRoute = !!useMatch("/classrooms/:classroomId/templates/builder");
   const selectedTemplateId = useAppStore((state) => state.selectedTemplateId);
   const draftTemplate = useAppStore((state) => state.draftTemplate);
 
@@ -218,7 +222,8 @@ export default function Workspace({
   };
 
   return (
-    <main className="flex-1 overflow-y-auto bg-stone-50 p-page md:p-page-lg relative">
+    <div className="w-full p-page md:p-page-lg">
+    <div className={`relative ${isBuilderRoute ? "" : "mx-auto max-w-6xl"}`}>
       {storageUsage && storageUsage.percent_used >= 90 && (
         <div
           className={`mb-section flex items-center gap-3 rounded-card border p-4 text-sm font-medium ${
@@ -436,6 +441,7 @@ export default function Workspace({
         <Route path="templates/:templateId/*" element={<AssessmentWrapper />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
-    </main>
+    </div>
+    </div>
   );
 }

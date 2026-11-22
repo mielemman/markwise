@@ -21,7 +21,7 @@ export default function Tabs({ items, value, onChange, className = "" }) {
   return (
     <div
       ref={scrollerRef}
-      className={`-mx-4 flex gap-5 overflow-x-auto px-4 [scrollbar-width:none] md:mx-0 md:px-0 ${className}`}
+      className={`-mx-page flex gap-5 overflow-x-auto px-page [scrollbar-width:none] md:-mx-2 md:px-0 ${className}`}
     >
       <div className="flex min-w-max gap-1">
         {items.map((item) => (

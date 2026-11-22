@@ -16,7 +16,7 @@ export default function ClassroomOverview({ classroom }) {
   );
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-x-10 gap-y-8 xl:grid-cols-[minmax(0,1.55fr)_320px]">
+    <div className="grid gap-x-10 gap-y-8 xl:grid-cols-[minmax(0,1.55fr)_320px]">
       <div className="space-y-8">
         <StatStrip className="lg:grid-cols-4">
           <StatCard
