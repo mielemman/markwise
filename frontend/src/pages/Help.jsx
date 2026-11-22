@@ -176,10 +176,17 @@ export default function Help() {
         </p>
       </div>
 
-      <div className="divide-y divide-stone-200 border-y border-stone-200">
+      {/* Each step is a panel (same look as components/common/Panel);
+          <details> needs <summary> as its direct child, so the panel
+          classes sit on the element itself. */}
+      <div className="space-y-3">
         {SECTIONS.map((section, index) => (
-          <details key={section.id} open={index === 0} className="group">
-            <summary className="flex cursor-pointer list-none items-center gap-4 rounded-control py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
+          <details
+            key={section.id}
+            open={index === 0}
+            className="group overflow-hidden rounded-card border border-stone-200 bg-white"
+          >
+            <summary className="flex cursor-pointer list-none items-center gap-4 px-4 py-4 transition-colors duration-120 hover:bg-stone-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary group-open:border-b group-open:border-stone-200 md:px-5 [&::-webkit-details-marker]:hidden">
               <span className="min-w-0 flex-1">
                 <span className="block type-caption text-stone-600">
                   Step {index + 1}
@@ -198,7 +205,7 @@ export default function Help() {
               />
             </summary>
 
-            <ol className="space-y-5 pb-6 pt-1">
+            <ol className="space-y-5 px-4 py-5 md:px-5">
               {section.steps.map((step, i) => (
                 <li key={step.title} className="flex gap-3">
                   <span

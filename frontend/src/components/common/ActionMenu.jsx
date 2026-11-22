@@ -137,9 +137,9 @@ export default function ActionMenu({
         }}
         onKeyDown={onTriggerKeyDown}
         className={cn(
-          "grid h-8 w-8 place-items-center rounded-control text-stone-600 transition-colors max-md:h-10 max-md:w-10",
+          "grid h-8 w-8 place-items-center rounded-control text-stone-600 transition-colors duration-120 max-md:h-10 max-md:w-10",
           "hover:bg-stone-100 hover:text-stone-700",
-          "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
+          "focus:outline-none focus-visible:ring-2 focus-visible:ring-primary",
           open && "bg-stone-100 text-stone-700",
           triggerClassName,
         )}

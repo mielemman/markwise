@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import toast from "react-hot-toast";
 
-import Section from "../components/common/Section";
+import Panel from "../components/common/Panel";
 import Input from "../components/common/Input";
 import PrimaryButton from "../components/common/PrimaryButton";
 import useAuthStore from "../store/useAuthStore";
@@ -47,8 +47,11 @@ export default function Settings() {
         </p>
       </div>
 
-      <Section title="Profile">
-        <dl className="max-w-md divide-y divide-stone-200">
+      <Panel
+        title="Profile"
+        description="Profile details can't be edited here."
+      >
+        <dl className="-my-2.5 max-w-md divide-y divide-stone-200">
           <div className="grid grid-cols-[6rem_1fr] gap-3 py-2.5 sm:grid-cols-[8rem_1fr]">
             <dt className="type-label text-stone-600">Username</dt>
             <dd className="type-body font-medium text-stone-900 break-words">
@@ -62,12 +65,12 @@ export default function Settings() {
             </dd>
           </div>
         </dl>
-        <p className="mt-3 type-caption text-stone-600">
-          Profile details can't be edited here.
-        </p>
-      </Section>
-      <Section title="Password">
-        <div className="max-w-md space-y-4 pt-4">
+      </Panel>
+      <Panel
+        title="Password"
+        description="Change the password you sign in with."
+      >
+        <div className="max-w-md space-y-4">
           <label className="block">
             <span className="mb-field block type-label text-stone-700">
               Current password
@@ -148,7 +151,7 @@ export default function Settings() {
             Update password
           </PrimaryButton>
         </div>
-      </Section>
+      </Panel>
     </div>
   );
 }

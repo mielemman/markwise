@@ -30,7 +30,7 @@ export default function Tabs({ items, value, onChange, className = "" }) {
             type="button"
             aria-current={value === item.id ? "page" : undefined}
             onClick={() => onChange(item.id)}
-            className={`relative min-h-10 whitespace-nowrap rounded-control px-2 py-3 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${
+            className={`relative min-h-10 whitespace-nowrap rounded-control px-2 py-3 text-[13px] font-medium transition-colors duration-120 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${
               value === item.id
                 ? "text-primary"
                 : "text-stone-600 hover:text-stone-800"
