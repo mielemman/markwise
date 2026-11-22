@@ -250,15 +250,20 @@ export default function ScannerView({
       await fetchOverview(activeTemplate.id);
 
       const data = successful[successful.length - 1];
+      const firstFailure = failed[0]?.error;
       if (!data && results.length > 0) {
-        throw new Error("All scans failed.");
+        throw new Error(firstFailure || "All scans failed.");
       }
 
+      const summary = data
+        ? `Scored ${data.score}/${data.total_items} for ${data.matched_student_name}.`
+        : "Processing complete.";
       setStatus({
         loading: false,
-        message: data
-          ? `Scored ${data.score}/${data.total_items} for ${data.matched_student_name}.`
-          : "Processing complete.",
+        message:
+          failed.length > 0
+            ? `${summary} ${failed.length} of ${results.length} failed: ${firstFailure}`
+            : summary,
         error: false,
       });
     } catch (error) {
