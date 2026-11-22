@@ -149,10 +149,11 @@ export default function ScannerView({
         const result = await scanSingleImage(file, activeTemplate);
         results.push(result);
       } catch (error) {
+        const detail = error.response?.data?.detail;
         results.push({
           failed: true,
           fileName: file.name,
-          error: error.message,
+          error: typeof detail === "string" && detail ? detail : error.message,
         });
       }
     }
