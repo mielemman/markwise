@@ -213,6 +213,11 @@ button {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
+
+  /* Cobalt is too dark to see on the navy sidebar; use its indicator. */
+  [data-surface="dark"] :focus-visible {
+    outline-color: var(--sidebar-indicator);
+  }
 }
 
 a {
