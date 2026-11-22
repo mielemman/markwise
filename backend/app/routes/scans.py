@@ -1,9 +1,13 @@
 import cv2
+import logging
+import os
+import tempfile
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Depends, Request
+from fastapi.responses import JSONResponse
 from sqlalchemy.orm import Session
 import json
 from app.services.coordinate_generator import CoordinateGenerator
-from app.services.vision import VisionEngine
+from app.services.vision import SheetAlignmentError, VisionEngine
 from app.database import get_db
 from app.models.schema import ScanResult, AnswerSheetTemplate, Masterlist
 from app.services.grading_service import GradingService
@@ -51,6 +55,55 @@ def get_owned_scan(
     return scan
 
 
+logger = logging.getLogger(__name__)
+
+SCAN_FAILED_MESSAGE = (
+    "Something went wrong while grading this paper. Nothing was saved. "
+    "Please try again."
+)
+
+
+class ScanError(Exception):
+    """A POST /api/scans/ failure with an HTTP status and a stable code."""
+
+    def __init__(self, status_code: int, code: str, detail: str):
+        super().__init__(detail)
+        self.status_code = status_code
+        self.code = code
+        self.detail = detail
+
+
+def _scan_error_response(error: ScanError) -> JSONResponse:
+    return JSONResponse(
+        status_code=error.status_code,
+        content={"detail": error.detail, "code": error.code},
+    )
+
+
+def _parse_int(value) -> int:
+    if isinstance(value, bool) or (isinstance(value, float) and not value.is_integer()):
+        raise ValueError(f"not a whole number: {value!r}")
+    return int(value)
+
+
+def _undo_failed_scan(db: Session, upload) -> None:
+    """Roll back and remove the uploaded image. Cleanup errors are logged,
+    never raised, so the caller can re-raise the original failure."""
+    try:
+        db.rollback()
+    except Exception:
+        logger.exception("Rollback failed while undoing a scan")
+
+    if upload is not None:
+        try:
+            CloudinaryService.delete_image(upload["public_id"])
+        except Exception:
+            logger.exception(
+                "Could not delete orphaned Cloudinary image %s",
+                upload.get("public_id"),
+            )
+
+
 @router.post("/")
 @limiter.limit("200/minute")
 async def scan_sheet(
@@ -62,149 +115,185 @@ async def scan_sheet(
     current_user: User = Depends(get_current_user),
 ):
     try:
-        # 1. Parse the incoming JSON data from React
+        return await _run_scan(file, test_info, answer_key, db, current_user)
+    except ScanError as error:
+        return _scan_error_response(error)
+    except Exception:
+        logger.exception("Unexpected failure in POST /api/scans/")
+        return _scan_error_response(
+            ScanError(500, "PROCESSING_FAILED", SCAN_FAILED_MESSAGE)
+        )
+
+
+async def _run_scan(file, test_info, answer_key, db, current_user):
+    # 1. Parse the incoming JSON data from React
+    try:
         parsed_test_info = json.loads(test_info)
         parsed_answer_key = json.loads(answer_key)
         template_id = parsed_test_info.get("template_id")
-        
-        template = (
-            db.query(AnswerSheetTemplate)
-            .join(Classroom, AnswerSheetTemplate.classroom_id == Classroom.id)
-            .filter(AnswerSheetTemplate.id == template_id, Classroom.owner_id == current_user.id)
-            .first()
+        num_items = _parse_int(parsed_test_info.get("num_items", 0))
+        num_choices = _parse_int(parsed_test_info.get("num_choices", 0))
+        sensitivity = parsed_test_info.get("scan_sensitivity", "pencil")
+    except (ValueError, TypeError, AttributeError):
+        raise ScanError(
+            400,
+            "INVALID_PAYLOAD",
+            "The scan request was malformed: test_info and answer_key must be "
+            "valid JSON, and num_items and num_choices must be whole numbers.",
         )
 
-        if template is None:
-            raise HTTPException(status_code=404, detail="Template not found.")
-            
-        layout_info = template.layout_data.get("layout", {})
-        paper_w = int(layout_info.get("width", 595)) 
-        paper_h = int(layout_info.get("height", 842))
-        
-        num_items = int(parsed_test_info.get("num_items", 0))
-        num_choices = int(parsed_test_info.get("num_choices", 0))
-        sensitivity = parsed_test_info.get("scan_sensitivity", "pencil")
+    template = (
+        db.query(AnswerSheetTemplate)
+        .join(Classroom, AnswerSheetTemplate.classroom_id == Classroom.id)
+        .filter(AnswerSheetTemplate.id == template_id, Classroom.owner_id == current_user.id)
+        .first()
+    )
 
-    except Exception as e:
-        raise HTTPException(status_code=400, detail=f"Invalid payload: {str(e)}")
+    if template is None:
+        raise ScanError(
+            404,
+            "TEMPLATE_NOT_FOUND",
+            "This assessment's answer sheet template was not found. "
+            "It may have been deleted.",
+        )
+
+    layout_info = template.layout_data.get("layout", {})
+    paper_w = int(layout_info.get("width", 595))
+    paper_h = int(layout_info.get("height", 842))
 
     # 2. Read the raw image bytes
     image_bytes = await file.read()
+    decode_failed = ScanError(
+        400,
+        "IMAGE_DECODE_FAILED",
+        "The file could not be read as an image. Upload a PNG or JPG photo.",
+    )
+    if not image_bytes:
+        raise decode_failed
 
     try:
         # 3. Run the Vision Engine FIRST to flatten and crop the image
         img = VisionEngine.preprocess_image(image_bytes, paper_w, paper_h)
-    except ValueError as e:
-        raise HTTPException(status_code=400, detail=str(e))
+    except SheetAlignmentError as e:
+        raise ScanError(422, "SHEET_NOT_ALIGNED", str(e))
+    except ValueError:
+        raise decode_failed
 
-    # 4. Save the CROPPED, flat image to a temporary file
-    import tempfile
-    with tempfile.NamedTemporaryFile(delete=False, suffix=".jpg") as temp_file:
-        cv2.imwrite(temp_file.name, img)
-        temp_path = temp_file.name
-    
     upload = None
+    temp_path = None
 
     try:
+        # 4. Save the CROPPED, flat image to a temporary file
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".jpg") as temp_file:
+            temp_path = temp_file.name
+            cv2.imwrite(temp_file.name, img)
+
         # 5. Upload the CROPPED image to Cloudinary
-        upload = CloudinaryService.upload_image(temp_path)
-        original_image_url = upload["url"]
-        cloudinary_public_id = upload["public_id"]
+        try:
+            upload = CloudinaryService.upload_image(temp_path)
+        except Exception:
+            logger.exception("Cloudinary upload failed in POST /api/scans/")
+            raise ScanError(
+                502,
+                "STORAGE_UNAVAILABLE",
+                "Image storage is unavailable right now, so this paper was not "
+                "graded. Please try again in a moment.",
+            )
 
-        # 6. Roster Grid Extraction (2 columns, 10 rows for 0-9)
-        roster_coords = CoordinateGenerator.roster_grid(template.layout_data)
+        try:
+            original_image_url = upload["url"]
+            cloudinary_public_id = upload["public_id"]
 
-        # Detect roster digits using custom numeric labels 0-9
-        roster_digits = VisionEngine.detect_bubbles(
-            img, roster_coords, 10, sensitivity, custom_labels=[str(d) for d in range(10)]
-        )
-        
-        # Process the extracted digit tokens into a coherent identifier string
-        roster_num_str = "".join([str(d) for d in roster_digits if d is not None])
-        student = StudentMatchingService.match_student(
-            db=db,
-            template_id=template_id,
-            roster_number=roster_num_str,
-        )
-        matched_student_name = student["student_name"]
-        matched_student_id = student["student_id"]
-                
-        # 7. Main Answer Grid Coordinates
-        bubble_coords = CoordinateGenerator.answer_grid(
-            template.layout_data,
-            num_items,
-            num_choices,
-        )
+            # 6. Roster Grid Extraction (2 columns, 10 rows for 0-9)
+            roster_coords = CoordinateGenerator.roster_grid(template.layout_data)
 
-        # 8. Execute OMR Engine & Grade Test
-        answers = VisionEngine.detect_bubbles(img, bubble_coords, num_choices, sensitivity)
+            # Detect roster digits using custom numeric labels 0-9
+            roster_digits = VisionEngine.detect_bubbles(
+                img, roster_coords, 10, sensitivity, custom_labels=[str(d) for d in range(10)]
+            )
 
-        grading = GradingService.grade(
-            answers,
-            parsed_answer_key,
-        )
+            # Process the extracted digit tokens into a coherent identifier string
+            roster_num_str = "".join([str(d) for d in roster_digits if d is not None])
+            student = StudentMatchingService.match_student(
+                db=db,
+                template_id=template_id,
+                roster_number=roster_num_str,
+            )
+            matched_student_name = student["student_name"]
+            matched_student_id = student["student_id"]
 
-        score = grading["score"]
-        item_results = grading["item_results"]
+            # 7. Main Answer Grid Coordinates
+            bubble_coords = CoordinateGenerator.answer_grid(
+                template.layout_data,
+                num_items,
+                num_choices,
+            )
 
-        annotations = VisionEngine.annotate_image(
-            img,
-            bubble_coords,
-            answers,
-            parsed_answer_key,
-        )
+            # 8. Execute OMR Engine & Grade Test
+            answers = VisionEngine.detect_bubbles(img, bubble_coords, num_choices, sensitivity)
 
-        needs_review = (
-            matched_student_name.startswith("Unknown")
-            or matched_student_name.startswith("Unreadable")
-        )
+            grading = GradingService.grade(
+                answers,
+                parsed_answer_key,
+            )
 
-        if matched_student_id and not needs_review:
-            existing_scan = (
-                db.query(ScanResult)
-                .filter(
-                    ScanResult.template_id == template_id,
-                    ScanResult.detected_student_id == matched_student_id
+            score = grading["score"]
+            item_results = grading["item_results"]
+
+            annotations = VisionEngine.annotate_image(
+                img,
+                bubble_coords,
+                answers,
+                parsed_answer_key,
+            )
+
+            needs_review = (
+                matched_student_name.startswith("Unknown")
+                or matched_student_name.startswith("Unreadable")
+            )
+
+            if matched_student_id and not needs_review:
+                existing_scan = (
+                    db.query(ScanResult)
+                    .filter(
+                        ScanResult.template_id == template_id,
+                        ScanResult.detected_student_id == matched_student_id
+                    )
+                    .first()
                 )
-                .first()
+
+                if existing_scan:
+                    existing_scan.needs_review = True
+                    needs_review = True
+
+            db_scan = ScanResult(
+                template_id=template_id,
+                detected_student_id=matched_student_id,
+                matched_student_name=matched_student_name,
+                score=score,
+                total_items=num_items,
+                student_answers_json=answers,
+                item_results_json=item_results,
+                original_image_url=original_image_url,
+                cloudinary_public_id=cloudinary_public_id,
+                annotations_json=annotations,
+                needs_review=needs_review,
             )
-            
-            if existing_scan:
-                existing_scan.needs_review = True
-                needs_review = True
 
-        db_scan = ScanResult(
-            template_id=template_id,
-            detected_student_id=matched_student_id,
-            matched_student_name=matched_student_name,
-            score=score,
-            total_items=num_items,
-            student_answers_json=answers,
-            item_results_json=item_results,
-            original_image_url=original_image_url,
-            cloudinary_public_id=cloudinary_public_id,
-            annotations_json=annotations,
-            needs_review=needs_review,
-        )
-        
-        if hasattr(db_scan, 'matched_student_name'):
-            setattr(db_scan, 'matched_student_name', matched_student_name)
+            if hasattr(db_scan, 'matched_student_name'):
+                setattr(db_scan, 'matched_student_name', matched_student_name)
 
-        db.add(db_scan)
-        db.commit()
+            db.add(db_scan)
+            db.commit()
 
-    except Exception as e:
-        db.rollback()
+        except Exception:
+            # Undo the upload and any pending DB work, then re-raise the
+            # ORIGINAL error (scan_sheet logs it and returns PROCESSING_FAILED).
+            _undo_failed_scan(db, upload)
+            raise
 
-        if upload is not None:
-            CloudinaryService.delete_image(
-                upload["public_id"],
-            )
-        raise
     finally:
-        import os
-
-        if os.path.exists(temp_path):
+        if temp_path and os.path.exists(temp_path):
             os.remove(temp_path)
 
     db.refresh(db_scan)
