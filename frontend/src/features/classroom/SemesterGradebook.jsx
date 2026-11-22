@@ -8,6 +8,14 @@ import { Download } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import PrimaryButton from "../../components/common/PrimaryButton";
 import LoadingState from "../../components/common/LoadingState";
+import Panel from "../../components/common/Panel";
+import {
+  tableClass,
+  tbodyClass,
+  tdClass,
+  thClass,
+  trClass,
+} from "../../components/common/table";
 
 export default function SemesterGradebook({ classroomId }) {
   const [gradebook, setGradebook] = useState(null);
@@ -68,108 +76,121 @@ export default function SemesterGradebook({ classroomId }) {
     gradebook.records.length === 0 || gradebook.assessments.length === 0;
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <p className="mt-1 text-xs text-stone-600">
-            Raw scores for every assessment in this class.
-          </p>
-        </div>
+    <Panel
+      flush
+      title="Scores by assessment"
+      description="Raw scores for every assessment in this class."
+      actions={
         <SecondaryButton onClick={handleExport} disabled={isEmpty}>
           <Download size={14} aria-hidden="true" /> Export results
         </SecondaryButton>
-      </div>
-
+      }
+    >
       {isEmpty ? (
-        <EmptyState
-          title={
-            gradebook.records.length === 0
-              ? "No students yet"
-              : "No assessments yet"
-          }
-          description={
-            gradebook.records.length === 0
-              ? "Add students to the roster to build the semester gradebook."
-              : "Scores appear here once you create assessments and grade papers."
-          }
-          action={
-            <PrimaryButton
-              onClick={() =>
-                navigate(
-                  `/classrooms/${classroomId}/${
-                    gradebook.records.length === 0 ? "roster" : "templates"
-                  }`,
-                )
-              }
-            >
-              {gradebook.records.length === 0
-                ? "Open roster"
-                : "Open assessments"}
-            </PrimaryButton>
-          }
-        />
+        <div className="p-4 md:p-5">
+          <EmptyState
+            title={
+              gradebook.records.length === 0
+                ? "No students yet"
+                : "No assessments yet"
+            }
+            description={
+              gradebook.records.length === 0
+                ? "Add students to the roster to build the semester gradebook."
+                : "Scores appear here once you create assessments and grade papers."
+            }
+            action={
+              <PrimaryButton
+                onClick={() =>
+                  navigate(
+                    `/classrooms/${classroomId}/${
+                      gradebook.records.length === 0 ? "roster" : "templates"
+                    }`,
+                  )
+                }
+              >
+                {gradebook.records.length === 0
+                  ? "Open roster"
+                  : "Open assessments"}
+              </PrimaryButton>
+            }
+          />
+        </div>
       ) : (
-        <>
-          {/* Scrolls sideways on small screens; the student column sticks. */}
-          <div className="overflow-x-auto overscroll-x-contain border-t border-stone-200">
-            <table className="w-full min-w-max text-left md:min-w-[900px]">
-              <thead className="border-b border-stone-200">
-                <tr>
-                  <th className="sticky left-0 z-10 bg-stone-50 py-2.5 pr-3 text-xs font-medium text-stone-600 shadow-[1px_0_0_0_var(--border-medium)] md:pr-5">
-                    Student
+        // Scrolls sideways when there are many assessments; the student
+        // column sticks. Fixed column widths plus a filler column keep a
+        // few assessments from stretching across the page.
+        <div className="overflow-x-auto overscroll-x-contain">
+          <table className={tableClass}>
+            <colgroup>
+              <col className="w-52 md:w-64" />
+              {gradebook.assessments.map((assessment) => (
+                <col key={assessment.id} className="w-44" />
+              ))}
+              <col />
+            </colgroup>
+            <thead>
+              <tr>
+                <th
+                  className={`${thClass} sticky left-0 z-10 shadow-[1px_0_0_0_var(--border-medium)]`}
+                >
+                  Student
+                </th>
+                {gradebook.assessments.map((assessment) => (
+                  <th
+                    key={assessment.id}
+                    title={assessment.name}
+                    className={`${thClass} truncate text-right`}
+                  >
+                    {assessment.name}
                   </th>
-                  {gradebook.assessments.map((assessment) => (
-                    <th
-                      key={assessment.id}
-                      className="max-w-40 px-3 py-2.5 text-xs font-medium text-stone-600 md:max-w-none md:px-5"
-                    >
-                      {assessment.name}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
+                ))}
+                <th aria-hidden="true" className={thClass} />
+              </tr>
+            </thead>
 
-              <tbody className="divide-y divide-stone-200">
-                {gradebook.records.map((student) => (
-                  <tr key={student.student_id}>
-                    <td className="sticky left-0 z-10 max-w-36 bg-stone-50 py-3 pr-3 shadow-[1px_0_0_0_var(--border-medium)] md:max-w-none md:pr-5">
-                      <p className="text-sm font-medium text-stone-900">
-                        {student.student_name}
-                      </p>
-                      <p className="mt-0.5 type-num text-xs text-stone-600">
-                        {student.student_id}
-                      </p>
-                    </td>
+            <tbody className={tbodyClass}>
+              {gradebook.records.map((student) => (
+                <tr key={student.student_id} className={`group ${trClass}`}>
+                  <td
+                    className={`${tdClass} sticky left-0 z-10 bg-white shadow-[1px_0_0_0_var(--border-medium)] transition-colors duration-120 group-hover:bg-stone-50`}
+                  >
+                    <p className="truncate font-medium text-stone-900">
+                      {student.student_name}
+                    </p>
+                    <p className="mt-0.5 type-num text-xs text-stone-600">
+                      {student.student_id}
+                    </p>
+                  </td>
 
-                    {gradebook.assessments.map((assessment) => (
+                  {gradebook.assessments.map((assessment) => {
+                    const record = student.assessments[assessment.id];
+                    return (
                       <td
                         key={assessment.id}
-                        className="whitespace-nowrap px-3 py-3 md:px-5"
+                        className={`${tdClass} whitespace-nowrap text-right`}
                       >
-                        {student.assessments[assessment.id] ? (
-                          <p className="type-num text-sm font-semibold text-stone-900">
-                            {student.assessments[assessment.id].score} /{" "}
-                            {student.assessments[assessment.id].total_items}
-                          </p>
+                        {record ? (
+                          <span className="font-semibold tabular-nums text-stone-900">
+                            {record.score}
+                            <span className="font-normal text-stone-600">
+                              {" "}
+                              / {record.total_items}
+                            </span>
+                          </span>
                         ) : (
-                          <>
-                            <p className="text-sm font-medium text-stone-600">
-                              Pending
-                            </p>
-                            <p className="mt-0.5 text-[11px] text-stone-600">
-                              —
-                            </p>
-                          </>
+                          <span className="text-stone-600">Pending</span>
                         )}
                       </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </>
+                    );
+                  })}
+                  <td aria-hidden="true" className={tdClass} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
-    </div>
+    </Panel>
   );
 }

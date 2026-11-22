@@ -9,6 +9,16 @@ import EmptyState from "../../components/common/EmptyState";
 import LoadingState from "../../components/common/LoadingState";
 import ActionMenu from "../../components/common/ActionMenu";
 import StatusDot from "../../components/common/StatusDot";
+import Panel, { PanelToolbar } from "../../components/common/Panel";
+import {
+  cardItemClass,
+  cardListClass,
+  tableClass,
+  tbodyClass,
+  tdClass,
+  thClass,
+  trClass,
+} from "../../components/common/table";
 import AnnotationViewer from "../scanner/components/AnnotationViewer";
 import Input from "../../components/common/Input";
 import Select from "../../components/common/Select";
@@ -290,78 +300,107 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
   const hasRecords = scans.some((s) => s.scan_id);
   const filtersActive = searchTerm !== "" || statusFilter !== "all";
 
+  const rowMenu = (scan) => (
+    <ActionMenu
+      label={`More actions for ${scan.student_name}`}
+      items={[
+        scan.original_image_url && {
+          label: "Delete paper image…",
+          icon: ImageMinus,
+          variant: "danger",
+          onSelect: () => handleDeleteImage(scan.scan_id),
+        },
+        {
+          label: "Delete record…",
+          icon: Trash2,
+          variant: "danger",
+          onSelect: () => handleDeleteRecord(scan.scan_id),
+        },
+      ]}
+    />
+  );
+
   return (
-    <div className="space-y-4">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <p className="type-caption text-stone-600">
-          Raw scores for every student in this class.
-          {isDeleting && (
-            <span className="ml-2 inline-flex items-center gap-1 text-danger">
-              <Loader2 size={12} className="animate-spin" aria-hidden="true" />
-              Deleting...
-            </span>
-          )}
-        </p>
-        <div className="flex items-center gap-2">
-          <SecondaryButton onClick={handleExport} disabled={scans.length === 0}>
-            <Download size={14} aria-hidden="true" /> Export results
-          </SecondaryButton>
-          <ActionMenu
-            label="More gradebook actions"
-            items={[
-              {
-                label: "Delete all paper images…",
-                icon: ImageMinus,
-                variant: "danger",
-                disabled: isDeleting || !hasImages,
-                onSelect: handleBulkDeleteImages,
-              },
-              {
-                label: "Delete all records…",
-                icon: Trash2,
-                variant: "danger",
-                disabled: isDeleting || !hasRecords,
-                onSelect: handleBulkDeleteRecords,
-              },
-            ]}
-          />
-        </div>
-      </div>
-
-      <div>
-        <div className="flex flex-col gap-3 pb-4">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <div className="relative flex-1">
-              <Search
-                size={14}
-                aria-hidden="true"
-                className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-600"
-              />
-              <Input
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-8"
-                placeholder="Search by name or student ID"
-                aria-label="Search students"
-              />
-            </div>
-
-            <Select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="w-full sm:w-48"
-              aria-label="Sort gradebook"
+    <div>
+      <Panel
+        flush
+        title="Results"
+        description={
+          <>
+            Raw scores for every student in this class.
+            {isDeleting && (
+              <span className="ml-2 inline-flex items-center gap-1 text-danger-emphasis">
+                <Loader2
+                  size={12}
+                  className="animate-spin"
+                  aria-hidden="true"
+                />
+                Deleting...
+              </span>
+            )}
+          </>
+        }
+        actions={
+          <>
+            <SecondaryButton
+              onClick={handleExport}
+              disabled={scans.length === 0}
             >
-              <option value="name">Sort: Name (A–Z)</option>
-              <option value="highest">Sort: Highest score</option>
-              <option value="lowest">Sort: Lowest score</option>
-            </Select>
+              <Download size={14} aria-hidden="true" /> Export results
+            </SecondaryButton>
+            <ActionMenu
+              label="More gradebook actions"
+              items={[
+                {
+                  label: "Delete all paper images…",
+                  icon: ImageMinus,
+                  variant: "danger",
+                  disabled: isDeleting || !hasImages,
+                  onSelect: handleBulkDeleteImages,
+                },
+                {
+                  label: "Delete all records…",
+                  icon: Trash2,
+                  variant: "danger",
+                  disabled: isDeleting || !hasRecords,
+                  onSelect: handleBulkDeleteRecords,
+                },
+              ]}
+            />
+          </>
+        }
+      >
+        <PanelToolbar className="sm:flex-wrap">
+          <div className="relative flex-1 sm:min-w-56">
+            <Search
+              size={14}
+              aria-hidden="true"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-600"
+            />
+            <Input
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-8"
+              placeholder="Search by name or student ID"
+              aria-label="Search students"
+            />
           </div>
+
+          <Select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            className="w-full sm:w-48"
+            aria-label="Sort gradebook"
+          >
+            <option value="name">Sort: Name (A–Z)</option>
+            <option value="highest">Sort: Highest score</option>
+            <option value="lowest">Sort: Lowest score</option>
+          </Select>
 
           <div
             role="group"
             aria-label="Filter by status"
-            className="flex flex-wrap gap-1.5"
+            className="flex flex-wrap gap-1.5 sm:basis-full"
           >
             {statusFilters.map((f) => {
               const active = statusFilter === f.id;
@@ -371,7 +410,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setStatusFilter(f.id)}
-                  className={`inline-flex h-7 items-center gap-1.5 rounded-control border px-2.5 max-md:h-10 max-md:px-3.5 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+                  className={`inline-flex h-8 items-center gap-1.5 rounded-control border px-2.5 text-[13px] font-medium transition-colors duration-120 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary max-md:h-10 max-md:px-3.5 ${
                     active
                       ? "border-primary-line bg-primary-subtle text-primary"
                       : "border-stone-200 bg-white text-stone-700 hover:bg-stone-50"
@@ -385,7 +424,7 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   )}
                   {f.label}
                   <span
-                    className={`type-num ${active ? "text-primary" : "text-stone-600"}`}
+                    className={`tabular-nums ${active ? "text-primary" : "text-stone-600"}`}
                   >
                     {f.count}
                   </span>
@@ -393,12 +432,12 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
               );
             })}
           </div>
-        </div>
+        </PanelToolbar>
 
-        <div className="overflow-x-auto border-t border-stone-200">
-          {loading ? (
-            <LoadingState label="Loading gradebook…" />
-          ) : scans.length === 0 ? (
+        {loading ? (
+          <LoadingState label="Loading gradebook…" />
+        ) : scans.length === 0 ? (
+          <div className="p-4 md:p-5">
             <EmptyState
               title="No students in this class yet"
               description="Add students to the roster so graded papers can be matched to them."
@@ -410,7 +449,9 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                 </PrimaryButton>
               }
             />
-          ) : processedScans.length === 0 ? (
+          </div>
+        ) : processedScans.length === 0 ? (
+          <div className="p-4 md:p-5">
             <EmptyState
               title="No students match"
               description="Try a different name or ID, or clear the filters."
@@ -427,110 +468,107 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                 )
               }
             />
-          ) : (
-            <>
-              {/* Below md: one card per student instead of the table. */}
-              <ul className="divide-y divide-stone-200 md:hidden">
-                {processedScans.map((scan) => (
-                  <li key={scan.scan_id ?? scan.student_id} className="py-3">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-stone-900">
-                          {scan.student_name}
-                        </p>
-                        <p className="mt-0.5 text-xs type-num text-stone-600">
-                          {scan.student_id || "—"}
-                        </p>
+          </div>
+        ) : (
+          <>
+            {/* Below md: one card per student instead of the table. */}
+            <ul className={cardListClass}>
+              {processedScans.map((scan) => (
+                <li
+                  key={scan.scan_id ?? scan.student_id}
+                  className={cardItemClass}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-stone-900">
+                        {scan.student_name}
+                      </p>
+                      <p className="mt-0.5 type-num text-xs text-stone-600">
+                        {scan.student_id || "—"}
+                      </p>
+                    </div>
+                    <StatusChip status={scan.status} />
+                  </div>
+                  <div className="mt-2 flex items-center justify-between gap-3">
+                    <ScoreIndicator
+                      score={scan.score}
+                      total={scan.total_items}
+                    />
+                    {scan.scan_id && (
+                      <div className="-mr-2 flex shrink-0 items-center">
+                        <Button
+                          variant="ghost"
+                          className={
+                            scan.status === "Needs Review"
+                              ? "font-semibold text-warning-emphasis hover:text-warning-emphasis"
+                              : "font-semibold text-primary hover:text-primary"
+                          }
+                          onClick={() => handleOpenReview(scan)}
+                        >
+                          {scan.status === "Needs Review"
+                            ? "Resolve"
+                            : "Review"}
+                        </Button>
+                        {rowMenu(scan)}
                       </div>
-                      <StatusChip status={scan.status} />
-                    </div>
-                    <div className="mt-2 flex items-center justify-between gap-3">
-                      <ScoreIndicator
-                        score={scan.score}
-                        total={scan.total_items}
-                      />
-                      {scan.scan_id && (
-                        <div className="-mr-2 flex shrink-0 items-center">
-                          <Button
-                            variant="ghost"
-                            className={
-                              scan.status === "Needs Review"
-                                ? "font-semibold text-warning-emphasis hover:text-warning-emphasis"
-                                : "font-semibold text-primary hover:text-primary"
-                            }
-                            onClick={() => handleOpenReview(scan)}
-                          >
-                            {scan.status === "Needs Review"
-                              ? "Resolve"
-                              : "Review"}
-                          </Button>
-                          <ActionMenu
-                            label={`More actions for ${scan.student_name}`}
-                            items={[
-                              scan.original_image_url && {
-                                label: "Delete paper image…",
-                                icon: ImageMinus,
-                                variant: "danger",
-                                onSelect: () => handleDeleteImage(scan.scan_id),
-                              },
-                              {
-                                label: "Delete record…",
-                                icon: Trash2,
-                                variant: "danger",
-                                onSelect: () =>
-                                  handleDeleteRecord(scan.scan_id),
-                              },
-                            ]}
-                          />
-                        </div>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <table className="hidden w-full min-w-[720px] text-left md:table [&_tr>*:first-child]:pl-0 [&_tr>*:last-child]:pr-0">
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="hidden overflow-x-auto md:block">
+              <table className={`${tableClass} min-w-[760px]`}>
+                <colgroup>
+                  <col className="w-36" />
+                  <col />
+                  <col className="w-64" />
+                  <col className="w-36" />
+                  <col className="w-32" />
+                </colgroup>
                 <thead>
                   <tr>
-                    {["Student ID", "Student", "Score", "Status"].map((h) => (
-                      <th
-                        key={h}
-                        className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-600"
-                      >
-                        {h}
-                      </th>
-                    ))}
-                    <th className="border-b border-stone-200 px-3 py-2.5">
+                    <th className={thClass}>Student ID</th>
+                    <th className={thClass}>Student</th>
+                    <th className={`${thClass} text-right`}>Score</th>
+                    <th className={thClass}>Status</th>
+                    <th className={thClass}>
                       <span className="sr-only">Actions</span>
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-200">
+                <tbody className={tbodyClass}>
                   {processedScans.map((scan) => (
                     <tr
                       key={scan.scan_id ?? scan.student_id}
-                      className="hover:bg-stone-100/60"
+                      className={trClass}
                     >
-                      <td className="px-3 py-3 text-xs type-num text-stone-600">
+                      <td
+                        className={`${tdClass} type-num text-[13px] text-stone-600`}
+                      >
                         {scan.student_id || "—"}
                       </td>
-                      <td className="px-3 py-3 text-sm font-medium text-stone-900">
+                      <td
+                        className={`${tdClass} truncate font-medium text-stone-900`}
+                      >
                         {scan.student_name}
                       </td>
-                      <td className="px-3 py-3">
+                      <td className={`${tdClass} text-right`}>
                         <ScoreIndicator
                           score={scan.score}
                           total={scan.total_items}
+                          className="justify-end"
                         />
                       </td>
-                      <td className="px-3 py-3">
+                      <td className={tdClass}>
                         <StatusChip status={scan.status} />
                       </td>
-                      <td className="px-3 py-3">
+                      <td className={tdClass}>
                         {scan.scan_id ? (
-                          <div className="flex items-center justify-end gap-1">
+                          <div className="-mr-2 flex items-center justify-end gap-0.5">
                             <button
                               type="button"
-                              className={`rounded-control px-2 py-1 text-xs font-semibold hover:underline ${
+                              className={`rounded-control px-2 py-1 text-[13px] font-semibold transition-colors duration-120 hover:underline ${
                                 scan.status === "Needs Review"
                                   ? "text-warning-emphasis"
                                   : "text-primary"
@@ -541,28 +579,10 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                                 ? "Resolve"
                                 : "Review"}
                             </button>
-                            <ActionMenu
-                              label={`More actions for ${scan.student_name}`}
-                              items={[
-                                scan.original_image_url && {
-                                  label: "Delete paper image…",
-                                  icon: ImageMinus,
-                                  variant: "danger",
-                                  onSelect: () =>
-                                    handleDeleteImage(scan.scan_id),
-                                },
-                                {
-                                  label: "Delete record…",
-                                  icon: Trash2,
-                                  variant: "danger",
-                                  onSelect: () =>
-                                    handleDeleteRecord(scan.scan_id),
-                                },
-                              ]}
-                            />
+                            {rowMenu(scan)}
                           </div>
                         ) : (
-                          <span className="block pr-3 text-right text-xs text-stone-600">
+                          <span className="block text-right text-stone-600">
                             —
                           </span>
                         )}
@@ -571,10 +591,10 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
                   ))}
                 </tbody>
               </table>
-            </>
-          )}
-        </div>
-      </div>
+            </div>
+          </>
+        )}
+      </Panel>
 
       <Modal
         open={!!selectedScan}

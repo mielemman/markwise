@@ -16,9 +16,9 @@ export const tbodyClass = "divide-y divide-stone-200";
 /** <tr>: stone-50 hover, 120ms. */
 export const trClass = "transition-colors duration-120 hover:bg-stone-50";
 
-/** <td>: 44px+ rows with 14px text. */
+/** <td>: 48px rows (h-12 is a minimum in table layout) with 14px text. */
 export const tdClass =
-  "px-3 py-3 align-middle first:pl-4 last:pr-4 md:first:pl-5 md:last:pr-5";
+  "h-12 px-3 py-1.5 align-middle first:pl-4 last:pr-4 md:first:pl-5 md:last:pr-5";
 
 /** Numbers: right-aligned, tabular. */
 export const numClass = "text-right tabular-nums";

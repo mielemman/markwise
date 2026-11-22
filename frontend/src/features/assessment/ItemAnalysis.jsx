@@ -2,7 +2,16 @@ import { useEffect, useState } from "react";
 import { scannerApi } from "../../api/services/scannerApi";
 import { downloadCSV } from "../../utils/csvExport";
 
-import Section from "../../components/common/Section";
+import Panel from "../../components/common/Panel";
+import {
+  cardItemClass,
+  cardListClass,
+  tableClass,
+  tbodyClass,
+  tdClass,
+  thClass,
+  trClass,
+} from "../../components/common/table";
 import EmptyState from "../../components/common/EmptyState";
 import Select from "../../components/common/Select";
 import StatusDot from "../../components/common/StatusDot";
@@ -112,21 +121,7 @@ export default function ItemAnalysis({ templateId }) {
     Math.round((totalCorrectAnswers / totalPossibleAnswers) * 100) || 0;
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <h2 className="type-section-title text-stone-900">
-            Item analysis
-          </h2>
-          <p className="mt-1 text-xs text-stone-600">
-            Based on {analysis.summary.valid_scans} valid scans.
-          </p>
-        </div>
-        <SecondaryButton onClick={handleExport}>
-          <Download size={14} /> Export results
-        </SecondaryButton>
-      </div>
-
+    <div className="space-y-section">
       <StatStrip className="lg:grid-cols-4">
         <StatCard
           title="Items"
@@ -150,76 +145,66 @@ export default function ItemAnalysis({ templateId }) {
         />
       </StatStrip>
 
-      <Section
-        className="pt-4"
+      <Panel
+        flush
         title="Results by item"
-        description={
-            <ul className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-              {Object.values(DIFFICULTY).map((d) => (
-                <li key={d.label} className="inline-flex items-center gap-1.5">
-                  <span
-                    aria-hidden="true"
-                    className={`h-2 w-2 rounded-full ${d.bar}`}
-                  />
-                  {d.label} · {d.range}
-                </li>
-              ))}
-            </ul>
-        }
+        description={`Based on ${analysis.summary.valid_scans} graded ${
+          analysis.summary.valid_scans === 1 ? "paper" : "papers"
+        }.`}
         actions={
-          <Select
-            className="h-8 w-full sm:w-auto"
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            aria-label="Sort items"
-          >
-            <option value="item">Sort: Item number</option>
-            <option value="lowest">Sort: Lowest correct first</option>
-          </Select>
+          <>
+            <Select
+              className="w-full sm:w-auto"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              aria-label="Sort items"
+            >
+              <option value="item">Sort: Item number</option>
+              <option value="lowest">Sort: Lowest correct first</option>
+            </Select>
+            <SecondaryButton onClick={handleExport}>
+              <Download size={14} aria-hidden="true" /> Export results
+            </SecondaryButton>
+          </>
         }
       >
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 border-b border-stone-200 px-4 py-2.5 type-caption text-stone-600 md:px-5">
+          {Object.values(DIFFICULTY).map((d) => (
+            <li key={d.label} className="inline-flex items-center gap-1.5">
+              <span
+                aria-hidden="true"
+                className={`h-2 w-2 rounded-full ${d.dot}`}
+              />
+              {d.label} · {d.range}
+            </li>
+          ))}
+        </ul>
 
         {/* Below md: one row card per item instead of the table. */}
-        <ul className="divide-y divide-stone-200 md:hidden">
+        <ul className={cardListClass}>
           {sortedItems.map((item) => {
             const level = levelFor(item.correct_percentage);
             const pct = Math.max(0, Math.min(100, item.correct_percentage));
             return (
-              <li
-                key={item.item_number}
-                className="py-3"
-              >
+              <li key={item.item_number} className={cardItemClass}>
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
-                    <span className="text-sm font-semibold type-num text-stone-800">
+                    <span className="type-num text-sm font-semibold text-stone-800">
                       Item {item.item_number}
                     </span>
-                    <span
-                      className="grid h-6 w-6 place-items-center rounded-full border border-stone-300 text-xs font-semibold text-stone-800"
-                      title="Correct answer"
-                    >
-                      {item.correct_answer}
-                    </span>
+                    <AnswerLetter value={item.correct_answer} />
                   </div>
                   <StatusDot tone={level.badge}>{level.label}</StatusDot>
                 </div>
                 <div className="mt-2 flex items-center gap-3">
-                  <div
-                    aria-hidden="true"
-                    className="h-2 flex-1 overflow-hidden rounded-full bg-stone-100"
-                  >
-                    <div
-                      className={`h-full rounded-full ${level.bar}`}
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
+                  <RateBar pct={pct} bar={level.bar} />
                   <span
-                    className={`w-11 text-right text-sm font-semibold type-num ${level.text}`}
+                    className={`w-11 text-right text-sm font-semibold tabular-nums ${level.text}`}
                   >
                     {item.correct_percentage}%
                   </span>
                 </div>
-                <p className="mt-1 type-caption type-num text-stone-600">
+                <p className="mt-1 type-caption tabular-nums text-stone-600">
                   {item.correct_count} correct ·{" "}
                   {analysis.summary.valid_scans - item.correct_count} wrong
                 </p>
@@ -229,75 +214,61 @@ export default function ItemAnalysis({ templateId }) {
         </ul>
 
         <div className="hidden overflow-x-auto md:block">
-          <table className="w-full min-w-[640px] text-left [&_tr>*:first-child]:pl-0 [&_tr>*:last-child]:pr-0">
+          <table className={`${tableClass} min-w-[680px]`}>
+            <colgroup>
+              <col className="w-20" />
+              <col className="w-24" />
+              <col className="w-24" />
+              <col className="w-24" />
+              <col />
+              <col className="w-36" />
+            </colgroup>
             <thead>
               <tr>
-                {[
-                  ["Item", ""],
-                  ["Answer", ""],
-                  ["Correct", "text-right"],
-                  ["Wrong", "text-right"],
-                  ["Success rate", "w-[34%]"],
-                  ["Difficulty", ""],
-                ].map(([h, cls]) => (
-                  <th
-                    key={h}
-                    className={`border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-600 ${cls}`}
-                  >
-                    {h}
-                  </th>
-                ))}
+                <th className={thClass}>Item</th>
+                <th className={thClass}>Answer</th>
+                <th className={`${thClass} text-right`}>Correct</th>
+                <th className={`${thClass} text-right`}>Wrong</th>
+                <th className={`${thClass} pl-8`}>Success rate</th>
+                <th className={thClass}>Difficulty</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-stone-200">
+            <tbody className={tbodyClass}>
               {sortedItems.map((item) => {
-                const isHard = item.correct_percentage < 50;
-                const isEasy = item.correct_percentage >= 90;
-                const level = isHard
-                  ? DIFFICULTY.hard
-                  : isEasy
-                    ? DIFFICULTY.easy
-                    : DIFFICULTY.moderate;
-                const pct = Math.max(
-                  0,
-                  Math.min(100, item.correct_percentage),
-                );
+                const level = levelFor(item.correct_percentage);
+                const pct = Math.max(0, Math.min(100, item.correct_percentage));
 
                 return (
-                  <tr key={item.item_number}>
-                    <td className="px-3 py-2.5 text-sm font-semibold type-num text-stone-800">
+                  <tr key={item.item_number} className={trClass}>
+                    <td
+                      className={`${tdClass} type-num font-semibold text-stone-800`}
+                    >
                       {item.item_number}
                     </td>
-                    <td className="px-3 py-2.5">
-                      <span className="grid h-6 w-6 place-items-center rounded-full border border-stone-300 text-xs font-semibold text-stone-800">
-                        {item.correct_answer}
-                      </span>
+                    <td className={tdClass}>
+                      <AnswerLetter value={item.correct_answer} />
                     </td>
-                    <td className="px-3 py-2.5 text-right text-sm type-num text-stone-700">
+                    <td
+                      className={`${tdClass} text-right tabular-nums text-stone-700`}
+                    >
                       {item.correct_count}
                     </td>
-                    <td className="px-3 py-2.5 text-right text-sm type-num text-stone-700">
+                    <td
+                      className={`${tdClass} text-right tabular-nums text-stone-700`}
+                    >
                       {analysis.summary.valid_scans - item.correct_count}
                     </td>
-                    <td className="px-3 py-2.5">
-                      <div className="flex items-center gap-3">
-                        <div
-                          aria-hidden="true"
-                          className="h-2 flex-1 overflow-hidden rounded-full bg-stone-100"
-                        >
-                          <div
-                            className={`h-full rounded-full ${level.bar}`}
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
+                    <td className={`${tdClass} pl-8`}>
+                      <div className="flex max-w-md items-center gap-3">
+                        <RateBar pct={pct} bar={level.bar} />
                         <span
-                          className={`w-11 text-right text-sm font-semibold type-num ${level.text}`}
+                          className={`w-11 text-right font-semibold tabular-nums ${level.text}`}
                         >
                           {item.correct_percentage}%
                         </span>
                       </div>
                     </td>
-                    <td className="px-3 py-2.5">
+                    <td className={tdClass}>
                       <StatusDot tone={level.badge}>{level.label}</StatusDot>
                     </td>
                   </tr>
@@ -306,7 +277,32 @@ export default function ItemAnalysis({ templateId }) {
             </tbody>
           </table>
         </div>
-      </Section>
+      </Panel>
+    </div>
+  );
+}
+
+function AnswerLetter({ value }) {
+  return (
+    <span
+      className="grid h-6 w-6 place-items-center rounded-full border border-stone-300 text-xs font-semibold text-stone-800"
+      title="Correct answer"
+    >
+      {value}
+    </span>
+  );
+}
+
+function RateBar({ pct, bar }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="h-2 flex-1 overflow-hidden rounded-full bg-stone-100"
+    >
+      <div
+        className={`h-full rounded-full ${bar}`}
+        style={{ width: `${pct}%` }}
+      />
     </div>
   );
 }
@@ -325,6 +321,7 @@ const DIFFICULTY = {
     range: "90%+",
     badge: "success",
     bar: "bg-success",
+    dot: "bg-success",
     text: "text-success-emphasis",
   },
   moderate: {
@@ -332,6 +329,7 @@ const DIFFICULTY = {
     range: "50–89%",
     badge: "warning",
     bar: "bg-warning",
+    dot: "bg-warning",
     text: "text-stone-900",
   },
   hard: {
@@ -339,6 +337,7 @@ const DIFFICULTY = {
     range: "under 50%",
     badge: "danger",
     bar: "bg-danger",
+    dot: "bg-danger",
     text: "text-danger",
   },
 };

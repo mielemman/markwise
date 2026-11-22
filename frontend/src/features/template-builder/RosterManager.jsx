@@ -12,8 +12,19 @@ import EmptyState from "../../components/common/EmptyState";
 import FormField from "../../components/common/FormField";
 import Modal from "../../components/common/Modal";
 import ActionMenu from "../../components/common/ActionMenu";
+import Panel, { PanelToolbar } from "../../components/common/Panel";
+import {
+  cardItemClass,
+  cardListClass,
+  tableClass,
+  tbodyClass,
+  tdClass,
+  thClass,
+  trClass,
+} from "../../components/common/table";
 import {
   Download,
+  Pencil,
   Search,
   Trash2,
   Upload,
@@ -264,54 +275,51 @@ export default function RosterManager({ classroomId, onRosterChange }) {
       return a.name.localeCompare(b.name);
     });
 
+  const editFields = (
+    <>
+      <FormField label="Full name">
+        <Input
+          value={editForm.student_name}
+          onChange={(e) =>
+            setEditForm({ ...editForm, student_name: e.target.value })
+          }
+        />
+      </FormField>
+      <FormField label="Student ID">
+        <Input
+          value={editForm.student_id}
+          onChange={(e) =>
+            setEditForm({ ...editForm, student_id: e.target.value })
+          }
+        />
+      </FormField>
+    </>
+  );
+
+  // Same handlers as the old Edit / Remove text buttons.
+  const rowActions = (student) => [
+    {
+      label: "Edit student",
+      icon: Pencil,
+      onSelect: () => startEditing(student),
+    },
+    {
+      label: "Remove student…",
+      icon: Trash2,
+      variant: "danger",
+      onSelect: () => handleDelete(student.id),
+    },
+  ];
+
   return (
-    <div className="w-full space-y-4">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <p className="type-caption text-stone-600">
-          {students.length} enrolled{" "}
-          {students.length === 1 ? "student" : "students"}
-        </p>
-        <div className="grid grid-cols-[1fr_1fr_auto] items-center gap-2 sm:flex sm:flex-wrap">
-          <input
-            type="file"
-            accept=".csv"
-            ref={fileInputRef}
-            onChange={handleFileUpload}
-            className="hidden"
-          />
-          <SecondaryButton
-            onClick={() => fileInputRef.current?.click()}
-            disabled={isUploading}
-          >
-            <Upload size={14} aria-hidden="true" />{" "}
-            {isUploading ? "Uploading..." : "Upload CSV"}
-          </SecondaryButton>
-          <SecondaryButton
-            onClick={handleExport}
-            disabled={students.length === 0}
-          >
-            <Download size={14} aria-hidden="true" /> Export
-          </SecondaryButton>
-          <PrimaryButton
-            className="max-sm:order-first max-sm:col-span-3"
-            onClick={() => setShowAddModal(true)}
-          >
-            <UserPlus size={14} aria-hidden="true" /> Add student
-          </PrimaryButton>
-          <ActionMenu
-            label="More roster actions"
-            items={[
-              {
-                label: "Clear roster…",
-                icon: Trash2,
-                variant: "danger",
-                disabled: students.length === 0,
-                onSelect: handleClearRoster,
-              },
-            ]}
-          />
-        </div>
-      </div>
+    <div className="w-full">
+      <input
+        type="file"
+        accept=".csv"
+        ref={fileInputRef}
+        onChange={handleFileUpload}
+        className="hidden"
+      />
 
       <Modal
         open={showAddModal}
@@ -369,35 +377,53 @@ export default function RosterManager({ classroomId, onRosterChange }) {
         </p>
       </Modal>
 
-      <div>
-        <div className="flex flex-col gap-2 pb-4 sm:flex-row sm:items-center">
-          <div className="relative flex-1">
-            <Search
-              size={14}
-              aria-hidden="true"
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-600"
-            />
-            <Input
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="pl-8"
-              placeholder="Search by name or student ID"
-              aria-label="Search students"
+      <Panel
+        flush
+        title="Students"
+        description={
+          <span className="tabular-nums">
+            {students.length} enrolled{" "}
+            {students.length === 1 ? "student" : "students"}
+          </span>
+        }
+        actions={
+          <div className="grid w-full grid-cols-[1fr_1fr_auto] items-center gap-2 sm:flex sm:w-auto sm:flex-wrap">
+            <SecondaryButton
+              onClick={() => fileInputRef.current?.click()}
+              disabled={isUploading}
+            >
+              <Upload size={14} aria-hidden="true" />{" "}
+              {isUploading ? "Uploading..." : "Upload CSV"}
+            </SecondaryButton>
+            <SecondaryButton
+              onClick={handleExport}
+              disabled={students.length === 0}
+            >
+              <Download size={14} aria-hidden="true" /> Export
+            </SecondaryButton>
+            <PrimaryButton
+              className="max-sm:order-first max-sm:col-span-3"
+              onClick={() => setShowAddModal(true)}
+            >
+              <UserPlus size={14} aria-hidden="true" /> Add student
+            </PrimaryButton>
+            <ActionMenu
+              label="More roster actions"
+              items={[
+                {
+                  label: "Clear roster…",
+                  icon: Trash2,
+                  variant: "danger",
+                  disabled: students.length === 0,
+                  onSelect: handleClearRoster,
+                },
+              ]}
             />
           </div>
-          <Select
-            value={sort}
-            onChange={(e) => setSort(e.target.value)}
-            className="w-full sm:w-48"
-            aria-label="Sort students"
-          >
-            <option>Alphabetical (A–Z)</option>
-            <option>Alphabetical (Z–A)</option>
-          </Select>
-        </div>
-
-        <div className="overflow-x-auto border-t border-stone-200">
-          {students.length === 0 ? (
+        }
+      >
+        {students.length === 0 ? (
+          <div className="p-4 md:p-5">
             <EmptyState
               title="No students yet"
               description="Upload a CSV with student IDs and names, or use Add student above."
@@ -410,97 +436,111 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                 </PrimaryButton>
               }
             />
-          ) : (
-            <>
-              {/* Below md: one card per student instead of the table. */}
-              <ul className="divide-y divide-stone-200 md:hidden">
-                {filteredAndSorted.map((student) => (
-                  <li key={student.id} className="py-3">
-                    {editingId === student.id ? (
-                      <div className="space-y-2">
-                        <FormField label="Full name">
-                          <Input
-                            value={editForm.student_name}
-                            onChange={(e) =>
-                              setEditForm({
-                                ...editForm,
-                                student_name: e.target.value,
-                              })
-                            }
-                          />
-                        </FormField>
-                        <FormField label="Student ID">
-                          <Input
-                            value={editForm.student_id}
-                            onChange={(e) =>
-                              setEditForm({
-                                ...editForm,
-                                student_id: e.target.value,
-                              })
-                            }
-                          />
-                        </FormField>
-                        <div className="grid grid-cols-2 gap-2 pt-1">
-                          <SecondaryButton onClick={() => setEditingId(null)}>
-                            Cancel
-                          </SecondaryButton>
-                          <PrimaryButton onClick={() => saveEdit(student.id)}>
-                            Save
-                          </PrimaryButton>
-                        </div>
+          </div>
+        ) : (
+          <>
+            <PanelToolbar>
+              <div className="relative flex-1">
+                <Search
+                  size={14}
+                  aria-hidden="true"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-600"
+                />
+                <Input
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  className="pl-8"
+                  placeholder="Search by name or student ID"
+                  aria-label="Search students"
+                />
+              </div>
+              <Select
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                className="w-full sm:w-48"
+                aria-label="Sort students"
+              >
+                <option>Alphabetical (A–Z)</option>
+                <option>Alphabetical (Z–A)</option>
+              </Select>
+            </PanelToolbar>
+
+            {filteredAndSorted.length === 0 && (
+              <div className="p-4 md:p-5">
+                <EmptyState
+                  title="No students match"
+                  description="Try a different name or student ID."
+                  action={
+                    <SecondaryButton onClick={() => setQuery("")}>
+                      Clear search
+                    </SecondaryButton>
+                  }
+                />
+              </div>
+            )}
+
+            {/* Below md: one card per student instead of the table. */}
+            <ul className={cardListClass}>
+              {filteredAndSorted.map((student) => (
+                <li key={student.id} className={cardItemClass}>
+                  {editingId === student.id ? (
+                    <div className="space-y-2">
+                      {editFields}
+                      <div className="grid grid-cols-2 gap-2 pt-1">
+                        <SecondaryButton onClick={() => setEditingId(null)}>
+                          Cancel
+                        </SecondaryButton>
+                        <PrimaryButton onClick={() => saveEdit(student.id)}>
+                          Save
+                        </PrimaryButton>
                       </div>
-                    ) : (
-                      <div className="flex items-center justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="truncate text-sm font-medium text-stone-900">
-                            {student.name}
-                          </p>
-                          <p className="mt-0.5 text-xs type-num text-stone-600">
-                            {student.student_id || "No student ID"}
-                          </p>
-                        </div>
-                        <div className="-mr-2 flex shrink-0 items-center">
-                          <Button
-                            variant="ghost"
-                            className="text-primary hover:text-primary"
-                            onClick={() => startEditing(student)}
-                          >
-                            Edit
-                          </Button>
-                          <Button
-                            variant="ghost"
-                            className="text-danger-emphasis hover:bg-danger-subtle hover:text-danger-emphasis"
-                            onClick={() => handleDelete(student.id)}
-                          >
-                            Remove
-                          </Button>
-                        </div>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-stone-900">
+                          {student.name}
+                        </p>
+                        <p className="mt-0.5 type-num text-xs text-stone-600">
+                          {student.student_id || "No student ID"}
+                        </p>
                       </div>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              <table className="hidden w-full min-w-[560px] text-left md:table [&_tr>*:first-child]:pl-0 [&_tr>*:last-child]:pr-0">
-                <thead>
-                  <tr>
-                    <th className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-600">
-                      Student ID
-                    </th>
-                    <th className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-600">
-                      Name
-                    </th>
-                    <th className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-600 text-right">
-                      Actions
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-stone-200">
-                  {filteredAndSorted.map((student) => (
-                    <tr key={student.id} className="hover:bg-stone-100/60">
-                      {editingId === student.id ? (
-                        <>
-                          <td className="px-3 py-2">
+                      <ActionMenu
+                        className="-mr-2 shrink-0"
+                        label={`Actions for ${student.name}`}
+                        items={rowActions(student)}
+                      />
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+
+            {filteredAndSorted.length > 0 && (
+              <div className="hidden overflow-x-auto md:block">
+                <table className={tableClass}>
+                  <colgroup>
+                    <col className="w-44" />
+                    <col />
+                    <col className="w-16" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th className={thClass}>Student ID</th>
+                      <th className={thClass}>Name</th>
+                      <th className={thClass}>
+                        <span className="sr-only">Actions</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className={tbodyClass}>
+                    {filteredAndSorted.map((student) =>
+                      editingId === student.id ? (
+                        <tr key={student.id} className="bg-stone-50">
+                          <td className={tdClass}>
                             <Input
+                              aria-label="Student ID"
+                              className="type-num"
                               value={editForm.student_id}
                               onChange={(e) =>
                                 setEditForm({
@@ -510,68 +550,62 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                               }
                             />
                           </td>
-                          <td className="px-3 py-2">
-                            <Input
-                              value={editForm.student_name}
-                              onChange={(e) =>
-                                setEditForm({
-                                  ...editForm,
-                                  student_name: e.target.value,
-                                })
-                              }
-                            />
-                          </td>
-                          <td className="px-3 py-2 text-right">
-                            <div className="flex justify-end gap-2">
-                              <button
+                          <td className={tdClass} colSpan={2}>
+                            <div className="flex items-center gap-2">
+                              <Input
+                                aria-label="Full name"
+                                className="max-w-sm"
+                                value={editForm.student_name}
+                                onChange={(e) =>
+                                  setEditForm({
+                                    ...editForm,
+                                    student_name: e.target.value,
+                                  })
+                                }
+                              />
+                              <PrimaryButton
                                 onClick={() => saveEdit(student.id)}
-                                className="text-xs font-semibold text-primary hover:underline"
                               >
                                 Save
-                              </button>
-                              <button
+                              </PrimaryButton>
+                              <Button
+                                variant="ghost"
                                 onClick={() => setEditingId(null)}
-                                className="text-xs font-medium text-stone-600 hover:underline"
                               >
                                 Cancel
-                              </button>
+                              </Button>
                             </div>
                           </td>
-                        </>
+                        </tr>
                       ) : (
-                        <>
-                          <td className="px-3 py-3 type-num text-xs text-stone-600">
+                        <tr key={student.id} className={trClass}>
+                          <td
+                            className={`${tdClass} type-num text-[13px] text-stone-600`}
+                          >
                             {student.student_id || "—"}
                           </td>
-                          <td className="px-3 py-3 text-sm font-medium text-stone-900">
+                          <td
+                            className={`${tdClass} truncate font-medium text-stone-900`}
+                          >
                             {student.name}
                           </td>
-                          <td className="px-3 py-3 text-right">
-                            <div className="flex justify-end gap-3">
-                              <button
-                                onClick={() => startEditing(student)}
-                                className="text-xs font-semibold text-primary hover:underline"
-                              >
-                                Edit
-                              </button>
-                              <button
-                                onClick={() => handleDelete(student.id)}
-                                className="text-xs font-medium text-danger hover:underline"
-                              >
-                                Remove
-                              </button>
-                            </div>
+                          <td className={`${tdClass} text-right`}>
+                            <ActionMenu
+                              className="-mr-2"
+                              label={`Actions for ${student.name}`}
+                              items={rowActions(student)}
+                            />
                           </td>
-                        </>
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </>
-          )}
-        </div>
-      </div>
+                        </tr>
+                      ),
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </>
+        )}
+      </Panel>
     </div>
   );
 }
