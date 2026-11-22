@@ -2,6 +2,11 @@ import cv2
 import numpy as np
 from typing import List, Optional
 
+
+class SheetAlignmentError(Exception):
+    """Corner markers were found but they do not form a four-corner outline."""
+
+
 def order_points(pts):
     """
     RADIAL SORTING: Survives extreme rotation by finding the center of mass
@@ -77,6 +82,11 @@ class VisionEngine:
                 ], dtype="float32")
                 
                 matrix = cv2.getPerspectiveTransform(rect, dst_pts)
+            else:
+                raise SheetAlignmentError(
+                    "Found the corner markers but could not outline the sheet. "
+                    "Retake the photo flat and straight-on with all four corners visible."
+                )
             warped = cv2.warpPerspective(img, matrix, (target_w, target_h))
             
             # THE 180-DEGREE ORIENTATION FIX
