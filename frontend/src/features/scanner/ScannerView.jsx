@@ -7,7 +7,7 @@ import TemplateSelector from "./components/TemplateSelector";
 import StatusBanner from "./components/StatusBanner";
 import BatchSummary from "./components/BatchSummary";
 import PrimaryButton from "../../components/common/PrimaryButton";
-import Button from "../../components/common/Button";
+import Panel from "../../components/common/Panel";
 import SecondaryButton from "../../components/common/SecondaryButton";
 import Modal from "../../components/common/Modal";
 import { RefreshCw } from "lucide-react";
@@ -266,33 +266,29 @@ export default function ScannerView({
   };
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <p className="type-caption text-stone-600">
-          Upload one paper or a whole batch. Markwise matches each paper to a
-          student and scores it.
-        </p>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={handleRegrade}
-          title="Re-score every scanned paper against the current answer key"
-        >
-          <RefreshCw size={13} aria-hidden="true" /> Regrade all papers
-        </Button>
-      </div>
-
+    <div>
       <TemplateSelector
         templates={templates}
         selectedTemplateId={selectedTemplateId}
         setSelectedTemplateId={setSelectedTemplateId}
       />
 
-      {/*  Tightly Constrained Dropzone Area */}
-      <div className="mx-auto max-w-2xl">
+      {/* Description, Regrade and the dropzone share one panel width. */}
+      <Panel
+        title="Upload answer sheets"
+        description="Upload one paper or a whole batch. Markwise matches each paper to a student and scores it."
+        actions={
+          <SecondaryButton
+            onClick={handleRegrade}
+            title="Re-score every scanned paper against the current answer key"
+          >
+            <RefreshCw size={14} aria-hidden="true" /> Regrade all papers
+          </SecondaryButton>
+        }
+      >
           <div>
             {quotaExceeded ? (
-              <div className="py-8">
+              <div className="rounded-card border border-danger-line bg-danger-subtle px-5 py-6">
                 <h3 className="type-card-title text-danger-strong">
                   Scan limit reached
                 </h3>
@@ -316,11 +312,11 @@ export default function ScannerView({
               />
             )}
 
-            <div className="mt-4">
+            <div className="empty:hidden">
               <StatusBanner status={status} />
             </div>
           </div>
-      </div>
+      </Panel>
 
       {/* Pop-up Modal for Batch Summary & Success Prompt */}
       <Modal

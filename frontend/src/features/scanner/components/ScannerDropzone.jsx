@@ -23,16 +23,6 @@ export default function ScannerDropzone({
 
   return (
     <>
-      <div className="mb-4 flex items-start justify-between">
-        <div>
-          <h3 className="type-card-title text-stone-900">Upload answer sheets</h3>
-          <p className="mt-0.5 text-xs text-stone-600">
-            Upload photos of completed answer sheets.
-          </p>
-        </div>
-        <Camera size={18} className="text-primary" />
-      </div>
-
       {/* NEW: Quota Exceeded Warning Banner */}
       {quotaExceeded && (
         <div className="mb-3 flex items-center gap-2 rounded-control border border-danger-line bg-danger-subtle p-3 text-xs text-danger-emphasis">
@@ -54,16 +44,20 @@ export default function ScannerDropzone({
             fileInputRef.current?.click();
           }
         }}
-        className={`flex min-h-[14rem] w-full flex-col items-center justify-center rounded-control border border-dashed px-5 text-center transition ${
+        // Solid light fill with a 1px border; dragging files over it turns
+        // the border cobalt with a subtle cobalt fill.
+        className={`flex min-h-[18rem] w-full flex-col items-center justify-center rounded-card border px-5 py-8 text-center transition-colors duration-120 ${
           quotaExceeded
-            ? "border-danger-line bg-danger-subtle/20 cursor-not-allowed opacity-75"
+            ? "border-danger-line bg-danger-subtle cursor-not-allowed opacity-75"
             : dragActive
-              ? "border-primary/60 bg-primary-subtle/50"
+              ? "border-primary bg-primary-subtle"
               : "border-stone-300 bg-stone-50"
         } ${
           !quotaExceeded && selectedTemplateId
             ? !previewUrl
-              ? "cursor-pointer hover:border-primary/40 hover:bg-primary-subtle/30"
+              ? dragActive
+                ? "cursor-copy"
+                : "cursor-pointer hover:border-stone-400 hover:bg-stone-100"
               : ""
             : "pointer-events-none cursor-not-allowed opacity-50"
         }`}
@@ -103,8 +97,8 @@ export default function ScannerDropzone({
           </>
         ) : !previewUrl ? (
           <>
-            <Upload size={20} className="mb-2 text-primary" />
-            <p className="text-sm font-medium text-stone-800">
+            <Upload size={24} aria-hidden="true" className="mb-3 text-primary" />
+            <p className="text-sm font-semibold text-stone-900">
               {selectedTemplateId ? (
                 <>
                   <span className="md:hidden">Tap to choose photos</span>
@@ -117,9 +111,21 @@ export default function ScannerDropzone({
               )}
             </p>
             {selectedTemplateId && (
-              <p className="mt-1 text-xs text-stone-600">
-                Image files (JPG, PNG) · select several to grade a batch
-              </p>
+              <>
+                <p className="mt-1 text-[13px] text-stone-600">
+                  Image files (JPG, PNG) · select several to grade a batch
+                </p>
+                {/* Keyboard-reachable way to open the same file picker. */}
+                <SecondaryButton
+                  className="mt-4 max-md:hidden"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    fileInputRef.current?.click();
+                  }}
+                >
+                  <ImagePlus size={15} aria-hidden="true" /> Choose files
+                </SecondaryButton>
+              </>
             )}
           </>
         ) : (
