@@ -10,7 +10,7 @@ export default function EmptyState({ title, description, action, className }) {
       <h3 className="type-card-title text-stone-900">{title}</h3>
 
       {description && (
-        <p className="mt-1 max-w-prose type-body text-stone-500">
+        <p className="mt-1 max-w-prose type-body text-stone-600">
           {description}
         </p>
       )}

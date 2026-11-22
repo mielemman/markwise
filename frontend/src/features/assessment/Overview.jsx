@@ -81,7 +81,7 @@ export default function Overview({ templateId }) {
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-stone-200 py-3">
         <div className="min-w-0">
           <h2 className="type-card-title text-stone-900">Answer key</h2>
-          <p className="type-caption text-stone-500">
+          <p className="type-caption text-stone-600">
                 {assessment.answer_key?.length > 0
                   ? [
                       `${assessment.answer_key.length} items`,
@@ -124,10 +124,10 @@ export default function Overview({ templateId }) {
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr>
-                <th className="border-b border-stone-200 py-2.5 pr-4 text-xs font-medium text-stone-500">
+                <th className="border-b border-stone-200 py-2.5 pr-4 text-xs font-medium text-stone-600">
                   Item
                 </th>
-                <th className="border-b border-stone-200 py-2.5 text-xs font-medium text-stone-500">
+                <th className="border-b border-stone-200 py-2.5 text-xs font-medium text-stone-600">
                   Answer
                 </th>
               </tr>

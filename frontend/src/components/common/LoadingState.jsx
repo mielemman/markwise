@@ -12,8 +12,8 @@ export default function LoadingState({
   className,
 }) {
   const spinner = (
-    <span className="flex items-center gap-2 type-caption text-stone-500">
-      <Loader2 size={16} className="animate-spin text-stone-500" aria-hidden="true" />
+    <span className="flex items-center gap-2 type-caption text-stone-600">
+      <Loader2 size={16} className="animate-spin text-stone-600" aria-hidden="true" />
       {label}
     </span>
   );

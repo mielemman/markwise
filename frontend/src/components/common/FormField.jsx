@@ -24,7 +24,7 @@ export default function FormField({
       {error ? (
         <span className="mt-1 block type-caption text-danger">{error}</span>
       ) : (
-        hint && <span className="mt-1 block type-caption text-stone-500">{hint}</span>
+        hint && <span className="mt-1 block type-caption text-stone-600">{hint}</span>
       )}
     </label>
   );

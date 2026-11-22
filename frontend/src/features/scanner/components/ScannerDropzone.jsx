@@ -26,7 +26,7 @@ export default function ScannerDropzone({
       <div className="mb-4 flex items-start justify-between">
         <div>
           <h3 className="type-card-title text-stone-900">Upload answer sheets</h3>
-          <p className="mt-0.5 text-xs text-stone-500">
+          <p className="mt-0.5 text-xs text-stone-600">
             Upload photos of completed answer sheets.
           </p>
         </div>
@@ -117,7 +117,7 @@ export default function ScannerDropzone({
               )}
             </p>
             {selectedTemplateId && (
-              <p className="mt-1 text-xs text-stone-500">
+              <p className="mt-1 text-xs text-stone-600">
                 Image files (JPG, PNG) · select several to grade a batch
               </p>
             )}
@@ -128,7 +128,7 @@ export default function ScannerDropzone({
               <h4 className="type-label font-semibold text-stone-700">Preview</h4>
               <button
                 type="button"
-                className="-mr-2 inline-flex h-10 items-center rounded-control px-2 text-xs text-stone-500 hover:text-stone-700 hover:underline md:mr-0 md:h-auto md:px-0 md:text-stone-500"
+                className="-mr-2 inline-flex h-10 items-center rounded-control px-2 text-xs text-stone-600 hover:text-stone-700 hover:underline md:mr-0 md:h-auto md:px-0 md:text-stone-600"
                 onClick={() => fileInputRef.current?.click()}
               >
                 Change file

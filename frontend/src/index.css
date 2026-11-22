@@ -12,6 +12,14 @@
   --color-accent: var(--accent);
   --color-accent-hover: var(--accent-hover);
 
+  /* Sidebar */
+  --color-sidebar: var(--sidebar-bg);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-text-active: var(--sidebar-text-active);
+  --color-sidebar-active: var(--sidebar-active-bg);
+  --color-sidebar-indicator: var(--sidebar-indicator);
+  --color-sidebar-border: var(--sidebar-border);
+
   /* Status */
   --color-success: var(--success);
   --color-success-emphasis: var(--success-emphasis);

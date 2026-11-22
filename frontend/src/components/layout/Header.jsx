@@ -87,7 +87,7 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
             aria-label="Toggle navigation"
             aria-controls="app-sidebar"
             aria-expanded={!!navExpanded}
-            className="grid h-10 w-10 place-items-center rounded-control text-stone-500 hover:bg-stone-100 hover:text-stone-700 md:h-auto md:w-auto md:p-1.5 md:text-stone-500"
+            className="grid h-10 w-10 place-items-center rounded-control text-stone-600 hover:bg-stone-100 hover:text-stone-700 md:h-auto md:w-auto md:p-1.5 md:text-stone-600"
           >
             <Menu
               size={18}
@@ -105,7 +105,7 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
             <Logo size={28} showWordmark={false} className="max-sm:hidden" />
           </Link>
 
-          <div className="hidden items-center gap-1.5 text-xs text-stone-500 sm:flex">
+          <div className="hidden items-center gap-1.5 text-xs text-stone-600 sm:flex">
             <Link to="/" className="hover:text-stone-700">
               Dashboard
             </Link>
@@ -171,12 +171,12 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
                   {assessment.name}
                 </h1>
                 {assessment.exam_type && (
-                  <span className="text-xs text-stone-500">
+                  <span className="text-xs text-stone-600">
                     {assessment.exam_type}
                   </span>
                 )}
               </div>
-              <p className="mt-0.5 text-xs text-stone-500">
+              <p className="mt-0.5 text-xs text-stone-600">
                 <Link
                   to={`/classrooms/${classroom.id}`}
                   className="font-medium text-stone-600 hover:text-primary hover:underline max-md:-my-3 max-md:inline-block max-md:py-3"
@@ -191,7 +191,7 @@ export default function Header({ navExpanded, onToggleNav, classroom }) {
               <h1 className="type-section-title text-stone-900">
                 {classroom.name}
               </h1>
-              <p className="mt-0.5 text-xs text-stone-500">
+              <p className="mt-0.5 text-xs text-stone-600">
                 {[classroom.subject_name, classroom.academic_term]
                   .filter(Boolean)
                   .join(" · ")}

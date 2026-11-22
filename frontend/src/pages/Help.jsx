@@ -171,7 +171,7 @@ export default function Help() {
     <div className="mx-auto max-w-3xl space-y-section p-page pb-12 md:p-page-lg">
       <div>
         <h1 className="type-page-title text-stone-900">Help</h1>
-        <p className="mt-title type-body text-stone-500">
+        <p className="mt-title type-body text-stone-600">
           How to go from a new class to graded papers.
         </p>
       </div>
@@ -181,20 +181,20 @@ export default function Help() {
           <details key={section.id} open={index === 0} className="group">
             <summary className="flex cursor-pointer list-none items-center gap-4 rounded-control py-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary [&::-webkit-details-marker]:hidden">
               <span className="min-w-0 flex-1">
-                <span className="block type-caption text-stone-500">
+                <span className="block type-caption text-stone-600">
                   Step {index + 1}
                 </span>
                 <span className="block type-section-title text-stone-900">
                   {section.title}
                 </span>
-                <span className="block type-caption text-stone-500">
+                <span className="block type-caption text-stone-600">
                   {section.summary}
                 </span>
               </span>
               <ChevronDown
                 size={18}
                 aria-hidden="true"
-                className="shrink-0 text-stone-500 transition-transform group-open:rotate-180"
+                className="shrink-0 text-stone-600 transition-transform group-open:rotate-180"
               />
             </summary>
 
@@ -203,7 +203,7 @@ export default function Help() {
                 <li key={step.title} className="flex gap-3">
                   <span
                     aria-hidden="true"
-                    className="w-5 shrink-0 pt-px text-right type-num text-sm text-stone-500"
+                    className="w-5 shrink-0 pt-px text-right type-num text-sm text-stone-600"
                   >
                     {i + 1}.
                   </span>
@@ -215,7 +215,7 @@ export default function Help() {
                       <p className="type-body text-stone-600">{step.body}</p>
                     )}
                     {step.note && (
-                      <p className="type-caption text-stone-500">{step.note}</p>
+                      <p className="type-caption text-stone-600">{step.note}</p>
                     )}
                     {step.warning && (
                       <div className="flex items-start gap-2.5 rounded-control border border-warning-line bg-warning-subtle p-3 type-caption text-warning-strong">

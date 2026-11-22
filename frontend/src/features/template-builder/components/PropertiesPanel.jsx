@@ -19,7 +19,7 @@ export default function PropertiesPanel({
     <Card className="flex w-72 flex-col gap-4 p-4 overflow-y-auto">
       <h3 className="type-card-title text-stone-900">Properties</h3>
       {!selectedElement ? (
-        <p className="text-xs text-stone-500">Select an element to edit.</p>
+        <p className="text-xs text-stone-600">Select an element to edit.</p>
       ) : (
         <div className="flex flex-col gap-3">
           {selectedElement.type === "header_block" && (

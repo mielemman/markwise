@@ -16,7 +16,7 @@ export default function Section({
         <div className="min-w-0">
           <Heading className="type-section-title text-stone-900">{title}</Heading>
           {description && (
-            <div className="mt-0.5 type-caption text-stone-500">{description}</div>
+            <div className="mt-0.5 type-caption text-stone-600">{description}</div>
           )}
         </div>
         {actions && (

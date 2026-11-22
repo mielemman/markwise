@@ -348,7 +348,7 @@ export default function Workspace({
                   </h2>
                   <div className="flex items-center gap-2 text-sm">
                     <span
-                      className={`flex items-center gap-1 whitespace-nowrap ${wizardStep >= 1 ? "text-primary font-semibold" : "text-stone-500"}`}
+                      className={`flex items-center gap-1 whitespace-nowrap ${wizardStep >= 1 ? "text-primary font-semibold" : "text-stone-600"}`}
                     >
                       <div
                         className={`h-5 w-5 rounded-full flex items-center justify-center text-xs text-white ${wizardStep >= 1 ? "bg-primary" : "bg-stone-500"}`}
@@ -359,7 +359,7 @@ export default function Workspace({
                     </span>
                     <div className="h-px w-4 shrink-0 bg-stone-300 sm:w-8"></div>
                     <span
-                      className={`flex items-center gap-1 whitespace-nowrap ${wizardStep >= 2 ? "text-primary font-semibold" : "text-stone-500"}`}
+                      className={`flex items-center gap-1 whitespace-nowrap ${wizardStep >= 2 ? "text-primary font-semibold" : "text-stone-600"}`}
                     >
                       <div
                         className={`h-5 w-5 rounded-full flex items-center justify-center text-xs text-white ${wizardStep >= 2 ? "bg-primary" : "bg-stone-500"}`}
@@ -372,7 +372,7 @@ export default function Workspace({
                 </div>
 
                 <button
-                  className="-mx-2 inline-flex h-10 items-center gap-1 rounded-control px-2 text-xs font-medium text-stone-500 transition-colors hover:text-danger md:mx-0 md:h-auto md:px-0"
+                  className="-mx-2 inline-flex h-10 items-center gap-1 rounded-control px-2 text-xs font-medium text-stone-600 transition-colors hover:text-danger md:mx-0 md:h-auto md:px-0"
                   onClick={handleCancelWizard}
                   disabled={isSaving}
                 >
@@ -385,7 +385,7 @@ export default function Workspace({
                   <h3 className="type-card-title text-stone-900">
                     Answer sheets are designed on a larger screen
                   </h3>
-                  <p className="mt-1 max-w-prose type-body text-stone-500">
+                  <p className="mt-1 max-w-prose type-body text-stone-600">
                     Use a laptop, or a tablet in landscape, to lay out the
                     sheet. Printing, grading and results work on your phone.
                   </p>

@@ -78,7 +78,7 @@ export default function LoginForm() {
             type="button"
             aria-label={showPass ? "Hide password" : "Show password"}
             onClick={() => setShowPass(!showPass)}
-            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-500 md:right-3 md:h-auto md:w-auto hover:text-stone-600"
+            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-600 md:right-3 md:h-auto md:w-auto hover:text-stone-800"
             tabIndex={-1}
           >
             {showPass ? <EyeOff size={16} /> : <Eye size={16} />}

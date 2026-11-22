@@ -11,7 +11,7 @@ export default function BatchSummary({ batchSession, overview }) {
         Batch summary
       </h3>
 
-      <p className="mb-5 text-xs text-stone-500">
+      <p className="mb-5 text-xs text-stone-600">
         Processed{" "}
         <strong className="font-medium text-stone-700">
           {batchSession.total}
@@ -32,7 +32,7 @@ export default function BatchSummary({ batchSession, overview }) {
 
       {overview && (
         <dl className="grid grid-cols-[1fr_auto] border-y border-stone-200 text-xs [&>*]:py-2 [&>*:nth-child(n+3)]:border-t [&>*:nth-child(n+3)]:border-stone-200">
-          <dt className="text-stone-500">Students</dt>
+          <dt className="text-stone-600">Students</dt>
           <dd className="type-num font-medium text-stone-900">
             {overview.progress.total_students}
           </dd>
@@ -52,7 +52,7 @@ export default function BatchSummary({ batchSession, overview }) {
             {overview.progress.missing_students}
           </dd>
 
-          <dt className="text-stone-500">Completion</dt>
+          <dt className="text-stone-600">Completion</dt>
           <dd className="type-num font-medium text-stone-900">
             {overview.progress.completion_percentage}%
           </dd>

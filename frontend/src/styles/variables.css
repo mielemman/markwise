@@ -3,7 +3,9 @@
  * Components use Tailwind classes generated from these (see @theme in
  * index.css): bg-primary, text-danger, border-success-line, gray-*, …
  *
- * Brand: ink blue. Neutrals: warm stone (the stone-* classes).
+ * Brand: cobalt. Neutrals: warm stone (the stone-* classes). The brand
+ * color is for primary actions, links, active states and focus only;
+ * fullness comes from structure (panels, header rows, the dark sidebar).
  *
  * gray-* is NOT the app's neutral. It stays on the original cool scale
  * because the printed answer sheet (PreviewBlocks.jsx) uses gray-400/500/
@@ -11,12 +13,20 @@
  */
 :root {
   /* ---------- Brand ---------- */
-  --primary: #1f3a5f;
-  --primary-hover: #162c4a;
-  --primary-subtle: #e8eef6;
-  --primary-line: #c3d1e3;
+  --primary: #2457a6;
+  --primary-hover: #1c4685;
+  --primary-subtle: #e8eff9;
+  --primary-line: #c2d3ea;
   --accent: var(--primary);
   --accent-hover: var(--primary-hover);
+
+  /* ---------- Sidebar (dark navigation rail and mobile drawer) ---------- */
+  --sidebar-bg: #13233f;
+  --sidebar-text: #c9d3e3;
+  --sidebar-text-active: #ffffff;
+  --sidebar-active-bg: rgba(255, 255, 255, 0.1);
+  --sidebar-indicator: #7ea6e8;
+  --sidebar-border: rgba(255, 255, 255, 0.08);
 
   /* ---------- App neutral scale (backs every stone-* class) ---------- */
   --stone-50: #fafaf9;
@@ -86,7 +96,7 @@
   /* ---------- Surfaces ---------- */
   --bg-app: var(--stone-50); /* warm paper */
   --bg-surface: #ffffff; /* cards, panels, inputs */
-  --bg-sidebar: #ffffff;
+  --bg-sidebar: var(--sidebar-bg);
   --bg-hover: var(--stone-100);
 
   /* ---------- Borders ---------- */
@@ -95,17 +105,20 @@
   --border-strong: var(--stone-300);
   --border-focus: var(--primary);
 
-  /* Contrast (WCAG 2.x, checked): white on primary 11.5:1, primary on
-     white 11.5:1, primary on primary-subtle 9.8:1, stone-500 on paper
-     4.59:1. stone-500 drops below 4.5:1 on stone-100 and primary-subtle,
-     so use stone-600 for small text there. */
+  /* Contrast (WCAG 2.x, checked in stage 6b): white on primary 7.0:1,
+     primary on white 7.0:1, on paper 6.7:1, on primary-subtle 6.1:1;
+     stone-600 (secondary text) on white 7.6:1, on paper 7.3:1; sidebar-text
+     on sidebar-bg 10.4:1 (7.7:1 on the active row); white on every class
+     color 4.9:1 or more (utils/classColor.js). stone-500 is 4.6:1 on paper and fails on stone-100,
+     so secondary text is stone-600; stone-400/500 are for icons and
+     borders only. */
 
   /* ---------- Text ---------- */
   --text-main: var(--stone-900);
   --text-body: var(--stone-700);
-  --text-secondary: var(--stone-500);
-  /* AA floor for text on paper (4.59:1); stone-400 is for borders/icons only */
-  --text-muted: var(--stone-500);
+  --text-secondary: var(--stone-600);
+  /* Secondary text is stone-600 or darker (AA on white and on paper) */
+  --text-muted: var(--stone-600);
   --text-inverse: #ffffff;
 
   /* ---------- Typography (Inter) ----------
@@ -166,5 +179,5 @@
   --shadow-md:
     0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
 
-  --transition: 0.15s ease-in-out;
+  --transition: 0.12s ease-out; /* hover / focus: duration-120 */
 }

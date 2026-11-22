@@ -17,11 +17,11 @@ export default function Login() {
       `}</style>
 
       <div className="flex w-full max-w-[1080px] min-h-[640px] overflow-hidden rounded-card border border-stone-200 bg-white">
-        {/* Brand panel: solid ink with a faint answer-sheet bubble grid */}
-        <div className="relative hidden w-[40%] shrink-0 flex-col bg-primary p-8 text-white md:flex lg:w-[45%] lg:p-12">
+        {/* Brand panel: the sidebar navy with a faint answer-sheet bubble grid */}
+        <div className="relative hidden w-[40%] shrink-0 flex-col bg-sidebar p-8 text-white md:flex lg:w-[45%] lg:p-12">
           <svg
             aria-hidden="true"
-            className="absolute inset-0 h-full w-full stroke-primary-line opacity-[0.07]"
+            className="absolute inset-0 h-full w-full stroke-sidebar-text opacity-[0.07]"
           >
             <defs>
               <pattern
@@ -37,7 +37,7 @@ export default function Login() {
           </svg>
 
           <div className="relative flex h-full flex-col justify-between">
-            <Logo size={32} inverse />
+            <Logo size={32} onDark />
 
             <p className="max-w-[340px] text-3xl font-semibold leading-tight tracking-[-0.02em] lg:text-4xl">
               Smarter Assessment, Simpler Grading.
@@ -52,7 +52,7 @@ export default function Login() {
           <div className="w-full max-w-[380px] animate-fade-slide" key={mode}>
             <div className="mb-8 flex flex-col items-center gap-2 md:hidden">
               <Logo size={32} />
-              <p className="type-caption text-stone-500">
+              <p className="type-caption text-stone-600">
                 Smarter Assessment, Simpler Grading.
               </p>
             </div>
@@ -63,7 +63,7 @@ export default function Login() {
                 className={`pb-3 text-sm font-semibold transition-all max-md:pt-2 ${
                   mode === "signin"
                     ? "border-b-2 border-primary text-stone-900"
-                    : "text-stone-500 hover:text-stone-800"
+                    : "text-stone-600 hover:text-stone-800"
                 }`}
               >
                 Sign in
@@ -73,7 +73,7 @@ export default function Login() {
                 className={`pb-3 text-sm font-semibold transition-all max-md:pt-2 ${
                   mode === "register"
                     ? "border-b-2 border-primary text-stone-900"
-                    : "text-stone-500 hover:text-stone-800"
+                    : "text-stone-600 hover:text-stone-800"
                 }`}
               >
                 Create account

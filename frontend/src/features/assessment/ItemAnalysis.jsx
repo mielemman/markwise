@@ -118,7 +118,7 @@ export default function ItemAnalysis({ templateId }) {
           <h2 className="type-section-title text-stone-900">
             Item analysis
           </h2>
-          <p className="mt-1 text-xs text-stone-500">
+          <p className="mt-1 text-xs text-stone-600">
             Based on {analysis.summary.valid_scans} valid scans.
           </p>
         </div>
@@ -219,7 +219,7 @@ export default function ItemAnalysis({ templateId }) {
                     {item.correct_percentage}%
                   </span>
                 </div>
-                <p className="mt-1 type-caption type-num text-stone-500">
+                <p className="mt-1 type-caption type-num text-stone-600">
                   {item.correct_count} correct ·{" "}
                   {analysis.summary.valid_scans - item.correct_count} wrong
                 </p>
@@ -242,7 +242,7 @@ export default function ItemAnalysis({ templateId }) {
                 ].map(([h, cls]) => (
                   <th
                     key={h}
-                    className={`border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-500 ${cls}`}
+                    className={`border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-600 ${cls}`}
                   >
                     {h}
                   </th>

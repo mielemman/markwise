@@ -82,7 +82,7 @@ export default function ClassroomOverview({ classroom }) {
                       <p className="text-sm font-medium text-stone-900 group-hover:text-primary">
                         {assessment.name}
                       </p>
-                      <p className="mt-0.5 text-xs text-stone-500">
+                      <p className="mt-0.5 text-xs text-stone-600">
                         {assessment.total_students} students ·{" "}
                         <span className="type-num">
                           {assessment.graded}/{assessment.total_students}
@@ -100,7 +100,7 @@ export default function ClassroomOverview({ classroom }) {
                       <ChevronRight
                         size={15}
                         aria-hidden="true"
-                        className="text-stone-500 group-hover:text-primary"
+                        className="text-stone-600 group-hover:text-primary"
                       />
                     </div>
                   </button>
@@ -127,7 +127,7 @@ export default function ClassroomOverview({ classroom }) {
                   <p className="text-sm font-medium text-stone-900">
                     {assessment.review} paper(s) need review
                   </p>
-                  <p className="mt-1 text-xs text-stone-500">
+                  <p className="mt-1 text-xs text-stone-600">
                     {assessment.name}
                   </p>
                   <button

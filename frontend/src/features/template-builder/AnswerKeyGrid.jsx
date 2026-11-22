@@ -103,7 +103,7 @@ export default function AnswerKeyGrid({
           {onBack && (
             <button
               onClick={onBack}
-              className="-ml-1 mb-1 flex h-10 items-center gap-1 px-1 text-xs font-medium text-stone-500 transition-colors hover:text-stone-800 md:mb-2 md:ml-0 md:h-auto md:px-0"
+              className="-ml-1 mb-1 flex h-10 items-center gap-1 px-1 text-xs font-medium text-stone-600 transition-colors hover:text-stone-800 md:mb-2 md:ml-0 md:h-auto md:px-0"
             >
               ← Back to layout
             </button>
@@ -111,7 +111,7 @@ export default function AnswerKeyGrid({
           <h3 className="type-card-title text-stone-900">
             Answer key
           </h3>
-          <p className="mt-0.5 text-xs text-stone-500">
+          <p className="mt-0.5 text-xs text-stone-600">
             {template.num_items} items · {template.name}
           </p>
         </div>
@@ -162,7 +162,7 @@ export default function AnswerKeyGrid({
                     className={`flex h-6 w-6 cursor-pointer items-center justify-center rounded-control border text-[10px] font-semibold transition-colors max-md:h-10 max-md:w-10 max-md:text-sm ${
                       isSelected
                         ? "border-primary bg-primary-subtle text-primary"
-                        : "border-stone-200 bg-white text-stone-500 hover:border-primary/40 hover:bg-stone-50"
+                        : "border-stone-200 bg-white text-stone-600 hover:border-primary/40 hover:bg-stone-50"
                     }`}
                   >
                     {choice}

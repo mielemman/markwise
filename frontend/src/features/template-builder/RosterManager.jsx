@@ -267,7 +267,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
   return (
     <div className="mx-auto w-full max-w-7xl space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <p className="type-caption text-stone-500">
+        <p className="type-caption text-stone-600">
           {students.length} enrolled{" "}
           {students.length === 1 ? "student" : "students"}
         </p>
@@ -364,7 +364,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
             />
           </FormField>
         </form>
-        <p className="type-caption text-stone-500">
+        <p className="type-caption text-stone-600">
           The form stays open so you can add several students in a row.
         </p>
       </Modal>
@@ -375,7 +375,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
             <Search
               size={14}
               aria-hidden="true"
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-600"
             />
             <Input
               value={query}
@@ -455,7 +455,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                           <p className="truncate text-sm font-medium text-stone-900">
                             {student.name}
                           </p>
-                          <p className="mt-0.5 text-xs type-num text-stone-500">
+                          <p className="mt-0.5 text-xs type-num text-stone-600">
                             {student.student_id || "No student ID"}
                           </p>
                         </div>
@@ -483,13 +483,13 @@ export default function RosterManager({ classroomId, onRosterChange }) {
               <table className="hidden w-full min-w-[560px] text-left md:table [&_tr>*:first-child]:pl-0 [&_tr>*:last-child]:pr-0">
                 <thead>
                   <tr>
-                    <th className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-500">
+                    <th className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-600">
                       Student ID
                     </th>
-                    <th className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-500">
+                    <th className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-600">
                       Name
                     </th>
-                    <th className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-500 text-right">
+                    <th className="border-b border-stone-200 px-3 py-2.5 text-xs font-medium text-stone-600 text-right">
                       Actions
                     </th>
                   </tr>
@@ -531,7 +531,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
                               </button>
                               <button
                                 onClick={() => setEditingId(null)}
-                                className="text-xs font-medium text-stone-500 hover:underline"
+                                className="text-xs font-medium text-stone-600 hover:underline"
                               >
                                 Cancel
                               </button>

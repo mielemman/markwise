@@ -42,7 +42,7 @@ export default function Settings() {
     <div className="mx-auto max-w-3xl space-y-section px-page pb-12 pt-6 md:px-page-lg md:pt-8">
       <div>
         <h1 className="type-page-title text-stone-900">Settings</h1>
-        <p className="mt-title type-body text-stone-500">
+        <p className="mt-title type-body text-stone-600">
           Your account and password.
         </p>
       </div>
@@ -50,19 +50,19 @@ export default function Settings() {
       <Section title="Profile">
         <dl className="max-w-md divide-y divide-stone-200">
           <div className="grid grid-cols-[6rem_1fr] gap-3 py-2.5 sm:grid-cols-[8rem_1fr]">
-            <dt className="type-label text-stone-500">Username</dt>
+            <dt className="type-label text-stone-600">Username</dt>
             <dd className="type-body font-medium text-stone-900 break-words">
               {user?.full_name || "—"}
             </dd>
           </div>
           <div className="grid grid-cols-[6rem_1fr] gap-3 py-2.5 sm:grid-cols-[8rem_1fr]">
-            <dt className="type-label text-stone-500">Email</dt>
+            <dt className="type-label text-stone-600">Email</dt>
             <dd className="type-body font-medium text-stone-900 break-all">
               {user?.email || "—"}
             </dd>
           </div>
         </dl>
-        <p className="mt-3 type-caption text-stone-500">
+        <p className="mt-3 type-caption text-stone-600">
           Profile details can't be edited here.
         </p>
       </Section>
@@ -87,7 +87,7 @@ export default function Settings() {
                   showCurrentPassword ? "Hide password" : "Show password"
                 }
                 onClick={() => setShowCurrentPassword((v) => !v)}
-                className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-500 hover:text-stone-600 md:right-3 md:h-auto md:w-auto"
+                className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-600 hover:text-stone-800 md:right-3 md:h-auto md:w-auto"
               >
                 {showCurrentPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -111,7 +111,7 @@ export default function Settings() {
                 type="button"
                 aria-label={showNewPassword ? "Hide password" : "Show password"}
                 onClick={() => setShowNewPassword((v) => !v)}
-                className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-500 hover:text-stone-600 md:right-3 md:h-auto md:w-auto"
+                className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-600 hover:text-stone-800 md:right-3 md:h-auto md:w-auto"
               >
                 {showNewPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>
@@ -137,7 +137,7 @@ export default function Settings() {
                   showConfirmPassword ? "Hide password" : "Show password"
                 }
                 onClick={() => setShowConfirmPassword((v) => !v)}
-                className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-500 hover:text-stone-600 md:right-3 md:h-auto md:w-auto"
+                className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-600 hover:text-stone-800 md:right-3 md:h-auto md:w-auto"
               >
                 {showConfirmPassword ? <EyeOff size={16} /> : <Eye size={16} />}
               </button>

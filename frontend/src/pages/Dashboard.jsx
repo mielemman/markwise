@@ -44,7 +44,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
         <div className="relative flex-1 sm:max-w-md">
           <Search
             size={14}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-500"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-600"
           />
           <Input
             value={search}
@@ -70,7 +70,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
               <div className="flex items-start justify-between gap-3 px-5 pt-5">
                 <div className="min-w-0">
                   {c.code && (
-                    <p className="type-caption font-medium text-stone-500">
+                    <p className="type-caption font-medium text-stone-600">
                       {c.code}
                     </p>
                   )}
@@ -82,7 +82,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                       {c.name}
                     </Link>
                   </h2>
-                  <p className="mt-1 truncate type-caption text-stone-500">
+                  <p className="mt-1 truncate type-caption text-stone-600">
                     {[c.subject_name, c.academic_term]
                       .filter(Boolean)
                       .join(" · ")}
@@ -107,7 +107,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                   <span className="inline-flex items-center gap-1.5">
                     <Users
                       size={14}
-                      className="text-stone-500"
+                      className="text-stone-600"
                       aria-hidden="true"
                     />
                     {students} {students === 1 ? "student" : "students"}
@@ -115,7 +115,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                   <span className="inline-flex items-center gap-1.5">
                     <ClipboardList
                       size={14}
-                      className="text-stone-500"
+                      className="text-stone-600"
                       aria-hidden="true"
                     />
                     {assessments}{" "}

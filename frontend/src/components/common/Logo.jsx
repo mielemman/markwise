@@ -5,14 +5,20 @@ import { cn } from "../../lib/cn";
  * ring. Same drawing as public/markwise.svg, colored from tokens. The
  * second (ink) stroke under the check cuts the ring where they cross.
  *
- * `inverse` renders a white wordmark for use on the ink-blue login panel.
+ * `onDark` is for dark surfaces (sidebar, drawer, login panel): a white
+ * tile with the ring and check in the sidebar navy, and a white wordmark.
  */
 export default function Logo({
   size = 32,
   showWordmark = true,
-  inverse = false,
+  onDark = false,
   className,
 }) {
+  // Tile fill and the color the check "cuts" the ring with.
+  const tile = onDark ? "fill-white" : "fill-primary";
+  const ink = onDark ? "stroke-sidebar" : "stroke-white";
+  const cut = onDark ? "stroke-white" : "stroke-primary";
+
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <svg
@@ -25,27 +31,14 @@ export default function Logo({
         aria-hidden={showWordmark ? "true" : undefined}
         focusable="false"
       >
-        <rect width="64" height="64" rx="14" className="fill-primary" />
-        {inverse && (
-          // On the ink panel the tile would vanish; outline it faintly.
-          <rect
-            x="1"
-            y="1"
-            width="62"
-            height="62"
-            rx="13"
-            fill="none"
-            strokeWidth="2"
-            className="stroke-white/30"
-          />
-        )}
+        <rect width="64" height="64" rx="14" className={tile} />
         <circle
           cx="30"
           cy="34"
           r="16"
           fill="none"
           strokeWidth="5"
-          className="stroke-white"
+          className={ink}
         />
         <path
           d="M21.5 34.5 L28.5 41.5 L46 20.5"
@@ -53,7 +46,7 @@ export default function Logo({
           strokeWidth="12"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="stroke-primary"
+          className={cut}
         />
         <path
           d="M21.5 34.5 L28.5 41.5 L46 20.5"
@@ -61,7 +54,7 @@ export default function Logo({
           strokeWidth="6"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="stroke-white"
+          className={ink}
         />
       </svg>
 
@@ -69,7 +62,7 @@ export default function Logo({
         <span
           className={cn(
             "whitespace-nowrap leading-none tracking-[-0.02em]",
-            inverse ? "text-white" : "text-stone-900",
+            onDark ? "text-white" : "text-stone-900",
           )}
           style={{ fontSize: Math.round(size * 0.56) }}
         >

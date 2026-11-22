@@ -94,7 +94,7 @@ export default function TemplateLibrary({
 
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <p className="mt-1 text-xs text-stone-500">
+          <p className="mt-1 text-xs text-stone-600">
             Each assessment has its own answer sheet and key.
           </p>
         </div>
@@ -127,7 +127,7 @@ export default function TemplateLibrary({
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="type-caption text-stone-500">
+                  <p className="type-caption text-stone-600">
                     {template.exam_type}
                   </p>
                   <h3 className="type-section-title mt-1 text-stone-900">
@@ -166,12 +166,12 @@ export default function TemplateLibrary({
                 />
               </div>
 
-              <div className="mt-3 flex items-center gap-1.5 type-caption text-stone-500">
+              <div className="mt-3 flex items-center gap-1.5 type-caption text-stone-600">
                 {template.answer_key?.length > 0 ? (
                   <>
                     <ListChecks
                       size={14}
-                      className="text-stone-500"
+                      className="text-stone-600"
                       aria-hidden="true"
                     />
                     {template.answer_key.length}{" "}

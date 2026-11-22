@@ -71,7 +71,7 @@ export default function SemesterGradebook({ classroomId }) {
     <div className="mx-auto max-w-7xl space-y-4">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <p className="mt-1 text-xs text-stone-500">
+          <p className="mt-1 text-xs text-stone-600">
             Raw scores for every assessment in this class.
           </p>
         </div>
@@ -115,13 +115,13 @@ export default function SemesterGradebook({ classroomId }) {
             <table className="w-full min-w-max text-left md:min-w-[900px]">
               <thead className="border-b border-stone-200">
                 <tr>
-                  <th className="sticky left-0 z-10 bg-stone-50 py-2.5 pr-3 text-xs font-medium text-stone-500 shadow-[1px_0_0_0_var(--border-medium)] md:pr-5">
+                  <th className="sticky left-0 z-10 bg-stone-50 py-2.5 pr-3 text-xs font-medium text-stone-600 shadow-[1px_0_0_0_var(--border-medium)] md:pr-5">
                     Student
                   </th>
                   {gradebook.assessments.map((assessment) => (
                     <th
                       key={assessment.id}
-                      className="max-w-40 px-3 py-2.5 text-xs font-medium text-stone-500 md:max-w-none md:px-5"
+                      className="max-w-40 px-3 py-2.5 text-xs font-medium text-stone-600 md:max-w-none md:px-5"
                     >
                       {assessment.name}
                     </th>
@@ -136,7 +136,7 @@ export default function SemesterGradebook({ classroomId }) {
                       <p className="text-sm font-medium text-stone-900">
                         {student.student_name}
                       </p>
-                      <p className="mt-0.5 type-num text-xs text-stone-500">
+                      <p className="mt-0.5 type-num text-xs text-stone-600">
                         {student.student_id}
                       </p>
                     </td>
@@ -153,10 +153,10 @@ export default function SemesterGradebook({ classroomId }) {
                           </p>
                         ) : (
                           <>
-                            <p className="text-sm font-medium text-stone-500">
+                            <p className="text-sm font-medium text-stone-600">
                               Pending
                             </p>
-                            <p className="mt-0.5 text-[11px] text-stone-500">
+                            <p className="mt-0.5 text-[11px] text-stone-600">
                               —
                             </p>
                           </>

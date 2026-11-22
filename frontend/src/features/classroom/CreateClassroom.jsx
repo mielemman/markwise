@@ -15,7 +15,7 @@ export default function CreateClassroom({
           <h2 className="type-page-title mb-title text-stone-900">
             New classroom
           </h2>
-          <p className="type-body text-stone-500">
+          <p className="type-body text-stone-600">
             Add the class, then import its roster.
           </p>
         </div>

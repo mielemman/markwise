@@ -137,7 +137,7 @@ export default function RegisterForm({ setMode }) {
             type="button"
             onClick={() => setShowPass(!showPass)}
             aria-label={showPass ? "Hide password" : "Show password"}
-            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-500 md:right-3 md:h-auto md:w-auto"
+            className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-control text-stone-600 md:right-3 md:h-auto md:w-auto"
           >
             {showPass ? <EyeOff size={16} /> : <Eye size={16} />}
           </button>
@@ -150,7 +150,7 @@ export default function RegisterForm({ setMode }) {
                 className={`h-full transition-all duration-300 ${strength.color} ${strength.w}`}
               />
             </div>
-            <span className="text-xs font-medium text-stone-500 w-12 text-right">
+            <span className="text-xs font-medium text-stone-600 w-12 text-right">
               {strength.label}
             </span>
           </div>
@@ -192,7 +192,7 @@ export default function RegisterForm({ setMode }) {
 
 const ReqItem = ({ met, text }) => (
   <div
-    className={`flex items-center gap-2 text-xs font-medium transition-colors ${met ? "text-success-emphasis" : "text-stone-500"}`}
+    className={`flex items-center gap-2 text-xs font-medium transition-colors ${met ? "text-success-emphasis" : "text-stone-600"}`}
   >
     {met ? <Check size={14} /> : <X size={14} />} {text}
   </div>

@@ -33,13 +33,13 @@ export default function Tabs({ items, value, onChange, className = "" }) {
             className={`relative min-h-10 whitespace-nowrap rounded-control px-2 py-3 text-xs font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary ${
               value === item.id
                 ? "text-primary"
-                : "text-stone-500 hover:text-stone-800"
+                : "text-stone-600 hover:text-stone-800"
             }`}
           >
             {item.label}
 
             {item.count !== undefined && (
-              <span className="ml-1.5 type-num text-[11px] text-stone-500">
+              <span className="ml-1.5 type-num text-[11px] text-stone-600">
                 {item.count}
               </span>
             )}

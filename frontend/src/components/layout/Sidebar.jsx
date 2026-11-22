@@ -87,7 +87,7 @@ export default function Sidebar({
             type="button"
             onClick={onCloseMobile}
             aria-label="Close navigation"
-            className="-mr-2 ml-auto grid h-10 w-10 place-items-center rounded-control text-stone-500 hover:bg-stone-100 hover:text-stone-800"
+            className="-mr-2 ml-auto grid h-10 w-10 place-items-center rounded-control text-stone-600 hover:bg-stone-100 hover:text-stone-800"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -127,7 +127,7 @@ export default function Sidebar({
 
         {sidebarOpen && (
           <div className="mx-3 mt-1 border-t border-stone-100 pt-4">
-            <p className="px-2.5 text-xs text-stone-500">
+            <p className="px-2.5 text-xs text-stone-600">
               Classes
             </p>
             <div className="mt-2 space-y-0.5 px-1">
@@ -156,7 +156,7 @@ export default function Sidebar({
                       </p>
                       <p
                         className={`mt-0.5 truncate text-[11px] ${
-                          isActiveClassroom ? "text-stone-600" : "text-stone-500"
+                          isActiveClassroom ? "text-stone-600" : "text-stone-600"
                         }`}
                       >
                         {cls.subject_name}
@@ -165,7 +165,7 @@ export default function Sidebar({
 
                     <button
                       // Touch screens have no hover: keep it visible below md.
-                      className="grid h-10 w-10 shrink-0 place-items-center rounded-control text-stone-500 transition hover:bg-danger-subtle hover:text-danger md:h-auto md:w-auto md:p-1 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
+                      className="grid h-10 w-10 shrink-0 place-items-center rounded-control text-stone-600 transition hover:bg-danger-subtle hover:text-danger md:h-auto md:w-auto md:p-1 md:opacity-0 md:group-hover:opacity-100 md:focus-visible:opacity-100"
                       onClick={(e) => {
                         e.preventDefault();
                         handleDeleteClassroom(cls.id);
@@ -185,18 +185,18 @@ export default function Sidebar({
       <div className="mt-auto border-t border-stone-100 p-3">
         {sidebarOpen ? (
           <div className="space-y-3 cursor-help" title={storageTooltipMessage}>
-            <p className="px-0.5 text-xs text-stone-500">
+            <p className="px-0.5 text-xs text-stone-600">
               Storage
             </p>
             <div className="space-y-2.5 px-0.5">
               <div>
                 <div className="mb-1 flex items-center justify-between">
-                  <span className="whitespace-nowrap text-[11px] text-stone-500">
+                  <span className="whitespace-nowrap text-[11px] text-stone-600">
                     Paper images
                   </span>
                   <span className="whitespace-nowrap type-num text-[11px] font-medium text-stone-700">
                     {usage.scans.current}{" "}
-                    <span className="font-normal text-stone-500">
+                    <span className="font-normal text-stone-600">
                       / {formatLimit(usage.scans.limit)}
                     </span>
                   </span>
@@ -210,12 +210,12 @@ export default function Sidebar({
               </div>
               <div>
                 <div className="mb-1 flex items-center justify-between">
-                  <span className="whitespace-nowrap text-[11px] text-stone-500">
+                  <span className="whitespace-nowrap text-[11px] text-stone-600">
                     Grade records
                   </span>
                   <span className="whitespace-nowrap type-num text-[11px] font-medium text-stone-700">
                     {usage.records.current}{" "}
-                    <span className="font-normal text-stone-500">
+                    <span className="font-normal text-stone-600">
                       / {formatLimit(usage.records.limit)}
                     </span>
                   </span>
@@ -234,7 +234,7 @@ export default function Sidebar({
             className="flex justify-center cursor-help"
             title={`Storage:\n${storageTooltipMessage}`}
           >
-            <div className="grid h-7 w-7 place-items-center rounded-control bg-stone-50 text-stone-500">
+            <div className="grid h-7 w-7 place-items-center rounded-control bg-stone-50 text-stone-600">
               <Database size={14} />
             </div>
           </div>
