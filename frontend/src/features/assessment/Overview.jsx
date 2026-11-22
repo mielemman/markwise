@@ -8,6 +8,7 @@ import LoadingState from "../../components/common/LoadingState";
 import EmptyState from "../../components/common/EmptyState";
 import Modal from "../../components/common/Modal";
 import StatCard, { StatStrip } from "../../components/common/StatCard";
+import Panel from "../../components/common/Panel";
 
 export default function Overview({ templateId }) {
   const [overview, setOverview] = useState(null);
@@ -33,7 +34,9 @@ export default function Overview({ templateId }) {
 
   const { assessment, progress, performance } = overview;
   const hasScannedPapers = progress.scanned_students > 0;
-  const itemCount = assessment.answer_key?.length || assessment.num_items || 0;
+  const answerKey = assessment.answer_key ?? [];
+  const hasKey = answerKey.length > 0;
+  const itemCount = answerKey.length || assessment.num_items || 0;
   const outOf = itemCount ? `out of ${itemCount} items` : "raw score";
 
   // Raw scores straight from the backend payload; shown as "—" until a
@@ -41,7 +44,7 @@ export default function Overview({ templateId }) {
   const show = (value) => (hasScannedPapers ? (value ?? 0) : "—");
 
   return (
-    <>
+    <div className="space-y-section">
       <StatStrip className="lg:grid-cols-5">
         <StatCard
           title="Average"
@@ -78,41 +81,57 @@ export default function Overview({ templateId }) {
         />
       </StatStrip>
 
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-y border-stone-200 py-3">
-        <div className="min-w-0">
-          <h2 className="type-card-title text-stone-900">Answer key</h2>
-          <p className="type-caption text-stone-600">
-                {assessment.answer_key?.length > 0
-                  ? [
-                      `${assessment.answer_key.length} items`,
-                      assessment.num_choices > 0 &&
-                        `${assessment.num_choices} choices each`,
-                    ]
-                      .filter(Boolean)
-                      .join(" · ")
-                  : "No answer key saved yet"}
-          </p>
-        </div>
-        <SecondaryButton
-          size="sm"
-          onClick={() => setShowAnswerKey(true)}
-          disabled={!assessment.answer_key?.length}
-        >
-          <Eye size={14} aria-hidden="true" /> View key
-        </SecondaryButton>
-      </div>
-
-      {!hasScannedPapers && (
-        <EmptyState
-          title="No graded papers yet"
-          description="Upload photos of completed answer sheets to see scores here."
-          action={
+      <Panel
+        title="Answer key"
+        description={
+          hasKey
+            ? [
+                `${answerKey.length} items`,
+                assessment.num_choices > 0 &&
+                  `${assessment.num_choices} choices each`,
+              ]
+                .filter(Boolean)
+                .join(" · ")
+            : "No answer key saved yet"
+        }
+        actions={
+          <>
+            <SecondaryButton
+              onClick={() => setShowAnswerKey(true)}
+              disabled={!hasKey}
+            >
+              <Eye size={14} aria-hidden="true" /> Preview key
+            </SecondaryButton>
             <PrimaryButton onClick={() => navigate("scanner")}>
               <Camera size={14} aria-hidden="true" /> Grade papers
             </PrimaryButton>
-          }
-        />
-      )}
+          </>
+        }
+      >
+        {hasKey ? (
+          // Same answer_key the Preview key modal shows, as "1 A" cells.
+          <ol className="grid grid-cols-[repeat(auto-fill,minmax(3.75rem,1fr))] gap-1.5">
+            {answerKey.map((answer, index) => (
+              <li
+                key={index}
+                className="flex items-baseline gap-2 rounded-control border border-stone-200 bg-stone-50 px-2.5 py-1.5"
+              >
+                <span className="w-5 text-right type-num text-xs text-stone-600">
+                  {index + 1}
+                </span>
+                <span className="text-sm font-semibold text-stone-900">
+                  {answer}
+                </span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <EmptyState
+            title="No answer key yet"
+            description="Set the key with Edit layout on the Assessments tab. Papers can't be graded without it."
+          />
+        )}
+      </Panel>
 
       <Modal
         open={showAnswerKey}
@@ -147,6 +166,6 @@ export default function Overview({ templateId }) {
           </table>
         </div>
       </Modal>
-    </>
+    </div>
   );
 }

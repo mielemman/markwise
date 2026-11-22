@@ -2,7 +2,7 @@ import StatCard, { StatStrip } from "../../components/common/StatCard";
 import StatusDot from "../../components/common/StatusDot";
 import EmptyState from "../../components/common/EmptyState";
 import PrimaryButton from "../../components/common/PrimaryButton";
-import Section from "../../components/common/Section";
+import Panel from "../../components/common/Panel";
 import { ChevronRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
@@ -16,8 +16,10 @@ export default function ClassroomOverview({ classroom }) {
   );
 
   return (
-    <div className="grid gap-x-10 gap-y-8 xl:grid-cols-[minmax(0,1.55fr)_320px]">
-      <div className="space-y-8">
+    // Desktop: main column plus a narrower "Papers to review" panel.
+    // Below lg the panels stack.
+    <div className="grid items-start gap-section lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="space-y-section">
         <StatStrip className="lg:grid-cols-4">
           <StatCard
             title="Students"
@@ -41,7 +43,8 @@ export default function ClassroomOverview({ classroom }) {
           />
         </StatStrip>
 
-        <Section
+        <Panel
+          flush
           title="Assessments"
           actions={
             <button
@@ -53,19 +56,21 @@ export default function ClassroomOverview({ classroom }) {
           }
         >
           {classroom.recent_assessments.length === 0 ? (
-            <EmptyState
-              title="No assessments yet"
-              description="Create an assessment to print answer sheets and start grading."
-              action={
-                <PrimaryButton
-                  onClick={() =>
-                    navigate(`/classrooms/${classroom.id}/templates`)
-                  }
-                >
-                  Open assessments
-                </PrimaryButton>
-              }
-            />
+            <div className="p-4 md:p-5">
+              <EmptyState
+                title="No assessments yet"
+                description="Create an assessment to print answer sheets and start grading."
+                action={
+                  <PrimaryButton
+                    onClick={() =>
+                      navigate(`/classrooms/${classroom.id}/templates`)
+                    }
+                  >
+                    Open assessments
+                  </PrimaryButton>
+                }
+              />
+            </div>
           ) : (
             <ul className="divide-y divide-stone-200">
               {classroom.recent_assessments.map((assessment) => (
@@ -76,22 +81,22 @@ export default function ClassroomOverview({ classroom }) {
                         `/classrooms/${classroom.id}/templates/${assessment.id}`,
                       )
                     }
-                    className="group flex w-full items-center justify-between gap-3 py-3 text-left"
+                    className="group flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors duration-120 hover:bg-stone-50 md:px-5"
                   >
-                    <div>
-                      <p className="text-sm font-medium text-stone-900 group-hover:text-primary">
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-medium text-stone-900 group-hover:text-primary">
                         {assessment.name}
                       </p>
                       <p className="mt-0.5 text-xs text-stone-600">
                         {assessment.total_students} students ·{" "}
-                        <span className="type-num">
+                        <span className="tabular-nums">
                           {assessment.graded}/{assessment.total_students}
                         </span>{" "}
                         graded
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex shrink-0 items-center gap-3">
                       {assessment.review > 0 && (
                         <StatusDot tone="warning">
                           {assessment.review} need review
@@ -100,7 +105,7 @@ export default function ClassroomOverview({ classroom }) {
                       <ChevronRight
                         size={15}
                         aria-hidden="true"
-                        className="text-stone-600 group-hover:text-primary"
+                        className="text-stone-500 group-hover:text-primary"
                       />
                     </div>
                   </button>
@@ -108,44 +113,43 @@ export default function ClassroomOverview({ classroom }) {
               ))}
             </ul>
           )}
-        </Section>
+        </Panel>
       </div>
 
-      <aside>
-        <Section
-          title="Papers to review"
-        >
-          {reviewAssessments.length === 0 ? (
+      <Panel as="aside" flush title="Papers to review">
+        {reviewAssessments.length === 0 ? (
+          <div className="p-4 md:p-5">
             <EmptyState
               title="Nothing to review"
               description="No papers are waiting for a check."
             />
-          ) : (
-            <ul className="divide-y divide-stone-200">
-              {reviewAssessments.map((assessment) => (
-                <li key={assessment.id} className="py-3">
-                  <p className="text-sm font-medium text-stone-900">
-                    {assessment.review} paper(s) need review
-                  </p>
-                  <p className="mt-1 text-xs text-stone-600">
-                    {assessment.name}
-                  </p>
-                  <button
-                    onClick={() =>
-                      navigate(
-                        `/classrooms/${classroom.id}/templates/${assessment.id}/gradebook`,
-                      )
-                    }
-                    className="-ml-2 inline-flex min-h-10 items-center gap-1 rounded-control px-2 text-xs font-semibold text-primary hover:underline md:ml-0 md:min-h-0 md:px-0"
-                  >
-                    Review papers
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </Section>
-      </aside>
+          </div>
+        ) : (
+          <ul className="divide-y divide-stone-200">
+            {reviewAssessments.map((assessment) => (
+              <li key={assessment.id} className="px-4 py-3 md:px-5">
+                <p className="text-sm font-medium text-stone-900">
+                  <span className="tabular-nums">{assessment.review}</span>{" "}
+                  paper(s) need review
+                </p>
+                <p className="mt-0.5 text-xs text-stone-600">
+                  {assessment.name}
+                </p>
+                <button
+                  onClick={() =>
+                    navigate(
+                      `/classrooms/${classroom.id}/templates/${assessment.id}/gradebook`,
+                    )
+                  }
+                  className="-ml-2 mt-1 inline-flex min-h-10 items-center gap-1 rounded-control px-2 text-[13px] font-semibold text-primary hover:underline md:ml-0 md:min-h-0 md:px-0"
+                >
+                  Review papers
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+      </Panel>
     </div>
   );
 }
