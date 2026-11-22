@@ -28,6 +28,16 @@
   --sidebar-indicator: #7ea6e8;
   --sidebar-border: rgba(255, 255, 255, 0.08);
 
+  /* ---------- Class colors (utils/classColor.js) ----------
+   * Muted identifiers for classroom cards and sidebar dots. White text
+   * on each: 5.3, 5.5, 6.6, 4.9, 7.6, 6.3 : 1. */
+  --class-1: #3b6ea5;
+  --class-2: #0f766e;
+  --class-3: #7c4a8a;
+  --class-4: #a16207;
+  --class-5: #475569;
+  --class-6: #2f6b57;
+
   /* ---------- App neutral scale (backs every stone-* class) ---------- */
   --stone-50: #fafaf9;
   --stone-100: #f5f5f4;

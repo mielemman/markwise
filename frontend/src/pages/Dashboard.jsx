@@ -14,6 +14,7 @@ import PrimaryButton from "../components/common/PrimaryButton";
 import ActionMenu from "../components/common/ActionMenu";
 import EmptyState from "../components/common/EmptyState";
 import SecondaryButton from "../components/common/SecondaryButton";
+import classColor, { classInitials } from "../utils/classColor";
 
 export default function Dashboard({ classrooms, handleDeleteClassroom }) {
   const [search, setSearch] = useState("");
@@ -66,16 +67,21 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
           return (
             <article
               key={c.id}
-              className="group relative flex min-h-44 flex-col rounded-card border border-stone-200 bg-white transition-colors focus-within:border-stone-400 hover:border-stone-400"
+              className="group relative flex min-h-44 flex-col overflow-hidden rounded-card border border-stone-200 bg-white transition-[border-color,transform] duration-120 focus-within:border-stone-400 hover:-translate-y-px hover:border-stone-400 motion-reduce:hover:translate-y-0"
             >
-              <div className="flex items-start justify-between gap-3 px-5 pt-5">
+              {/* 40px class-color band; the color is decorative and the
+                  code / initials repeat what the card already says. */}
+              <div
+                aria-hidden="true"
+                className="flex h-10 shrink-0 items-center px-5 text-xs font-semibold tracking-[0.01em] text-white"
+                style={{ backgroundColor: classColor(c) }}
+              >
+                {c.code || classInitials(c)}
+              </div>
+
+              <div className="flex items-start justify-between gap-3 px-5 pt-4">
                 <div className="min-w-0">
-                  {c.code && (
-                    <p className="type-caption font-medium text-stone-600">
-                      {c.code}
-                    </p>
-                  )}
-                  <h2 className="type-section-title mt-1 truncate text-stone-900">
+                  <h2 className="type-section-title truncate text-stone-900">
                     <Link
                       to={`/classrooms/${c.id}`}
                       className="rounded-sm after:absolute after:inset-0 after:rounded-card after:content-[''] focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-primary"
@@ -103,20 +109,20 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                 />
               </div>
 
-              <div className="mt-auto flex items-center justify-between gap-3 border-t border-stone-100 px-5 py-3">
+              <div className="mt-auto flex items-center justify-between gap-3 border-t border-stone-200 px-5 py-3">
                 <div className="flex items-center gap-4 type-caption text-stone-600">
-                  <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1.5 tabular-nums">
                     <Users
                       size={14}
-                      className="text-stone-600"
+                      className="text-stone-500"
                       aria-hidden="true"
                     />
                     {students} {students === 1 ? "student" : "students"}
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1.5 tabular-nums">
                     <ClipboardList
                       size={14}
-                      className="text-stone-600"
+                      className="text-stone-500"
                       aria-hidden="true"
                     />
                     {assessments}{" "}
@@ -126,7 +132,7 @@ export default function Dashboard({ classrooms, handleDeleteClassroom }) {
                 <ChevronRight
                   size={16}
                   aria-hidden="true"
-                  className="text-stone-300 transition-colors group-hover:text-primary"
+                  className="text-stone-400 transition-colors duration-120 group-hover:text-primary"
                 />
               </div>
             </article>

@@ -11,6 +11,7 @@ import {
 import { getStorageUsage } from "../../api/services/storageApi";
 import { cn } from "../../lib/cn";
 import Logo from "../common/Logo";
+import classColor from "../../utils/classColor";
 
 export default function Sidebar({
   sidebarOpen: desktopExpanded,
@@ -150,10 +151,15 @@ export default function Sidebar({
                       to={`/classrooms/${cls.id}`}
                       className="flex min-h-10 flex-1 cursor-pointer flex-col justify-center overflow-hidden md:block md:min-h-0"
                     >
-                      <p className="truncate text-[13px] font-medium">
-                        {cls.name}
+                      <p className="flex items-center gap-2 text-[13px] font-medium">
+                        <span
+                          aria-hidden="true"
+                          className="h-2 w-2 shrink-0 rounded-full ring-1 ring-white/40"
+                          style={{ backgroundColor: classColor(cls) }}
+                        />
+                        <span className="truncate">{cls.name}</span>
                       </p>
-                      <p className="mt-0.5 truncate text-[11px] text-sidebar-text/80">
+                      <p className="mt-0.5 truncate pl-4 text-[11px] text-sidebar-text/80">
                         {cls.subject_name}
                       </p>
                     </Link>
