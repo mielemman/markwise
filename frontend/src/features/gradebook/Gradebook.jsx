@@ -756,18 +756,17 @@ function StatusChip({ status }) {
   return <StatusDot tone={style.tone}>{style.label}</StatusDot>;
 }
 
-// Visual only: colour bands are 75%+ / 50%+ / below 50% of total items.
+// Score as a share of total items: one hue (cobalt) on a stone track, so
+// the table doesn't turn into a wall of red. Status carries the meaning.
 function ScoreIndicator({ score, total, bar = false, className = "" }) {
   if (score === null || score === undefined) {
     return bar ? null : <span className="text-sm text-stone-600">—</span>;
   }
   const pct = total > 0 ? Math.max(0, Math.min(100, (score / total) * 100)) : 0;
-  const color =
-    pct >= 75 ? "bg-success" : pct >= 50 ? "bg-warning" : "bg-danger";
   const track = (
-    <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
+    <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-200">
       <div
-        className={`h-full rounded-full ${color}`}
+        className="h-full rounded-full bg-primary"
         style={{ width: `${pct}%` }}
       />
     </div>

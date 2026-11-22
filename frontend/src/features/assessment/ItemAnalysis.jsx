@@ -78,14 +78,14 @@ export default function ItemAnalysis({ templateId }) {
   if (analysis.summary.valid_scans === 0) {
     return (
       <EmptyState
-          title="No item analysis yet"
-          description="Grade at least one paper to see how each question performed."
-          action={
-            <PrimaryButton onClick={() => navigate("../scanner")}>
-              <Camera size={14} aria-hidden="true" /> Grade papers
-            </PrimaryButton>
-          }
-        />
+        title="No item analysis yet"
+        description="Grade at least one paper to see how each question performed."
+        action={
+          <PrimaryButton onClick={() => navigate("../scanner")}>
+            <Camera size={14} aria-hidden="true" /> Grade papers
+          </PrimaryButton>
+        }
+      />
     );
   }
 
@@ -259,7 +259,7 @@ export default function ItemAnalysis({ templateId }) {
                       {analysis.summary.valid_scans - item.correct_count}
                     </td>
                     <td className={`${tdClass} pl-8`}>
-                      <div className="flex max-w-md items-center gap-3">
+                      <div className="flex items-center gap-3">
                         <RateBar pct={pct} bar={level.bar} />
                         <span
                           className={`w-11 text-right font-semibold tabular-nums ${level.text}`}
@@ -297,7 +297,7 @@ function RateBar({ pct, bar }) {
   return (
     <div
       aria-hidden="true"
-      className="h-2 flex-1 overflow-hidden rounded-full bg-stone-100"
+      className="h-2 flex-1 overflow-hidden rounded-full bg-stone-200"
     >
       <div
         className={`h-full rounded-full ${bar}`}
@@ -315,20 +315,22 @@ function levelFor(percentage) {
 }
 
 // Same thresholds as the logic above (<50% difficult, >=90% easy); styling only.
+// Bars and percentages are one neutral style (cobalt on stone); only the
+// difficulty dot carries the green / amber / red signal.
 const DIFFICULTY = {
   easy: {
     label: "Easy",
     range: "90%+",
     badge: "success",
-    bar: "bg-success",
+    bar: "bg-primary",
     dot: "bg-success",
-    text: "text-success-emphasis",
+    text: "text-stone-900",
   },
   moderate: {
     label: "Moderate",
     range: "50–89%",
     badge: "warning",
-    bar: "bg-warning",
+    bar: "bg-primary",
     dot: "bg-warning",
     text: "text-stone-900",
   },
@@ -336,8 +338,8 @@ const DIFFICULTY = {
     label: "Difficult",
     range: "under 50%",
     badge: "danger",
-    bar: "bg-danger",
+    bar: "bg-primary",
     dot: "bg-danger",
-    text: "text-danger",
+    text: "text-stone-900",
   },
 };
