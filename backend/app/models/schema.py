@@ -32,6 +32,16 @@ class User(Base):
     is_active = Column(Boolean, default=True, nullable=False)
     is_verified = Column(Boolean, default=False, nullable=False)
 
+    # "professor" (default) or "admin". Admins manage accounts; they never
+    # see classrooms, rosters or grades belonging to other users.
+    role = Column(String(20), default="professor", server_default="professor", nullable=False)
+
+    # Bumped on logout, password change and deactivation. Every token carries
+    # the version it was issued with, so bumping it revokes all sessions.
+    token_version = Column(Integer, default=0, server_default="0", nullable=False)
+
+    last_login_at = Column(DateTime, nullable=True)
+
     created_at = Column(
         DateTime,
         default=datetime.utcnow,

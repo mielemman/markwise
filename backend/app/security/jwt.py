@@ -10,9 +10,14 @@ def create_token(
     user_id: int,
     email: str,
     token_type: str = "access",
+    version: int = 0,
 ) -> str:
     """
     Create an access or refresh token.
+
+    `version` is the user's token_version when the token is issued. Tokens
+    whose version no longer matches the user's are rejected, which is how
+    logout, password changes and deactivation revoke existing sessions.
     """
     if token_type == "access":
         expires = timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
@@ -25,6 +30,7 @@ def create_token(
         "sub": str(user_id),
         "email": email,
         "type": token_type,
+        "ver": version,
         "exp": datetime.now(timezone.utc) + expires,
     }
 
