@@ -23,9 +23,11 @@ import Workspace from "./components/layout/Workspace";
 import CreateClassroom from "./features/classroom/CreateClassroom";
 import Settings from "./pages/Settings";
 import Help from "./pages/Help";
+import Admin from "./pages/Admin";
 
 function AuthenticatedApp() {
   const logout = useAuthStore((s) => s.logout);
+  const isAdmin = useAuthStore((s) => s.user?.role === "admin");
 
   const {
     classrooms,
@@ -187,6 +189,10 @@ function AuthenticatedApp() {
             />
             <Route path="/settings" element={<Settings />} />
             <Route path="/help" element={<Help />} />
+            <Route
+              path="/admin"
+              element={isAdmin ? <Admin /> : <Navigate to="/" replace />}
+            />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>

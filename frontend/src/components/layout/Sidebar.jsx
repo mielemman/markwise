@@ -6,12 +6,14 @@ import {
   HelpCircle,
   Settings,
   Database,
+  ShieldCheck,
   X,
 } from "lucide-react";
 import { getStorageUsage } from "../../api/services/storageApi";
 import { cn } from "../../lib/cn";
 import Logo from "../common/Logo";
 import classColor from "../../utils/classColor";
+import useAuthStore from "../../store/useAuthStore";
 
 export default function Sidebar({
   sidebarOpen: desktopExpanded,
@@ -23,6 +25,7 @@ export default function Sidebar({
   handleDeleteClassroom,
   refreshTrigger,
 }) {
+  const isAdmin = useAuthStore((s) => s.user?.role === "admin");
   const location = useLocation();
   // The mobile drawer always shows labels; collapsing is desktop-only.
   const sidebarOpen = !isDesktop || desktopExpanded;
@@ -129,6 +132,17 @@ export default function Sidebar({
             <Settings size={18} className="shrink-0" aria-hidden="true" />{" "}
             {sidebarOpen && "Settings"}
           </NavLink>
+
+          {isAdmin && (
+            <NavLink
+              to="/admin"
+              className={getNavStyle}
+              title={!sidebarOpen ? "Administration" : ""}
+            >
+              <ShieldCheck size={18} className="shrink-0" aria-hidden="true" />{" "}
+              {sidebarOpen && "Administration"}
+            </NavLink>
+          )}
         </nav>
 
         {sidebarOpen && (

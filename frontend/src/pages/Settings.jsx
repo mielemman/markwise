@@ -5,11 +5,19 @@ import toast from "react-hot-toast";
 import Panel from "../components/common/Panel";
 import Input from "../components/common/Input";
 import PrimaryButton from "../components/common/PrimaryButton";
+import Button from "../components/common/Button";
+import { useConfirm } from "../components/common/confirmContext";
 import useAuthStore from "../store/useAuthStore";
-import { changePassword } from "../api/services/authApi";
+import useAppStore from "../store/useAppStore";
+import { changePassword, deleteAccount } from "../api/services/authApi";
 
 export default function Settings() {
   const user = useAuthStore((s) => s.user);
+  const setAccessToken = useAuthStore((s) => s.setAccessToken);
+  const logout = useAuthStore((s) => s.logout);
+  const confirm = useConfirm();
+  const [deletePassword, setDeletePassword] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -26,15 +34,42 @@ export default function Settings() {
     }
 
     try {
-      await changePassword(currentPassword, newPassword);
+      const result = await changePassword(currentPassword, newPassword);
+      // Other sessions are signed out; this one continues with new tokens.
+      if (result?.access_token) setAccessToken(result.access_token);
 
-      toast.success("Password updated.");
+      toast.success("Password updated. Other devices were signed out.");
 
       setCurrentPassword("");
       setNewPassword("");
       setConfirmPassword("");
-    } catch (error) {
-      toast.error(error.response?.data?.detail || "Unable to update password.");
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
+    }
+  };
+
+  const handleDeleteAccount = async () => {
+    if (!deletePassword) {
+      return toast.error("Enter your password to delete your account.");
+    }
+    const confirmed = await confirm({
+      title: "Delete your account?",
+      message:
+        "Your classes, student lists, grades and paper images are deleted permanently. This can't be undone.",
+      confirmLabel: "Delete account",
+      variant: "danger",
+    });
+    if (!confirmed) return;
+
+    setIsDeleting(true);
+    try {
+      await deleteAccount(deletePassword);
+      useAppStore.setState({ classrooms: [], hasFetchedClassrooms: false });
+      logout();
+      toast.success("Your account was deleted.");
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
+      setIsDeleting(false);
     }
   };
 
@@ -43,7 +78,7 @@ export default function Settings() {
       <div>
         <h1 className="type-page-title text-stone-900">Settings</h1>
         <p className="mt-title type-body text-stone-600">
-          Your account and password.
+          Your account, password and data.
         </p>
       </div>
 
@@ -150,6 +185,36 @@ export default function Settings() {
           <PrimaryButton onClick={handleChangePassword}>
             Update password
           </PrimaryButton>
+        </div>
+      </Panel>
+
+      <Panel
+        title="Delete account"
+        description="Permanently delete your account and everything in it."
+      >
+        <div className="max-w-md space-y-4">
+          <p className="type-body text-stone-600">
+            This deletes your classes, student lists, assessments, grades and
+            every stored paper image. Export any gradebooks you need first.
+          </p>
+          <label className="block">
+            <span className="mb-field block type-label text-stone-700">
+              Password
+            </span>
+            <Input
+              type="password"
+              autoComplete="current-password"
+              value={deletePassword}
+              onChange={(e) => setDeletePassword(e.target.value)}
+            />
+          </label>
+          <Button
+            variant="danger"
+            loading={isDeleting}
+            onClick={handleDeleteAccount}
+          >
+            Delete account
+          </Button>
         </div>
       </Panel>
     </div>

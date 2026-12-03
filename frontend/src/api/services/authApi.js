@@ -49,3 +49,12 @@ export const changePassword = async (currentPassword, newPassword) => {
 
   return data;
 };
+
+// Permanently deletes the signed-in account, its classes, rosters, grades
+// and paper images. The server checks the password again.
+export const deleteAccount = async (password) => {
+  const { data } = await api.delete("/auth/account", {
+    data: { password },
+  });
+  return data;
+};
