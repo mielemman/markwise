@@ -2,15 +2,6 @@ import api from "../client";
 
 export const scannerApi = {
 
-    async scan(formData) {
-        const { data } = await api.post(
-            "/scans/scan",
-            formData
-        );
-
-        return data;
-    },
-
     async getOverview(templateId) {
         const { data } = await api.get(
             `/scans/template/${templateId}/overview`

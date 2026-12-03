@@ -1,16 +1,27 @@
-from pydantic import BaseModel
-from typing import List, Optional, Dict, Any
+from pydantic import BaseModel, Field, StringConstraints
+from typing import Annotated, List, Optional, Dict, Any
+
+# Shared input constraints. Whitespace is stripped before the length checks,
+# so "   " is rejected as empty. Lengths match the database columns.
+Name255 = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=255)]
+OptionalText100 = Annotated[str, StringConstraints(strip_whitespace=True, max_length=100)]
+StudentIdText = Annotated[str, StringConstraints(strip_whitespace=True, max_length=50)]
+
+MAX_ITEMS = 500
+MAX_CHOICES = 10
+CHOICE_LABELS = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"]
+
 
 class TemplateCreate(BaseModel):
-    name: str
-    examType: str
-    numItems: int
-    numChoices: int
+    name: Name255
+    examType: OptionalText100 = "Quiz"
+    numItems: int = Field(ge=1, le=MAX_ITEMS)
+    numChoices: int = Field(ge=2, le=MAX_CHOICES)
     classroom_id: int
     layout_data: Optional[Dict[str, Any]] = None
 
 class AnswerKeyUpdate(BaseModel):
-    answer_key: List[str]
+    answer_key: List[str] = Field(max_length=MAX_ITEMS)
     confirmed: bool = False
     regrade: bool = False
     

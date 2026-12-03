@@ -1,26 +1,40 @@
 from app.models.schema import User
 from app.security.dependencies import get_current_user
 from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from typing import List
 from pydantic import BaseModel
 from app.database import get_db
 from app.models.schema import Classroom, AnswerSheetTemplate, Masterlist, ScanResult
-from app.services.gradebook_service import GradebookService
 from app.services.semester_gradebook_service import SemesterGradebookService
 from app.services.cloudinary_service import CloudinaryService
+from app.models.schemas import Name255, OptionalText100
 
 router = APIRouter(prefix="/api/classrooms", tags=["Classrooms"])
 
+DUPLICATE_CLASSROOM = "You already have a class with this name."
+
+
 class ClassroomCreate(BaseModel):
-    name: str
-    subject_name: str
-    academic_term: str = ""
-    
+    name: Name255
+    subject_name: Name255
+    academic_term: OptionalText100 = ""
+
+
 class ClassroomUpdate(BaseModel):
-    name: str
-    subject_name: str
-    academic_term: str = ""
+    name: Name255
+    subject_name: Name255
+    academic_term: OptionalText100 = ""
+
+
+def _commit_or_409(db: Session):
+    """Commit, turning the per-owner unique class name into a 409."""
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=409, detail=DUPLICATE_CLASSROOM)
 
 @router.post("/")
 def create_classroom(
@@ -35,7 +49,7 @@ def create_classroom(
         academic_term=classroom.academic_term,
     )
     db.add(new_class)
-    db.commit()
+    _commit_or_409(db)
     db.refresh(new_class)
     return new_class
 
@@ -146,27 +160,6 @@ def get_classroom_dashboard(
             "total_students": len(roster),
         })
 
-    if templates:
-
-        latest = max(
-            templates,
-            key=lambda t: t.created_at,
-        )
-
-        latest_assessment = {
-            "id": latest.id,
-            "name": latest.name,
-        }
-
-        needs_review = (
-            db.query(ScanResult)
-            .filter(
-                ScanResult.template_id == latest.id,
-                ScanResult.needs_review == True,
-            )
-            .count()
-        )
-
     completion_percentage = (
         round((completed_assessments / len(templates)) * 100)
         if templates
@@ -249,54 +242,6 @@ def semester_gradebook(
         scans,
     )
 
-@router.get("/{classroom_id}/gradebook")
-def gradebook(
-    classroom_id: int,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    classroom = (
-        db.query(Classroom)
-        .filter(
-            Classroom.id == classroom_id,
-            Classroom.owner_id == current_user.id,
-        )
-        .first()
-    )
-
-    if not classroom:
-        raise HTTPException(
-            status_code=404,
-            detail="Classroom not found",
-        )
-
-    roster = (
-        db.query(Masterlist)
-        .filter(
-            Masterlist.classroom_id == classroom_id
-        )
-        .order_by(Masterlist.student_name)
-        .all()
-    )
-
-    scans = (
-        db.query(ScanResult)
-        .join(
-            AnswerSheetTemplate,
-            ScanResult.template_id == AnswerSheetTemplate.id,
-        )
-        .filter(
-            AnswerSheetTemplate.classroom_id == classroom_id,
-        )
-        .order_by(ScanResult.created_at.desc())
-        .all()
-    )
-
-    return GradebookService.build(
-        roster,
-        scans,
-    )
-
 @router.put("/{classroom_id}")
 def update_classroom(
     classroom_id: int,
@@ -323,7 +268,7 @@ def update_classroom(
     classroom.subject_name = classroom_data.subject_name
     classroom.academic_term = classroom_data.academic_term
 
-    db.commit()
+    _commit_or_409(db)
     db.refresh(classroom)
 
     return classroom

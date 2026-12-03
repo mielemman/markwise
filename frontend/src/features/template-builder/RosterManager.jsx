@@ -110,11 +110,8 @@ export default function RosterManager({ classroomId, onRosterChange }) {
         const bulkData = [];
 
         let imported = 0;
-        let duplicateIds = 0;
         let missingIds = 0;
         let missingNames = 0;
-
-        const seenIds = new Set();
 
         for (const row of data) {
           // Normalize all CSV headers (trim + lowercase)
@@ -147,14 +144,6 @@ export default function RosterManager({ classroomId, onRosterChange }) {
             missingIds++;
           }
 
-          if (studentId && seenIds.has(studentId)) {
-            duplicateIds++;
-          }
-
-          if (studentId) {
-            seenIds.add(studentId);
-          }
-
           bulkData.push({
             student_name: studentName,
             student_id: studentId,
@@ -170,15 +159,22 @@ export default function RosterManager({ classroomId, onRosterChange }) {
         }
 
         try {
-          await api.post(`/roster/bulk/class/${classroomId}`, bulkData);
+          const { data: result } = await api.post(
+            `/roster/bulk/class/${classroomId}`,
+            bulkData,
+          );
           await syncRoster();
 
-          let message = `Imported ${imported} students.`;
+          const added = result?.added ?? imported;
+          const skipped = result?.skipped_duplicates ?? 0;
+          let message = `Imported ${added} students.`;
 
           const warnings = [];
 
-          if (duplicateIds)
-            warnings.push(`• ${duplicateIds} duplicate Student ID(s).`);
+          if (skipped)
+            warnings.push(
+              `• ${skipped} student(s) skipped: their Student ID is already in this class or repeated in the file.`,
+            );
 
           if (missingIds)
             warnings.push(`• ${missingIds} student(s) without a Student ID.`);

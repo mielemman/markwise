@@ -10,13 +10,13 @@ from app.models.schema import (
     User,
     Classroom,
     AnswerSheetTemplate,
-    Masterlist,
     ScanResult,
 )
 from app.models.schemas import (
     TemplateCreate,
     TemplateResponse,
     AnswerKeyUpdate,
+    CHOICE_LABELS,
 )
 
 router = APIRouter(
@@ -127,6 +127,27 @@ def update_template(
 ):
     template = get_owned_template(template_id, current_user, db)
 
+    shape_changed = (
+        template_data.numItems != template.num_items
+        or template_data.numChoices != template.num_choices
+    )
+    if shape_changed:
+        has_scans = (
+            db.query(ScanResult.id)
+            .filter(ScanResult.template_id == template_id)
+            .first()
+            is not None
+        )
+        if has_scans:
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "Papers are already graded for this assessment, so its "
+                    "number of items and choices can't change. Create a new "
+                    "assessment instead."
+                ),
+            )
+
     template.name = template_data.name
     template.exam_type = template_data.examType
     template.num_items = template_data.numItems
@@ -156,6 +177,23 @@ def update_answer_key(
         current_user,
         db,
     )
+
+    allowed = set(CHOICE_LABELS[: template.num_choices])
+    if len(key_data.answer_key) != template.num_items:
+        raise HTTPException(
+            status_code=400,
+            detail=f"The answer key needs exactly {template.num_items} answers.",
+        )
+    invalid = [
+        str(i + 1)
+        for i, answer in enumerate(key_data.answer_key)
+        if answer not in allowed
+    ]
+    if invalid:
+        raise HTTPException(
+            status_code=400,
+            detail="Choose a valid answer for item(s): " + ", ".join(invalid[:20]),
+        )
 
     scans = (
         db.query(ScanResult)
@@ -208,51 +246,6 @@ def delete_template(
 
     return {
         "message": "Template archived successfully."
-    }
-
-@router.get("/{template_id}/missing")
-def get_missing_students(
-    template_id: int,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    template = get_owned_template(
-        template_id,
-        current_user,
-        db,
-    )
-    roster = (
-        db.query(Masterlist)
-        .filter(
-            Masterlist.classroom_id == template.classroom_id
-        )
-        .all()
-    )
-
-    scanned_ids = {
-        scan.detected_student_id
-        for scan in db.query(ScanResult)
-        .filter(
-            ScanResult.template_id == template_id
-        )
-        .all()
-        if scan.detected_student_id
-    }
-
-    missing = [
-        {
-            "student_id": student.student_id,
-            "student_name": student.student_name,
-        }
-        for student in roster
-        if student.student_id not in scanned_ids
-    ]
-
-    return {
-        "total_students": len(roster),
-        "scanned_students": len(roster) - len(missing),
-        "missing_students": len(missing),
-        "students": missing,
     }
 
 @router.get("/{template_id}/summary")

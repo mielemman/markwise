@@ -42,8 +42,12 @@ api.interceptors.response.use(
     }
 
     if (error.response) {
-      const message =
-        error.response.data?.detail || "An unexpected error occurred.";
+      const detail = error.response.data?.detail;
+      // FastAPI validation errors (422) send a list of {loc, msg} objects.
+      const message = Array.isArray(detail)
+        ? detail[0]?.msg?.replace(/^Value error, /, "") ||
+          "Some fields are invalid."
+        : detail || "An unexpected error occurred.";
       toast.error(message);
     } else {
       toast.error("Network error. Check your connection.");

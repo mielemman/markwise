@@ -2,11 +2,6 @@ import api from "../client";
 
 export const templateApi = {
 
-    async get(id) {
-        const { data } = await api.get(`/templates/${id}`);
-        return data;
-    },
-
     async create(payload) {
         const { data } = await api.post("/templates", payload);
         return data;
