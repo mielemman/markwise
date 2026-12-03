@@ -1,291 +1,254 @@
-# Database Design
+# Data Storage and Data Model
 
-This document describes the database structure used by Markwise, including entity relationships, table responsibilities, and key design decisions.
-
-Markwise uses PostgreSQL as its primary relational database management system, with SQLAlchemy serving as the Object Relational Mapper (ORM) and Alembic managing schema migrations.
+This document describes how Markwise stores data: the storage technologies, the data model, integrity rules, and backup and recovery.
 
 ---
 
-# Database Overview
+# Storage Overview
 
-The database is designed around the concept of ownership.
+Markwise is a hybrid system: structured records live in a relational database and scan photos live in cloud object storage. Only a reference to each image is kept in the database.
 
-Each authenticated faculty account owns one or more classrooms, which in turn contain student rosters, assessment templates, and grading records.
+| Storage            | Type                 | Product                                          | Holds                                                    | Why it was chosen                                                       |
+| ------------------ | -------------------- | ------------------------------------------------ | -------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Relational DB      | Relational (SQL)     | PostgreSQL on Neon (production); SQLite file (fallback for local runs and tests) | Accounts, classes, rosters, templates, answer keys, grades | Strong relationships with foreign keys, transactions, managed hosting with built-in point-in-time restore |
+| Image storage      | Cloud object storage | Cloudinary, folder `markwise/scans`             | Aligned, cropped photo of each graded answer sheet       | Keeps large binary files off the app server and out of the database      |
+
+Access goes through SQLAlchemy (ORM) and schema changes through Alembic migrations. Connection strings and keys come from environment variables and are never stored in the repository.
+
+---
+
+# Data Model Diagram
 
 ```mermaid
 erDiagram
-
     USERS ||--o{ CLASSROOMS : owns
+    CLASSROOMS ||--o{ MASTERLISTS : "has students"
+    CLASSROOMS ||--o{ ANSWER_SHEET_TEMPLATES : "has assessments"
+    ANSWER_SHEET_TEMPLATES ||--o{ SCAN_RESULTS : "has graded papers"
+    SCAN_RESULTS }o..o| CLOUDINARY_IMAGE : "cloudinary_public_id"
 
-    CLASSROOMS ||--o{ MASTERLISTS : contains
-
-    CLASSROOMS ||--o{ ANSWER_SHEET_TEMPLATES : contains
-
-    ANSWER_SHEET_TEMPLATES ||--o{ SCAN_RESULTS : generates
+    USERS {
+        int id PK
+        string email UK
+        string password_hash
+        string full_name
+        string role
+        bool is_active
+        int token_version
+        datetime last_login_at
+    }
+    CLASSROOMS {
+        int id PK
+        int owner_id FK
+        string name
+        string subject_name
+        string academic_term
+    }
+    MASTERLISTS {
+        int id PK
+        int classroom_id FK
+        string student_name
+        string student_id
+    }
+    ANSWER_SHEET_TEMPLATES {
+        int id PK
+        int classroom_id FK
+        string name
+        int num_items
+        int num_choices
+        json answer_key_json
+        json layout_data
+        bool is_active
+    }
+    SCAN_RESULTS {
+        int id PK
+        int template_id FK
+        string detected_student_id
+        string matched_student_name
+        int score
+        int total_items
+        json student_answers_json
+        json item_results_json
+        string cloudinary_public_id
+        bool needs_review
+    }
+    CLOUDINARY_IMAGE {
+        string public_id
+        string secure_url
+    }
 ```
 
-This hierarchy ensures that deleting a parent entity automatically removes all dependent records through cascading relationships.
-
----
-
-# Entity Relationships
-
-| Parent              | Child               | Relationship |
-| ------------------- | ------------------- | ------------ |
-| User                | Classroom           | One-to-Many  |
-| Classroom           | Masterlist          | One-to-Many  |
-| Classroom           | AnswerSheetTemplate | One-to-Many  |
-| AnswerSheetTemplate | ScanResult          | One-to-Many  |
-
-All primary relationships enforce cascading deletion to preserve referential integrity.
+`SCAN_RESULTS.detected_student_id` is matched to `MASTERLISTS.student_id` by value, not by a foreign key (see *Historical Data Preservation*).
 
 ---
 
 # Tables
 
-## Users
+## users
 
-The `users` table stores faculty accounts and serves as the root entity of the application.
+Faculty and administrator accounts; the root of all ownership.
 
-### Responsibilities
+| Field         | Type          | Notes                                                                 |
+| ------------- | ------------- | --------------------------------------------------------------------- |
+| id            | integer, PK   |                                                                       |
+| email         | varchar(255)  | Unique, stored lowercase; the login name                              |
+| password_hash | varchar(255)  | Argon2 hash; the password itself is never stored                      |
+| full_name     | varchar(255)  | Required                                                              |
+| school_name   | varchar(255)  | Optional                                                              |
+| department    | varchar(255)  | Optional                                                              |
+| role          | varchar(20)   | `professor` (default) or `admin`                                      |
+| is_active     | boolean       | False blocks sign-in and every existing session                       |
+| is_verified   | boolean       | Always true; accounts are active as soon as they register             |
+| token_version | integer       | Incremented to revoke every token issued so far                       |
+| last_login_at | timestamp     | Set on each successful sign-in; shown to admins                       |
+| created_at    | timestamp     |                                                                       |
+| updated_at    | timestamp     |                                                                       |
 
-- Account authentication
-- Faculty profile information
-- Email verification status
-- Classroom ownership
+## classrooms
 
-### Primary Fields
+| Field         | Type          | Notes                                              |
+| ------------- | ------------- | -------------------------------------------------- |
+| id            | integer, PK   |                                                    |
+| owner_id      | FK → users.id | `ON DELETE CASCADE`                                |
+| name          | varchar(255)  | Unique per owner (`uq_owner_classroom_name`)       |
+| subject_name  | varchar(255)  | Required                                           |
+| academic_term | varchar(100)  | Optional                                           |
+| created_at    | timestamp     |                                                    |
 
-| Field         | Description                 |
-| ------------- | --------------------------- |
-| id            | Primary key                 |
-| email         | Unique login credential     |
-| password_hash | Hashed account password     |
-| full_name     | Faculty name                |
-| school_name   | Institution                 |
-| department    | Academic department         |
-| is_active     | Account status              |
-| is_verified   | Email verification status   |
-| created_at    | Account creation timestamp  |
-| updated_at    | Last modification timestamp |
+## masterlists (class roster)
 
----
+| Field        | Type               | Notes                                                    |
+| ------------ | ------------------ | -------------------------------------------------------- |
+| id           | integer, PK        |                                                          |
+| classroom_id | FK → classrooms.id | `ON DELETE CASCADE`                                      |
+| student_name | varchar(255)       | Required                                                 |
+| student_id   | varchar(50)        | Optional; the number students bubble on the sheet        |
+| created_at   | timestamp          |                                                          |
 
-## Classrooms
+## answer_sheet_templates (assessments)
 
-The `classrooms` table organizes assessments into independent teaching environments.
+| Field           | Type               | Notes                                                              |
+| --------------- | ------------------ | ------------------------------------------------------------------ |
+| id              | integer, PK        |                                                                    |
+| classroom_id    | FK → classrooms.id | `ON DELETE CASCADE`                                                |
+| name            | varchar(255)       | Required                                                           |
+| exam_type       | varchar(100)       | Quiz, Exam, etc.                                                   |
+| test_directions | text               | Optional                                                           |
+| num_items       | integer            | 1–500; locked once papers are graded                               |
+| num_choices     | integer            | 2–10; locked once papers are graded                                |
+| answer_key_json | JSON               | List of letters, one per item, e.g. `["A","C","B"]`                |
+| layout_data     | JSON               | Template Builder layout; bubble positions are computed from it     |
+| is_active       | boolean            | False = archived (hidden from lists, data and images kept)         |
+| created_at      | timestamp          |                                                                    |
 
-Each classroom belongs to exactly one faculty member.
+## scan_results (graded papers)
 
-### Responsibilities
-
-- Classroom organization
-- Subject information
-- Academic term management
-
-### Primary Fields
-
-| Field         | Description               |
-| ------------- | ------------------------- |
-| id            | Primary key               |
-| owner_id      | Owning faculty account    |
-| name          | Classroom name            |
-| subject_name  | Subject title             |
-| academic_term | Semester or academic term |
-| created_at    | Creation timestamp        |
-
-### Constraints
-
-Each faculty member may not create two classrooms with the same name.
-
-This is enforced through a composite unique constraint.
-
----
-
-## Masterlists
-
-The `masterlists` table stores student roster information for each classroom.
-
-### Responsibilities
-
-- Student roster
-- Student identification
-- CSV imports
-
-### Primary Fields
-
-| Field        | Description        |
-| ------------ | ------------------ |
-| id           | Primary key        |
-| classroom_id | Parent classroom   |
-| student_name | Student name       |
-| student_id   | Student identifier |
-| created_at   | Creation timestamp |
+| Field                | Type                           | Notes                                                       |
+| -------------------- | ------------------------------ | ----------------------------------------------------------- |
+| id                   | integer, PK                    |                                                             |
+| template_id          | FK → answer_sheet_templates.id | `ON DELETE CASCADE`                                         |
+| detected_student_id  | varchar(50)                    | Roster ID when matched, otherwise the bubbled digits        |
+| matched_student_name | varchar(255)                   | Snapshot of the student's name at grading time              |
+| raw_ocr_name, raw_ocr_section | varchar             | Reserved; not populated (no OCR is performed)               |
+| score                | integer                        | Correct answers, or a manual override                       |
+| total_items          | integer                        | Items on the template at grading time                       |
+| student_answers_json | JSON                           | Detected answer per item (`null` blank, `"Multiple Answers"`) |
+| item_results_json    | JSON                           | Per item: detected, correct, is_correct                     |
+| annotations_json     | JSON                           | Bubble positions used to draw correct/wrong marks           |
+| original_image_url   | varchar                        | Cloudinary HTTPS URL; null after the image is deleted       |
+| cloudinary_public_id | varchar                        | Cloudinary ID used to delete the image                      |
+| needs_review         | boolean                        | Unknown/unreadable ID or a second paper for the same student |
+| created_at           | timestamp                      |                                                             |
 
 ---
 
-## Answer Sheet Templates
+# Data Integrity, Validation and Relationships
 
-The `answer_sheet_templates` table stores reusable assessment templates.
+**Keys and references.** Every table has an integer primary key. Foreign keys link each record to its parent with `ON DELETE CASCADE`, and the ORM relationships also cascade, so deleting a user, class or template removes its children.
 
-### Responsibilities
+**Unique values.**
 
-- Answer key storage
-- Examination configuration
-- Template layout information
+| Rule                                   | Enforced by                                                    |
+| -------------------------------------- | -------------------------------------------------------------- |
+| One account per email                  | Database unique index; emails normalized to lowercase          |
+| Class names unique per professor       | Database unique constraint; the API turns a violation into 409 |
+| Student IDs unique within a class      | API check on add, edit and CSV import (IDs compared without non-digits and leading zeros) |
 
-### Primary Fields
+**Validation at the API.** Request bodies are validated by Pydantic before any database work: names are trimmed and must be 1–255 characters, terms up to 100, student IDs up to 50; passwords 8–128 characters; templates 1–500 items and 2–10 choices; answer keys must contain exactly one valid choice per item; CSV imports are capped at 1000 rows per request. Invalid input returns 422 or 400 and nothing is written.
 
-| Field           | Description                 |
-| --------------- | --------------------------- |
-| id              | Primary key                 |
-| classroom_id    | Parent classroom            |
-| name            | Template name               |
-| exam_type       | Assessment type             |
-| test_directions | Examination instructions    |
-| num_items       | Number of questions         |
-| num_choices     | Number of answer choices    |
-| answer_key_json | Serialized answer key       |
-| layout_data     | Canvas layout configuration |
-| is_active       | Template status             |
-| created_at      | Creation timestamp          |
+**Consistency rules.**
 
----
-
-## Scan Results
-
-The `scan_results` table stores processed examination results.
-
-Unlike the student roster, scan results represent immutable historical assessment records.
-
-### Responsibilities
-
-- OMR grading results
-- Student answer storage
-- Cloud image references
-- Annotation metadata
-
-### Primary Fields
-
-| Field                | Description                |
-| -------------------- | -------------------------- |
-| id                   | Primary key                |
-| template_id          | Assessment template        |
-| raw_ocr_name         | OCR-detected student name  |
-| matched_student_name | Matched roster name        |
-| raw_ocr_section      | OCR-detected section       |
-| detected_student_id  | OCR-detected identifier    |
-| score                | Student score              |
-| total_items          | Number of assessment items |
-| student_answers_json | Student responses          |
-| item_results_json    | Per-question grading       |
-| original_image_url   | Cloud image URL            |
-| cloudinary_public_id | Cloudinary identifier      |
-| annotations_json     | Review annotations         |
-| needs_review         | Manual review indicator    |
-| created_at           | Assessment timestamp       |
-
----
-
-# Cascading Relationships
-
-All major parent-child relationships use cascading deletion.
-
-This ensures dependent records are automatically removed whenever a parent entity is deleted.
-
-Examples include:
-
-- Deleting a faculty account removes owned classrooms.
-- Deleting a classroom removes student rosters and templates.
-- Deleting a template removes associated scan results.
-
-This prevents orphaned records while simplifying long-term database maintenance.
-
----
-
-# JSON-Based Storage
-
-Several database fields intentionally use PostgreSQL JSON columns instead of normalized relational tables.
-
-Current JSON fields include:
-
-| Column               | Purpose                   |
-| -------------------- | ------------------------- |
-| answer_key_json      | Assessment answer key     |
-| layout_data          | Template Builder layout   |
-| student_answers_json | Student responses         |
-| item_results_json    | Per-item grading results  |
-| annotations_json     | Manual review annotations |
-
-Using JSON allows flexible storage of structured assessment data while avoiding unnecessary table complexity.
+- Item and choice counts can't change after papers are graded (409), so stored answers always line up with the template.
+- Papers are graded against the stored answer key, never one sent by the browser.
+- A paper whose student can't be identified, or a second paper for the same student, is saved with `needs_review = true` and left out of averages and analysis until a professor assigns it.
+- A scan is saved in one transaction. If anything fails after the image upload, the transaction is rolled back and the uploaded image is deleted, so no orphan records or images remain.
 
 ---
 
 # Historical Data Preservation
 
-Scan results intentionally store snapshots of student information instead of maintaining direct foreign key relationships to the classroom roster.
-
-This design preserves historical assessment records even if student roster information changes after an examination has been graded.
-
-Captured snapshot information includes:
-
-- OCR-detected student name
-- Matched student name
-- Student identifier
-- Examination score
-- Student responses
-
-This approach ensures assessment records remain historically accurate.
+Graded papers store a snapshot (student name, ID, answers, score, item count) instead of a foreign key to the roster. Renaming or removing a student later does not alter past grades.
 
 ---
 
-# Migration Strategy
+# Data Security, Backup and Recovery
 
-Database schema changes are managed using Alembic migrations.
+**Access.** Every query for class data filters by the signed-in owner. Admins can see account details and counts only. Passwords are stored as Argon2 hashes. Database and Cloudinary credentials are environment variables. Database connections from the hosted backend to Neon use TLS.
 
-Production schema updates should always be applied using:
+**Retention and deletion.**
+
+| Action                          | Effect                                                                      |
+| ------------------------------- | --------------------------------------------------------------------------- |
+| Delete paper image              | Image removed from Cloudinary; grade kept                                   |
+| Delete record / clear assessment| Grade rows and their images removed                                         |
+| Archive assessment              | Hidden; data and images kept until the class or account is deleted          |
+| Delete class                    | Class, roster, assessments, grades and images removed                      |
+| Delete account                  | Everything owned by the account removed, including archived assessments and all images |
+
+Storage quotas (`STORAGE_SCAN_IMAGE_LIMIT`, `STORAGE_GRADE_RECORD_LIMIT`) cap what one account can keep.
+
+**Backup.**
+
+- *Neon instant restore (point-in-time recovery).* Neon keeps a history window of changes on the root branch. On the Free plan the window is 6 hours (capped at 1 GB of change history); paid plans allow up to 7 or 30 days. The Free plan also includes one manual snapshot.
+- *Logical backups.* Before every release that includes a migration, and at least weekly during the semester, take a dump:
+  ```bash
+  pg_dump "$DATABASE_URL" --format=custom --file=markwise-YYYYMMDD.dump
+  ```
+  Store dumps outside the repository in access-controlled storage.
+- *Images.* Cloudinary images are not backed up by Markwise. Grades do not depend on the image, so losing an image only loses the visual record.
+
+**Recovery.**
+
+1. Recent mistake (inside the history window): in the Neon Console, restore the root branch to a time before the incident. Neon's Time Travel can be used first to confirm the right moment.
+2. Older data: create an empty database and restore the latest dump with `pg_restore --no-owner --dbname "$DATABASE_URL" markwise-YYYYMMDD.dump`, then run `alembic upgrade head`.
+3. Point the backend's `DATABASE_URL` at the restored database if it changed, and restart it.
+
+---
+
+# Migrations
+
+Schema changes are made only through Alembic. Apply them with:
 
 ```bash
+cd backend
 alembic upgrade head
 ```
 
-Manual modification of production tables is discouraged.
+| Revision       | Change                                              |
+| -------------- | --------------------------------------------------- |
+| `19ce3c6edf1c` | Initial production schema                           |
+| `0c128e7b04ac` | Cloudinary fields on `scan_results`                 |
+| `058395293fca` | `layout_data` on templates                          |
+| `c2935646406e` | `is_verified` on users                              |
+| `a7c1e2d4b9f0` | `role`, `token_version`, `last_login_at` on users   |
 
----
-
-# Design Principles
-
-The database follows several core design principles.
-
-## Ownership Hierarchy
-
-Every record ultimately belongs to a faculty account through cascading ownership.
-
----
-
-## Referential Integrity
-
-Foreign key constraints maintain consistent relationships throughout the database.
-
----
-
-## Historical Accuracy
-
-Assessment results remain unchanged after grading by storing snapshot information instead of relying solely on mutable relational records.
-
----
-
-## Flexible Assessment Data
-
-Complex grading information is stored using JSON columns to support evolving assessment formats without frequent schema changes.
+Roll back one migration with `alembic downgrade -1`. Do not edit production tables by hand.
 
 ---
 
 # Related Documentation
 
-- **README.md** — Project overview
-- **DEVELOPMENT_SETUP.md** - Local development and installation guide
-- **DEPLOYMENT.md** — Infrastructure and deployment
-- **ARCHITECTURE.md** — Application architecture
-- **API.md** — Backend API reference
-- **PRODUCTION_CHECKLIST.md** — Production verification
+- **ARCHITECTURE.md**: system design
+- **API.md**: endpoints
+- **SECURITY.md**: security and data privacy
+- **DEPLOYMENT.md**: hosting and releases

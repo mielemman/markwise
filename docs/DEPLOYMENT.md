@@ -1,420 +1,166 @@
 # Deployment Guide
 
-This document describes the production deployment architecture, infrastructure components, environment configuration, and operational considerations required to deploy and maintain Markwise.
-
-The deployment strategy separates the frontend, backend, database, cloud storage, and email services into independently managed cloud platforms while using GitHub as the central source of truth for automated deployments.
+This document describes how Markwise is hosted, how it is configured in production, and how to release a new version or roll one back.
 
 ---
 
-# Deployment Architecture
+# Deployment Environment
+
+| Part          | Platform        | Notes                                                    |
+| ------------- | --------------- | -------------------------------------------------------- |
+| Frontend      | Vercel          | Static build of the React app, served over HTTPS         |
+| Backend       | Render          | Python web service running Uvicorn, served over HTTPS    |
+| Database      | Neon PostgreSQL | Managed Postgres                                         |
+| Image storage | Cloudinary      | Graded sheet images                                      |
+
+Current addresses (to be updated after rehosting under the Markwise name):
+
+| Service          | URL                                          |
+| ---------------- | -------------------------------------------- |
+| Frontend         | https://markwise.vercel.app              |
+| Backend API      | https://markwise-api.onrender.com         |
+| API docs         | https://markwise-api.onrender.com/docs    |
+
+For local or demo use without hosting, follow **DEVELOPMENT_SETUP.md**.
+
+---
+
+# Deployment Diagram
 
 ```mermaid
-flowchart TD
+flowchart LR
+    subgraph Users["Users (public internet)"]
+        Browser["Browser / phone"]
+    end
 
-    Dev["Developer"]
+    subgraph VercelNet["Vercel"]
+        Static["React build<br/>(HTML, JS, CSS)"]
+    end
 
-    GitHub["GitHub Repository"]
+    subgraph RenderNet["Render"]
+        Proxy["Render proxy<br/>(TLS termination)"]
+        App["Uvicorn + FastAPI<br/>Markwise API"]
+    end
 
-    Vercel["Vercel<br/>Frontend Hosting"]
+    subgraph Data["Managed data services"]
+        Neon[("Neon PostgreSQL")]
+        Cloud["Cloudinary<br/>markwise/scans"]
+    end
 
-    Render["Render<br/>Backend Hosting"]
-
-    Neon["Neon PostgreSQL"]
-
-    Cloudinary["Cloudinary"]
-
-    Gmail["Gmail SMTP"]
-
-    User["Faculty Users"]
-
-    Dev --> GitHub
-
-    GitHub --> Vercel
-    GitHub --> Render
-
-    User --> Vercel
-
-    Vercel -->|"HTTPS REST API"| Render
-
-    Render --> Neon
-    Render --> Cloudinary
-    Render --> Gmail
+    Browser -->|"HTTPS"| Static
+    Browser -->|"HTTPS REST + JWT,<br/>refresh cookie"| Proxy --> App
+    App -->|"TLS, DATABASE_URL"| Neon
+    App -->|"HTTPS API, CLOUDINARY_URL"| Cloud
 ```
 
-The application follows a cloud-native deployment model where each major service is hosted independently. Source code changes are managed through GitHub, while production deployments are automatically triggered by commits to the configured production branch.
+Only the frontend and the API are reachable by users. The database and Cloudinary credentials exist only in the backend's environment.
 
 ---
 
-# Infrastructure Components
+# Backend on Render
 
-| Component      | Platform        | Responsibility                                  |
-| -------------- | --------------- | ----------------------------------------------- |
-| Frontend       | Vercel          | Hosts the React single-page application         |
-| Backend        | Render          | Hosts the FastAPI REST API                      |
-| Database       | Neon PostgreSQL | Stores application and assessment data          |
-| Image Storage  | Cloudinary      | Stores uploaded examination scans               |
-| Email Service  | Gmail SMTP      | Sends verification and password recovery emails |
-| Source Control | GitHub          | Version control and automatic deployments       |
+Recommended service settings:
 
----
+| Setting            | Value                                                                   |
+| ------------------ | ----------------------------------------------------------------------- |
+| Root directory     | `backend`                                                               |
+| Runtime            | Python 3.13                                                             |
+| Build command      | `pip install -r requirements.txt`                                       |
+| Pre-deploy command | `alembic upgrade head`                                                  |
+| Start command      | `uvicorn app.main:app --host 0.0.0.0 --port $PORT`                      |
+| Health check path  | `/`                                                                     |
 
-# Deployment Workflow
+## Backend environment variables
 
-Production deployments follow the workflow below.
+Set these in the Render dashboard. Never commit real values.
 
-```text
-Developer
-
-      │
-
-      ▼
-
-GitHub Repository
-
-      │
-
-Automatic Deployment
-
-      │
-
- ┌───────────────┐
- │               │
- ▼               ▼
-
-Render        Vercel
-
-      │
-
-Production Environment
-```
-
-Any changes pushed to the configured production branch automatically trigger new deployments for both the frontend and backend services.
+| Variable                   | Required | Production value                                  |
+| -------------------------- | :------: | ------------------------------------------------- |
+| APP_ENV                    |   Yes    | `production`                                      |
+| SECRET_KEY                 |   Yes    | Random, at least 32 characters                    |
+| DATABASE_URL               |   Yes    | Neon connection string                            |
+| CLOUDINARY_URL             |   Yes    | Cloudinary API environment variable               |
+| BACKEND_CORS_ORIGINS       |   Yes    | The frontend URL(s), comma-separated              |
+| COOKIE_SECURE              |   Yes    | `true`                                            |
+| COOKIE_SAMESITE            |   Yes    | `none` (frontend and API are on different domains)|
+| TRUST_PROXY_HEADERS        |   Yes    | `true` (so rate limits apply per user, not per proxy) |
+| STORAGE_SCAN_IMAGE_LIMIT   |    No    | `250`                                             |
+| STORAGE_GRADE_RECORD_LIMIT |    No    | `1000`                                            |
+| MAX_UPLOAD_BYTES           |    No    | `10485760`                                        |
 
 ---
 
-# Backend Deployment
+# Frontend on Vercel
 
-The backend application is deployed as a FastAPI web service on Render.
+| Setting          | Value            |
+| ---------------- | ---------------- |
+| Root directory   | `frontend`       |
+| Build command    | `npm run build`  |
+| Output directory | `dist`           |
 
-## Responsibilities
+| Variable     | Value                          |
+| ------------ | ------------------------------ |
+| VITE_API_URL | `https://<backend-host>/api`   |
 
-The backend is responsible for:
-
-- Authentication and authorization
-- Business logic
-- Database operations
-- OMR processing
-- Cloudinary integration
-- Email services
-- Storage quota enforcement
-- REST API endpoints
-
-## Deployment Requirements
-
-The backend requires:
-
-- Python runtime
-- Dependencies from `requirements.txt`
-- Production environment variables
-- Access to the production PostgreSQL database
-- Cloudinary credentials
-- SMTP credentials
-
-## Database Migration
-
-Whenever database schema changes are introduced through Alembic migrations, the production database must be updated.
-
-```bash
-alembic upgrade head
-```
-
-This command applies all pending migrations to the production database.
+`VITE_API_URL` is baked in at build time; redeploy the frontend after changing it.
 
 ---
 
-# Frontend Deployment
+# First-Time Setup
 
-The frontend application is deployed on Vercel as a React single-page application.
-
-## Responsibilities
-
-The frontend is responsible for:
-
-- User interface
-- Authentication flow
-- Assessment management
-- Template Builder
-- Scanner interface
-- Gradebook
-- Communication with the backend API
-
-## Deployment Requirements
-
-The frontend requires:
-
-- Node.js
-- Project dependencies
-- Production environment variables
-
-The frontend communicates exclusively with the deployed backend through HTTPS REST API requests.
+1. Create the Neon project and copy its connection string.
+2. Create the Cloudinary account and copy its API environment variable.
+3. Create the Render service with the settings and variables above; the pre-deploy step creates the schema.
+4. Create the Vercel project with `VITE_API_URL` pointing to the Render service, then add the Vercel URL to `BACKEND_CORS_ORIGINS`.
+5. Register the first account in the app, then promote it from a Render shell:
+   ```bash
+   python -m app.cli make-admin you@school.edu.ph
+   ```
 
 ---
 
-# Environment Configuration
-
-Markwise relies entirely on environment variables for production configuration. Secrets and credentials should never be committed to source control.
-
-## Backend Environment Variables
-
-| Variable                   | Purpose                        |
-| -------------------------- | ------------------------------ |
-| DATABASE_URL               | PostgreSQL database connection |
-| SECRET_KEY                 | JWT signing key                |
-| CLOUDINARY_URL             | Cloudinary authentication      |
-| SMTP_HOST                  | SMTP server                    |
-| SMTP_PORT                  | SMTP server port               |
-| SMTP_USER                  | Email account                  |
-| SMTP_PASSWORD              | Email account password         |
-| FRONTEND_URL               | Production frontend URL        |
-| BACKEND_CORS_ORIGINS       | Allowed frontend origins       |
-| STORAGE_SCAN_IMAGE_LIMIT   | Maximum stored scan images     |
-| STORAGE_GRADE_RECORD_LIMIT | Maximum stored grade records   |
-| COOKIE_SECURE              | Enables HTTPS-only cookies     |
-| COOKIE_SAMESITE            | Cookie cross-site policy       |
-
-## Frontend Environment Variables
-
-| Variable     | Purpose              |
-| ------------ | -------------------- |
-| VITE_API_URL | Backend API base URL |
-
-Example:
-
-```env
-VITE_API_URL=https://your-backend-url/api
-```
-
----
-
-# External Services
-
-## Neon PostgreSQL
-
-Neon stores all persistent application data including:
-
-- Users
-- Classrooms
-- Student rosters
-- Templates
-- Assessment records
-- Scan results
-
----
-
-## Cloudinary
-
-Cloudinary stores uploaded examination scan images.
-
-Only the image URL and Cloudinary public identifier are stored within the database.
-
-This architecture minimizes storage usage while allowing images to be deleted directly through the Cloudinary API when no longer required.
-
----
-
-## Gmail SMTP
-
-SMTP is used for:
-
-- Email verification
-- Password recovery
-
-The backend communicates directly with the configured SMTP server to deliver account-related emails.
-
----
-
-# Production Configuration
-
-## Authentication
-
-Markwise uses:
-
-- JWT Access Tokens
-- HttpOnly Refresh Cookies
-
-This approach reduces client-side exposure of authentication credentials while allowing persistent login sessions.
-
----
-
-## Cookie Configuration
-
-Production deployments should use:
-
-```env
-COOKIE_SECURE=true
-COOKIE_SAMESITE=none
-```
-
-Development environments typically use:
-
-```env
-COOKIE_SECURE=false
-COOKIE_SAMESITE=lax
-```
-
-These settings ensure refresh cookies function correctly across HTTPS deployments while maintaining compatibility during local development.
-
----
-
-## Cross-Origin Resource Sharing (CORS)
-
-Only trusted frontend origins should be included in:
-
-```text
-BACKEND_CORS_ORIGINS
-```
-
-Production deployments should include the deployed frontend URL, while local development environments may additionally include localhost origins.
-
----
-
-## Storage Quotas
-
-Storage limits are configurable through environment variables.
-
-Current configurable limits include:
-
-- Uploaded scan images
-- Stored grade records
-
-These limits help prevent excessive storage consumption and encourage efficient resource usage.
-
----
-
-# Deployment Verification
-
-After deployment, verify the following functionality before considering the release production-ready.
-
-## Authentication
-
-- Register account
-- Verify email
-- Login
-- Refresh session
-- Logout
-- Forgot password
-- Change password
-
----
-
-## Classroom
-
-- Create classroom
-- Update classroom
-- Delete classroom
-
----
-
-## Student Management
-
-- Import CSV
-- Add students
-- Delete students
-
----
-
-## Assessment
-
-- Create template
-- Save template
-- Reopen template
-
----
-
-## Scanner
-
-- Upload examination image
-- Process grading
-- Upload image to Cloudinary
-- Save assessment result
-
----
-
-## Gradebook
-
-- Export PDF
-- Export CSV
-- Generate analytics
+# Release Procedure
+
+1. On the `markwise` branch, run `pytest`, `npm run lint` and `npm run build`; all must pass.
+2. If the release adds a migration, back up the database first:
+   `pg_dump "$DATABASE_URL" --format=custom --file=markwise-YYYYMMDD.dump`.
+3. Update **CHANGELOG.md** and tag the release, e.g. `git tag v1.1.0`.
+4. Merge into the production branch (`master`) and push. Render and Vercel deploy automatically; Render runs `alembic upgrade head` before starting the new version.
+5. Run the verification checks below.
+
+# Installation Verification
+
+- `GET https://<backend-host>/` returns `{"status": "online"}` and `/docs` loads.
+- The frontend loads and you can register, sign in, refresh the page and stay signed in.
+- Creating a class works (database connected).
+- Grading a photographed sheet works and the image appears in the gradebook (Cloudinary connected).
+- The Administration page loads for the admin account.
+
+The full release checklist is in **PRODUCTION_CHECKLIST.md**.
+
+# Rollback Procedure
+
+1. **Application only (no schema change):** in Render and Vercel, redeploy the previous successful deploy from the dashboard (or revert the merge commit and push).
+2. **Release included a migration:** first roll the schema back from a Render shell with `alembic downgrade -1` (once per migration added), then redeploy the previous version.
+3. **Data was damaged:** restore the Neon branch to a time before the release with instant restore (6-hour window on the Free plan), or restore the pre-release `pg_dump` (see **DATABASE.md**).
+4. Re-run the verification checks.
 
 ---
 
 # Common Deployment Issues
 
-## Refresh session immediately logs out
-
-**Cause**
-
-Cross-site cookies were configured using development settings.
-
-**Resolution**
-
-Use:
-
-```env
-COOKIE_SECURE=true
-COOKIE_SAMESITE=none
-```
-
-for production deployments.
-
----
-
-## Frontend deployment fails during build
-
-**Cause**
-
-Missing frontend dependency.
-
-**Resolution**
-
-Install the missing package, update `package-lock.json`, commit the changes, and redeploy.
-
----
-
-## Cloudinary uploads fail
-
-**Cause**
-
-Missing or invalid Cloudinary credentials.
-
-**Resolution**
-
-Verify that `CLOUDINARY_URL` is correctly configured in the backend environment.
-
----
-
-## Database migration errors
-
-**Cause**
-
-Production schema is not synchronized with the latest Alembic migration.
-
-**Resolution**
-
-Run:
-
-```bash
-alembic upgrade head
-```
-
-before starting the application.
+| Problem                                   | Cause                                        | Resolution                                                         |
+| ----------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------ |
+| Backend won't start: SECRET_KEY error     | Weak or missing key with `APP_ENV=production`| Set a random key of 32+ characters                                 |
+| Signed out on every refresh               | Development cookie settings                  | `COOKIE_SECURE=true`, `COOKIE_SAMESITE=none`                       |
+| CORS errors in the browser                | Frontend URL missing                         | Add it to `BACKEND_CORS_ORIGINS`                                   |
+| Everyone hits "too many requests" at once | Rate limit keyed on the proxy address        | `TRUST_PROXY_HEADERS=true`                                         |
+| 500 errors after a deploy                 | Migration not applied                        | Run `alembic upgrade head`                                         |
+| Image uploads fail (502)                  | Cloudinary credentials or outage             | Check `CLOUDINARY_URL` and Cloudinary status                       |
+| First request is slow                     | Free-tier services sleep when idle           | Expected; the first request wakes them                             |
 
 ---
 
 # Related Documentation
 
-- **README.md** — Project overview
-- **DEVELOPMENT_SETUP.md** - Local development and installation guide
-- **ARCHITECTURE.md** — System architecture
-- **DATABASE.md** — Database design
-- **API.md** — Backend API reference
-- **PRODUCTION_CHECKLIST.md** — Production verification checklist
+- **DEVELOPMENT_SETUP.md**, **PRODUCTION_CHECKLIST.md**, **DATABASE.md**, **SECURITY.md**

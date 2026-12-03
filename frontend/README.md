@@ -1,16 +1,39 @@
-# React + Vite
+# Markwise Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React single-page application for Markwise, built with Vite, Tailwind CSS v4, Zustand and React Router.
 
-Currently, two official plugins are available:
+## Scripts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Command           | Does                                   |
+| ----------------- | -------------------------------------- |
+| `npm install`     | Install dependencies                   |
+| `npm run dev`     | Start the dev server on port 5173      |
+| `npm run lint`    | Run ESLint                             |
+| `npm run build`   | Production build into `dist/`          |
+| `npm run preview` | Serve the production build locally     |
 
-## React Compiler
+## Configuration
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Create `frontend/.env`:
 
-## Expanding the ESLint configuration
+```env
+VITE_API_URL=http://localhost:8000/api
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The value is read at build time; rebuild after changing it.
+
+## Structure
+
+| Folder             | Contents                                                                 |
+| ------------------ | ------------------------------------------------------------------------ |
+| `src/api/`         | Axios client (token, refresh on 401, error toasts) and API services      |
+| `src/pages/`       | Dashboard, Login, Settings, Help, Admin                                  |
+| `src/features/`    | classroom, template-builder, scanner, gradebook, assessment              |
+| `src/components/`  | Shared UI (`common/`), app shell (`layout/`), auth forms                 |
+| `src/store/`       | Zustand stores for auth and app state                                    |
+| `src/utils/`       | PDF and CSV export, helpers                                              |
+| `src/styles/`      | Design tokens (`variables.css`), mapped to Tailwind in `src/index.css`   |
+
+The template builder files listed in the repository's CLAUDE.md define where bubbles print; change them only with care (see "OMR coordinate contract").
+
+See **../docs/DEVELOPMENT_SETUP.md** and **../docs/ARCHITECTURE.md** for more.

@@ -1,261 +1,133 @@
 # Production Checklist
 
-This document records the production readiness of Markwise at the time of release. It serves as both a deployment verification checklist and a record of known improvements for future development.
-
-The goal of this document is to ensure that every production release maintains a consistent level of quality, security, and functionality.
+Use this checklist for every production release. Tick each box on the deployed system before announcing the release.
 
 ---
 
 # Release Information
 
-| Item              | Status           |
-| ----------------- | ---------------- |
-| Project           | Markwise         |
-| Version           | v2.0             |
-| Deployment Status | Production Ready |
-| Frontend          | Vercel           |
-| Backend           | Render           |
-| Database          | Neon PostgreSQL  |
+| Item           | Value                                        |
+| -------------- | -------------------------------------------- |
+| Project        | Markwise                                     |
+| Version        | 1.1.0                                        |
+| Branch         | `markwise` (merged into `master` to deploy)  |
+| Frontend       | Vercel                                       |
+| Backend        | Render                                       |
+| Database       | Neon PostgreSQL                              |
+| Image storage  | Cloudinary                                   |
 
 ---
 
-# Production Verification
+# Before Deploying
 
-## Infrastructure
+- [ ] `pytest -v` passes (TC-001 to TC-040 and the regression suites)
+- [ ] `npm run lint` shows no errors
+- [ ] `npm run build` succeeds
+- [ ] CHANGELOG.md updated and release tagged
+- [ ] Database backed up with `pg_dump` (required when the release has a migration)
+- [ ] A template sheet printed before the release still grades correctly in a local run
 
-| Item                             | Status |
-| -------------------------------- | :----: |
-| GitHub Repository Configured     |   ✅   |
-| Automatic Deployment Enabled     |   ✅   |
-| Backend Deployed                 |   ✅   |
-| Frontend Deployed                |   ✅   |
-| PostgreSQL Connected             |   ✅   |
-| Cloudinary Connected             |   ✅   |
-| SMTP Configured                  |   ✅   |
-| Environment Variables Configured |   ✅   |
-| HTTPS Enabled                    |   ✅   |
+# Infrastructure
 
----
-
-## Authentication
-
-| Feature            | Status |
-| ------------------ | :----: |
-| User Registration  |   ✅   |
-| Email Verification |   ✅   |
-| Login              |   ✅   |
-| JWT Authentication |   ✅   |
-| Refresh Tokens     |   ✅   |
-| Logout             |   ✅   |
-| Forgot Password    |   ✅   |
-| Password Reset     |   ✅   |
-| Change Password    |   ✅   |
-| Protected Routes   |   ✅   |
+- [ ] `APP_ENV=production` and a strong `SECRET_KEY` set (the backend refuses to start otherwise)
+- [ ] `DATABASE_URL`, `CLOUDINARY_URL`, `BACKEND_CORS_ORIGINS` set
+- [ ] `COOKIE_SECURE=true`, `COOKIE_SAMESITE=none`, `TRUST_PROXY_HEADERS=true`
+- [ ] Old SMTP variables removed
+- [ ] `alembic upgrade head` ran (Render pre-deploy step)
+- [ ] `VITE_API_URL` points to the production API
+- [ ] HTTPS works on both domains
+- [ ] At least one administrator account exists
 
 ---
 
-## Classroom Management
+# Functional Verification
 
-| Feature             | Status |
-| ------------------- | :----: |
-| Create Classroom    |   ✅   |
-| Edit Classroom      |   ✅   |
-| Delete Classroom    |   ✅   |
-| Classroom Dashboard |   ✅   |
-| Semester Gradebook  |   ✅   |
+## Authentication (F-01)
 
----
+- [ ] Register with a university email
+- [ ] Sign in; refresh the page and stay signed in
+- [ ] Change password; another signed-in browser is signed out
+- [ ] Sign out
 
-## Student Management
+## Administration (F-02)
 
-| Feature         | Status |
-| --------------- | :----: |
-| Add Student     |   ✅   |
-| Update Student  |   ✅   |
-| Delete Student  |   ✅   |
-| Bulk CSV Import |   ✅   |
-| Clear Roster    |   ✅   |
+- [ ] Administration page lists accounts and counts
+- [ ] Deactivate a test account (it can't sign in); reactivate it
+- [ ] Professors don't see the Administration link
 
----
+## Classes and Roster (F-03, F-04)
 
-## Assessment Management
+- [ ] Create, rename and delete a class; a duplicate name is refused
+- [ ] Import a CSV roster; duplicates are skipped and reported
+- [ ] Add, edit and delete a student
 
-| Feature               | Status |
-| --------------------- | :----: |
-| Template Builder      |   ✅   |
-| Save Template         |   ✅   |
-| Edit Template         |   ✅   |
-| Archive Template      |   ✅   |
-| Answer Key Management |   ✅   |
-| Automatic Regrading   |   ✅   |
+## Templates (F-05)
 
----
+- [ ] Build, save and print a template
+- [ ] Save an answer key; changing it later offers to regrade
 
-## Scanner
+## Scanning and Grading (F-06)
 
-| Feature                  | Status |
-| ------------------------ | :----: |
-| Upload Examination Image |   ✅   |
-| Automatic Grading        |   ✅   |
-| Student Matching         |   ✅   |
-| Manual Review            |   ✅   |
-| Item Analysis            |   ✅   |
-| Assessment Summary       |   ✅   |
-| Cloudinary Upload        |   ✅   |
-| Delete Uploaded Images   |   ✅   |
+- [ ] Photograph and upload sheets from a phone; scores are correct
+- [ ] A photo with a corner cut off is refused with a retake message
+- [ ] An unknown student ID is flagged for review
 
----
+## Gradebook and Review (F-07)
 
-## Gradebook
+- [ ] Assessment gradebook shows only that assessment's papers
+- [ ] Assign a review paper to a student; override a score
+- [ ] Export CSV and PDF
 
-| Feature              | Status |
-| -------------------- | :----: |
-| Gradebook Generation |   ✅   |
-| Semester Gradebook   |   ✅   |
-| PDF Export           |   ✅   |
-| CSV Export           |   ✅   |
+## Analytics (F-08)
+
+- [ ] Overview, item analysis and semester gradebook load with correct figures
+
+## Storage and Privacy (F-09)
+
+- [ ] Storage usage shown in the sidebar; deleting a paper image lowers it
+- [ ] Delete a test account; its images disappear from Cloudinary
 
 ---
 
 # Security Verification
 
-| Item                       | Status |
-| -------------------------- | :----: |
-| Password Hashing           |   ✅   |
-| JWT Authentication         |   ✅   |
-| HttpOnly Refresh Cookies   |   ✅   |
-| CORS Configured            |   ✅   |
-| Environment Variables Used |   ✅   |
-| Rate Limiting              |   ✅   |
-| SQLAlchemy ORM Protection  |   ✅   |
-
----
-
-# Deployment Verification
-
-The following checks should be completed after every production deployment.
-
-- Verify backend health endpoint.
-- Verify frontend loads successfully.
-- Verify login functionality.
-- Verify registration flow.
-- Verify email delivery.
-- Verify Cloudinary uploads.
-- Verify assessment scanning.
-- Verify gradebook generation.
-- Verify PDF export.
-- Verify CSV export.
-- Verify database connectivity.
-- Verify storage quota calculations.
+| Control                                               | Verified |
+| ----------------------------------------------------- | :------: |
+| Argon2 password hashing                               |   [ ]    |
+| JWT access tokens + HttpOnly, Secure refresh cookie   |   [ ]    |
+| Logout and password change revoke sessions            |   [ ]    |
+| Deactivated accounts blocked                          |   [ ]    |
+| Admin endpoints return 403 for professors             |   [ ]    |
+| Other users' records return 404                       |   [ ]    |
+| Rate limiting on register, login, delete account      |   [ ]    |
+| Upload size limit and image-only uploads              |   [ ]    |
+| Security headers present on API responses             |   [ ]    |
+| CORS limited to the production frontend               |   [ ]    |
+| No secrets in the repository or logs                  |   [ ]    |
 
 ---
 
 # Known Limitations
 
-The following items are known limitations of the current production release. They do not prevent normal operation but have been identified as future improvements.
-
-## Frontend
-
-### Responsive Design
-
-**Priority:** Medium
-
-The application is currently optimized for desktop use.
-
-Some pages and workflows do not provide an optimal experience on smaller tablet and mobile displays.
-
-Potential improvements include:
-
-- Responsive sidebar behavior
-- Mobile navigation
-- Improved scanner layout
-- Responsive Template Builder workspace
-- Improved table layouts
-- Responsive dashboard cards
-
----
-
-### User Experience Enhancements
-
-**Priority:** Medium
-
-Potential future improvements include:
-
-- Skeleton loading states
-- Improved empty states
-- Additional success and error feedback
-- Keyboard shortcuts
-- Accessibility improvements
-- Additional confirmation dialogs where appropriate
-
----
-
-### Performance Optimizations
-
-**Priority:** Low
-
-Potential future improvements include:
-
-- Route-based code splitting
-- Image lazy loading
-- Additional component memoization
-- Bundle size optimization
-
----
-
-## Backend
-
-### Background Processing
-
-**Priority:** Low
-
-Long-running operations such as large batch processing could be moved into asynchronous background jobs to improve responsiveness.
-
----
-
-### Monitoring
-
-**Priority:** Low
-
-Future production deployments may benefit from:
-
-- Centralized logging
-- Error tracking
-- Performance monitoring
-- Usage analytics
-
----
+- **Password recovery:** no reset flow; a forgotten password can't be recovered in the app.
+- **Batch scanning:** papers are graded one request at a time from the browser; large batches take a while.
+- **Template builder on phones:** the builder asks for a larger screen; everything else works on phones.
+- **Rate limits** are stored in memory per backend instance.
+- **Archived assessments** keep their images until the class or account is deleted.
+- **Image backups:** Cloudinary images are not backed up (grades don't depend on them).
+- **Monitoring:** no centralized logging or error tracking yet.
 
 # Future Enhancements
 
-The following features are considered outside the scope of the current release but may be implemented in future versions.
-
-- Multi-role user accounts
-- Administrator dashboard
-- Archive management
-- Batch assessment comparison
-- Notification system
-- Additional analytics
-- Cloud object storage migration
-- Mobile-optimized interface
-
----
-
-# Overall Assessment
-
-The current release meets the project's functional and production requirements.
-
-Core academic workflows—including authentication, classroom management, template creation, automated grading, gradebook generation, cloud storage, and deployment infrastructure—have been implemented and verified.
-
-The remaining items are primarily usability and quality-of-life improvements rather than production blockers.
+- Admin-issued temporary passwords for account recovery
+- Background job queue for large scanning batches
+- Purging images of archived assessments
+- Multi-factor authentication
+- Shared rate-limit store (Redis) for multiple backend instances
+- Centralized logging and error tracking
 
 ---
 
 # Related Documentation
 
-- **README.md**
-- **DEVELOPMENT_SETUP.md**
-- **DEPLOYMENT.md**
-- **ARCHITECTURE.md**
-- **DATABASE.md**
-- **API.md**
+- **DEPLOYMENT.md**, **TESTING.md**, **SECURITY.md**

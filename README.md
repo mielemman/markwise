@@ -2,97 +2,59 @@
 
 **Smarter Assessment, Simpler Grading.**
 
-Markwise is a web-based assessment management system that streamlines the creation, scanning, grading, and management of multiple-choice examinations. The platform enables educators to manage classrooms, create reusable answer sheet templates, automatically grade scanned assessments using Optical Mark Recognition (OMR), and maintain digital grade records in a centralized system.
+Markwise is a web application for grading multiple-choice exams. Professors design and print reusable bubble answer sheets, photograph the filled-in sheets with a phone, and Markwise grades them automatically using optical mark recognition (OMR). It keeps class rosters, gradebooks and item analysis in one place.
 
 ---
 
 ## Live Deployment
 
-The latest production deployment of Markwise is available below.
-
-| Service                     | URL                                                                        |
-| --------------------------- | -------------------------------------------------------------------------- |
-| Frontend Application        | https://markwise.vercel.app (to be updated after rehosting)            |
-| Backend API                 | https://markwise-api.onrender.com (to be updated after rehosting)       |
-| API Documentation (Swagger) | https://markwise-api.onrender.com/docs (to be updated after rehosting)  |
-| API Documentation (ReDoc)   | https://markwise-api.onrender.com/redoc (to be updated after rehosting) |
+| Service           | URL                                                                         |
+| ----------------- | --------------------------------------------------------------------------- |
+| Frontend          | https://markwise.vercel.app (to be updated after rehosting)             |
+| Backend API       | https://markwise-api.onrender.com (to be updated after rehosting)        |
+| API docs (Swagger)| https://markwise-api.onrender.com/docs (to be updated after rehosting)   |
 
 ---
 
-## Project Objectives
+## Objectives
 
-Markwise was designed to modernize the workflow of paper-based multiple-choice examinations by providing a centralized platform that enables educators to:
-
-- Digitize classroom assessment management.
-- Reduce manual grading through automated OMR processing.
-- Organize assessment records in a centralized system.
-- Provide reusable answer sheet templates for future assessments.
-- Support secure and scalable deployment using modern cloud infrastructure.
+- Cut the time professors spend checking multiple-choice papers by hand.
+- Keep rosters, answer keys and grades organized per class in one system.
+- Give quick feedback on how a class did and which items were hardest.
+- Protect students' grades and personal data.
 
 ---
 
-## Key Features
+## Features
 
-### Authentication & Account Management
+| ID   | Feature                    | Highlights                                                                                       |
+| ---- | -------------------------- | ------------------------------------------------------------------------------------------------ |
+| F-01 | Authentication             | Registration with university or major email providers, JWT sign-in, persistent sessions, change password, sign-out that ends all sessions, rate limiting |
+| F-02 | User management            | Administrator role: list accounts, activate/deactivate, grant/remove admin                      |
+| F-03 | Classroom management       | Create, rename and delete classes; class dashboard                                               |
+| F-04 | Student roster             | Add/edit/delete students, CSV import with duplicate detection                                    |
+| F-05 | Templates and answer keys  | Drag-and-drop answer sheet builder, printable sheets, answer keys with regrading                 |
+| F-06 | Scanning and OMR grading   | Batch photo upload from phone or computer, sheet alignment, bubble reading, automatic scoring    |
+| F-07 | Gradebook and review       | Per-assessment gradebook, review queue for unidentified papers, score override, CSV/PDF export  |
+| F-08 | Analytics                  | Assessment overview, item analysis, semester gradebook                                           |
+| F-09 | Storage and privacy        | Storage quotas, delete paper images while keeping grades, delete account and all data            |
 
-- Account registration
-- Email verification
-- Secure JWT-based authentication
-- Persistent login using HttpOnly refresh cookies
-- Password reset via email
-- Password change functionality
-- Rate-limited authentication endpoints
-
-### Classroom Management
-
-- Classroom creation and management
-- Classroom and deletion
-- Storage usage monitoring
-- Assessment organization by classroom
-
-### Student Roster Management
-
-- Manual student registration
-- CSV roster import
-- Student record management
-- Duplicate record prevention
-
-### Assessment Management
-
-- Interactive answer sheet template builder
-- Configurable examination settings
-- Answer key management
-- Reusable assessment templates
-
-### Automated Grading
-
-- Examination image upload
-- Optical Mark Recognition (OMR)
-- Automatic score computation
-- Student answer matching
-- Missing student detection
-
-### Gradebook & Analytics
-
-- Assessment overview
-- Item analysis
-- Semester gradebook
-- PDF export
-- CSV export
+Works on phones as well as desktops (the template builder needs a larger screen).
 
 ---
 
 ## Technology Stack
 
-| Layer          | Technologies                              |
-| -------------- | ----------------------------------------- |
-| Frontend       | React, Vite, Tailwind CSS, Zustand, Axios |
-| Backend        | FastAPI, SQLAlchemy, Alembic              |
-| Database       | Neon PostgreSQL                           |
-| Image Storage  | Cloudinary                                |
-| Authentication | JWT, HttpOnly Refresh Cookies             |
-| Email Service  | Gmail SMTP                                |
-| Deployment     | Vercel, Render                            |
+| Layer          | Technologies                                                          |
+| -------------- | --------------------------------------------------------------------- |
+| Frontend       | React 19, Vite, Tailwind CSS v4, Zustand, React Router, Axios         |
+| Backend        | Python 3.13, FastAPI, Pydantic, SQLAlchemy, Alembic                   |
+| OMR            | OpenCV, NumPy                                                         |
+| Database       | PostgreSQL (Neon)                                                     |
+| Image storage  | Cloudinary                                                            |
+| Authentication | JWT access tokens, HttpOnly refresh cookies, Argon2 password hashing  |
+| Testing        | pytest, FastAPI TestClient, ESLint                                    |
+| Hosting        | Vercel (frontend), Render (backend)                                   |
 
 ---
 
@@ -100,28 +62,44 @@ Markwise was designed to modernize the workflow of paper-based multiple-choice e
 
 ```mermaid
 flowchart TD
-
-    User["Professor / Faculty Member"]
-
-    Frontend["React Frontend<br/>(Vercel)"]
-
-    Backend["FastAPI Backend<br/>(Render)"]
-
-    DB["Neon PostgreSQL"]
-
+    User["Professor / Administrator"]
+    Frontend["React frontend<br/>(Vercel)"]
+    Backend["FastAPI backend + OMR<br/>(Render)"]
+    DB[("Neon PostgreSQL")]
     Cloud["Cloudinary"]
-
-    Email["Gmail SMTP"]
 
     User --> Frontend
     Frontend -->|"HTTPS REST API"| Backend
-
     Backend --> DB
     Backend --> Cloud
-    Backend --> Email
 ```
 
-The frontend provides the user interface and communicates exclusively with the backend through authenticated REST API requests. The backend manages authentication, business logic, database operations, image processing, and third-party service integrations. Persistent application data is stored in PostgreSQL, uploaded scan images are managed through Cloudinary, and Gmail SMTP is used for account verification and password recovery.
+The frontend talks only to the backend's REST API. The backend handles authentication, grading and every database and storage operation. Records live in PostgreSQL; graded sheet images live in Cloudinary.
+
+---
+
+## Quick Start
+
+```bash
+# Backend
+cd backend
+python -m venv .venv
+.venv\Scripts\activate                      # Windows; source .venv/bin/activate elsewhere
+pip install -r requirements.txt -r requirements-dev.txt
+copy .env.example .env                      # then fill in SECRET_KEY and CLOUDINARY_URL
+alembic upgrade head
+uvicorn app.main:app --reload
+
+# Frontend (second terminal)
+cd frontend
+npm install
+echo VITE_API_URL=http://localhost:8000/api > .env
+npm run dev
+```
+
+Open <http://localhost:5173>, register, then make yourself an administrator with `python -m app.cli make-admin you@school.edu.ph`. Full instructions: **docs/DEVELOPMENT_SETUP.md**.
+
+Run the tests with `pytest -v` in `backend/` and `npm run lint` in `frontend/`.
 
 ---
 
@@ -129,58 +107,31 @@ The frontend provides the user interface and communicates exclusively with the b
 
 ```text
 Markwise/
-│
-├── backend/                  FastAPI backend application
-├── frontend/                 React frontend application
-├── docs/                     Technical documentation
-│   ├── README.md
-│   ├── DEVELOPMENT_SETUP.md
-│   ├── DEPLOYMENT.md
-│   ├── ARCHITECTURE.md
-│   ├── DATABASE.md
-│   ├── API.md
-│   └── PRODUCTION_CHECKLIST.md
-│
-├── README.md
-└── .gitignore
+├── backend/        FastAPI app, OMR services, Alembic migrations, tests
+├── frontend/       React app
+├── docs/           Technical documentation
+├── CHANGELOG.md    Release history
+└── README.md
 ```
-
-Additional technical documentation is available in the **docs** directory.
-
----
-
-## Local Development
-
-### Prerequisites
-
-- Node.js
-- Python 3.13 or later
-- PostgreSQL (or Neon PostgreSQL)
-- Cloudinary account
-- Gmail SMTP account
-
-Clone the repository, configure the required environment variables, install the project dependencies, and start both the backend and frontend development servers.
-
-Complete deployment and environment setup instructions are available in **docs/DEPLOYMENT.md**.
 
 ---
 
 ## Documentation
 
-The repository includes dedicated technical documentation covering deployment, architecture, database design, backend APIs, and production verification.
-
-| Document                         | Description                                  |
-| -------------------------------- | -------------------------------------------- |
-| **docs/README.md**               | Documentation index                          |
-| **docs/DEVELOPMENT_SETUP.md**    | Local development and installation guide     |
-| **docs/DEPLOYMENT.md**           | Deployment and infrastructure guide          |
-| **docs/ARCHITECTURE.md**         | System architecture and design               |
-| **docs/DATABASE.md**             | Database schema and relationships            |
-| **docs/API.md**                  | Backend API reference                        |
-| **docs/PRODUCTION_CHECKLIST.md** | Production deployment verification checklist |
+| Document                         | Description                                       |
+| -------------------------------- | ------------------------------------------------- |
+| **docs/README.md**               | Documentation index and feature IDs               |
+| **docs/DEVELOPMENT_SETUP.md**    | Local installation and configuration              |
+| **docs/ARCHITECTURE.md**         | Architecture, reused and custom-built components   |
+| **docs/DATABASE.md**             | Data model, integrity, backup and recovery        |
+| **docs/API.md**                  | REST API reference                                |
+| **docs/SECURITY.md**             | Security controls and Data Privacy Act compliance |
+| **docs/TESTING.md**              | Test strategy and test cases                      |
+| **docs/DEPLOYMENT.md**           | Hosting, release and rollback                     |
+| **docs/PRODUCTION_CHECKLIST.md** | Release verification checklist                    |
 
 ---
 
 ## License
 
-This repository was developed for educational and institutional use. Licensing, distribution, and continued maintenance should follow the policies established by the project owner or deploying institution.
+Developed for educational and institutional use. Licensing, distribution and maintenance follow the policies of the project owner or deploying institution. Third-party libraries keep their own licenses (see docs/ARCHITECTURE.md).
