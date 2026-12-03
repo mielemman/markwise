@@ -88,7 +88,8 @@ export default function RosterManager({ classroomId, onRosterChange }) {
       setFormData({ student_name: "", student_id: "" });
       await syncRoster();
       toast.success("Student added successfully!"); // Optional: Success feedback
-    } catch (error) {
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
     } finally {
       setIsAdding(false);
     }
@@ -216,7 +217,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
       await api.delete(`/roster/student/${studentId}`);
       await syncRoster();
       toast.success("Student removed.");
-    } catch (error) {
+    } catch {
       // Handle error
     }
   }
@@ -255,7 +256,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
       setEditingId(null);
       await syncRoster();
       toast.success("Student updated.");
-    } catch (error) {
+    } catch {
       // Handle error
     }
   }

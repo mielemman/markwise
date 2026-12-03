@@ -24,7 +24,7 @@ const useAppStore = create((set, get) => ({
     try {
       const data = await classroomApi.getAll();
       set({ classrooms: data, hasFetchedClassrooms: true });
-    } catch (error) {
+    } catch {
       // Errors handled silently; Toast UI interceptor takes care of the user
     }
   },
@@ -55,23 +55,19 @@ const useAppStore = create((set, get) => ({
       classroom_id: classroomId,
     };
 
-    try {
-      let template;
-      if (selectedTemplateId) {
-        const response = await api.put(
-          `/templates/${selectedTemplateId}`,
-          payload,
-        );
-        template = response.data;
-      } else {
-        const response = await api.post("/templates/", payload);
-        template = response.data;
-      }
-      set({ selectedTemplateId: template.id });
-      return template;
-    } catch (error) {
-      throw error;
+    let template;
+    if (selectedTemplateId) {
+      const response = await api.put(
+        `/templates/${selectedTemplateId}`,
+        payload,
+      );
+      template = response.data;
+    } else {
+      const response = await api.post("/templates/", payload);
+      template = response.data;
     }
+    set({ selectedTemplateId: template.id });
+    return template;
   },
 
   setSelectedTemplateId: (id) => set({ selectedTemplateId: id }),

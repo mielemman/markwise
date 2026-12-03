@@ -182,7 +182,7 @@ export default function ScannerView({
         message: response.message,
       });
       toast.success("Papers regraded.");
-    } catch (err) {
+    } catch {
       // Handled by global interceptor
     }
   };
@@ -191,7 +191,7 @@ export default function ScannerView({
     try {
       const { data } = await api.get(`/scans/template/${templateId}/overview`);
       setOverview(data);
-    } catch (err) {
+    } catch {
       // Handled by global interceptor
     }
   };

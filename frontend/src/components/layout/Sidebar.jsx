@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { NavLink, Link, useLocation } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import {
   Trash2,
   LayoutDashboard,
@@ -26,7 +26,6 @@ export default function Sidebar({
   refreshTrigger,
 }) {
   const isAdmin = useAuthStore((s) => s.user?.role === "admin");
-  const location = useLocation();
   // The mobile drawer always shows labels; collapsing is desktop-only.
   const sidebarOpen = !isDesktop || desktopExpanded;
   const activeClassrooms = classrooms.filter((c) => c.status !== "Archived");

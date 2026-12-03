@@ -31,7 +31,9 @@ export default function ItemAnalysis({ templateId }) {
     try {
       const data = await scannerApi.getItemAnalysis(templateId);
       setAnalysis(data);
-    } catch (err) {}
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
+    }
   }
 
   useEffect(() => {

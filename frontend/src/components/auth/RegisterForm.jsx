@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import toast from "react-hot-toast";
 import { Eye, EyeOff, Check, X } from "lucide-react";
 import { register } from "../../api/services/authApi";

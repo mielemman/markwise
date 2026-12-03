@@ -19,7 +19,9 @@ export default function Overview({ templateId }) {
     try {
       const data = await scannerApi.getOverview(templateId);
       setOverview(data);
-    } catch (err) {}
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
+    }
   }
 
   useEffect(() => {

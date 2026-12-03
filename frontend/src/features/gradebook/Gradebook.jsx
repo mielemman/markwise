@@ -55,26 +55,16 @@ export default function Gradebook({ classroomId, templateId, onQuotaChange }) {
   const [newScore, setNewScore] = useState("");
   const [isUpdating, setIsUpdating] = useState(false);
 
-  const [isBulkDeleteModalOpen, setIsBulkDeleteModalOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-
-  const [summary, setSummary] = useState({
-    total_students: 0,
-    scanned_students: 0,
-    missing_students: 0,
-    highest_score: 0,
-    lowest_score: 0,
-    average_score: 0,
-  });
 
   async function fetchScans() {
     if (!templateId) return;
     setLoading(true);
     try {
       const data = await gradebookApi.getForTemplate(templateId);
-      setSummary(data.summary);
       setScans(data.records);
-    } catch (error) {
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
     } finally {
       setLoading(false);
     }
@@ -99,7 +89,7 @@ export default function Gradebook({ classroomId, templateId, onQuotaChange }) {
       setScans((prev) => prev.filter((s) => s.scan_id !== scanId));
       await api.delete(`/scans/${scanId}`);
       if (onQuotaChange) onQuotaChange();
-    } catch (error) {
+    } catch {
       fetchScans();
     }
   };
@@ -120,7 +110,7 @@ export default function Gradebook({ classroomId, templateId, onQuotaChange }) {
       );
       await api.delete(`/scans/${scanId}/image`);
       if (onQuotaChange) onQuotaChange();
-    } catch (error) {
+    } catch {
       fetchScans();
     }
   };
@@ -144,9 +134,9 @@ export default function Gradebook({ classroomId, templateId, onQuotaChange }) {
       );
 
       setScans((prev) => prev.map((s) => ({ ...s, original_image_url: null })));
-      setIsBulkDeleteModalOpen(false);
       if (onQuotaChange) onQuotaChange();
-    } catch (error) {
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
     } finally {
       setIsDeleting(false);
     }
@@ -169,9 +159,9 @@ export default function Gradebook({ classroomId, templateId, onQuotaChange }) {
       );
 
       await fetchScans();
-      setIsBulkDeleteModalOpen(false);
       if (onQuotaChange) onQuotaChange();
-    } catch (error) {
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
     } finally {
       setIsDeleting(false);
     }
@@ -190,7 +180,9 @@ export default function Gradebook({ classroomId, templateId, onQuotaChange }) {
           `/scans/${scan.scan_id}/assignable-students`,
         );
         setAssignableStudents(students);
-      } catch (err) {}
+      } catch {
+        // Error toast handled globally by the Axios interceptor.
+      }
     }
   };
 
@@ -203,7 +195,8 @@ export default function Gradebook({ classroomId, templateId, onQuotaChange }) {
       });
       await fetchScans(); // Refresh table
       setSelectedScan(null); // Close modal on success
-    } catch (error) {
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
     } finally {
       setIsUpdating(false);
     }
@@ -226,7 +219,8 @@ export default function Gradebook({ classroomId, templateId, onQuotaChange }) {
       );
       setSelectedScan((prev) => ({ ...prev, score: Number(newScore) }));
       toast.success("Score updated.");
-    } catch (error) {
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
     } finally {
       setIsUpdating(false);
     }

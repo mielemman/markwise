@@ -116,7 +116,9 @@ function AuthenticatedApp() {
       if (activeClassroomId === classroomId) {
         navigate("/");
       }
-    } catch (err) {}
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
+    }
   };
 
   const refreshClassroom = async (id = activeClassroomId) => {

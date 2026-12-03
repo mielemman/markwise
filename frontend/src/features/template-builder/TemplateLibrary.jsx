@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import toast from "react-hot-toast";
 import useAppStore from "../../store/useAppStore";
 import { generatePDF } from "../../utils/pdfGenerator";
 import { templateApi } from "../../api/services/templateApi";
@@ -47,7 +46,8 @@ export default function TemplateLibrary({
                 HIDDEN_CANVAS_ID,
                 printingTemplate.layout?.type || "A4",
               );
-            } catch (err) {
+            } catch {
+              // Error toast handled globally by the Axios interceptor.
             } finally {
               setPrintingTemplate(null);
             }
@@ -80,7 +80,8 @@ export default function TemplateLibrary({
         setSelectedTemplateId(null);
       }
       await refreshClassroom();
-    } catch (error) {
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
     } finally {
       setIsDeleting(null);
     }

@@ -25,7 +25,9 @@ export default function SemesterGradebook({ classroomId }) {
     try {
       const data = await gradebookApi.getSemester(classroomId);
       setGradebook(data);
-    } catch (err) {}
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
+    }
   }
 
   useEffect(() => {

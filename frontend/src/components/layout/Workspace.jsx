@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import toast from "react-hot-toast";
 import {
   Routes,
   Route,
@@ -22,7 +21,6 @@ import { getStorageUsage } from "../../api/services/storageApi";
 import {
   AlertTriangle,
   ArrowLeft,
-  CheckCircle,
   XCircle,
 } from "lucide-react";
 import PrimaryButton from "../../components/common/PrimaryButton";
@@ -33,6 +31,26 @@ import Input from "../../components/common/Input";
 import Select from "../../components/common/Select";
 import { useConfirm } from "../../components/common/confirmContext";
 import LoadingState from "../../components/common/LoadingState";
+
+// Defined at module level (not inside Workspace) so React keeps the same
+// component between renders and the assessment tabs keep their state.
+function AssessmentRoute({ classroom, onBack, onQuotaChange }) {
+  const { templateId } = useParams();
+  const template = classroom?.exams?.find(
+    (t) => t.id === parseInt(templateId),
+  );
+
+  if (!template) return <Navigate to="../" replace />;
+
+  return (
+    <AssessmentWorkspace
+      classroom={classroom}
+      template={template}
+      onBack={onBack}
+      onQuotaChange={onQuotaChange}
+    />
+  );
+}
 
 export default function Workspace({
   activeClassroom,
@@ -136,7 +154,8 @@ export default function Workspace({
 
       setNewlySavedTemplate(savedTemplate);
       setWizardStep(2);
-    } catch (error) {
+    } catch {
+      // Error toast handled globally by the Axios interceptor.
     } finally {
       setIsSaving(false);
     }
@@ -192,7 +211,7 @@ export default function Workspace({
         const targetId = newlySavedTemplate?.id || selectedTemplateId;
         await templateApi.remove(targetId);
         await refreshClassroom();
-      } catch (error) {
+      } catch {
         return;
       }
     }
@@ -201,24 +220,6 @@ export default function Workspace({
     setNewlySavedTemplate(null);
     useAppStore.getState().setSelectedTemplateId(null);
     navigate(`/classrooms/${activeClassroom.id}/templates`);
-  };
-
-  const AssessmentWrapper = () => {
-    const { templateId } = useParams();
-    const template = activeClassroom?.exams?.find(
-      (t) => t.id === parseInt(templateId),
-    );
-
-    if (!template) return <Navigate to="../" replace />;
-
-    return (
-      <AssessmentWorkspace
-        classroom={activeClassroom}
-        template={template}
-        onBack={() => navigate(`/classrooms/${activeClassroom.id}/templates`)}
-        onQuotaChange={handleQuotaChange}
-      />
-    );
   };
 
   return (
@@ -438,7 +439,18 @@ export default function Workspace({
           }
         />
 
-        <Route path="templates/:templateId/*" element={<AssessmentWrapper />} />
+        <Route
+          path="templates/:templateId/*"
+          element={
+            <AssessmentRoute
+              classroom={activeClassroom}
+              onBack={() =>
+                navigate(`/classrooms/${activeClassroom.id}/templates`)
+              }
+              onQuotaChange={handleQuotaChange}
+            />
+          }
+        />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
