@@ -47,4 +47,7 @@ class Settings:
     STORAGE_SCAN_IMAGE_LIMIT: int = int(os.getenv("STORAGE_SCAN_IMAGE_LIMIT", "250"))
     STORAGE_GRADE_RECORD_LIMIT: int = int(os.getenv("STORAGE_GRADE_RECORD_LIMIT", "1000"))
 
+    # Largest scan photo accepted by POST /api/scans/ (bytes). Default 10 MB.
+    MAX_UPLOAD_BYTES: int = int(os.getenv("MAX_UPLOAD_BYTES", str(10 * 1024 * 1024)))
+
 settings = Settings()

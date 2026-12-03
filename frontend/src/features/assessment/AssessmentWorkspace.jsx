@@ -32,6 +32,7 @@ export default function AssessmentWorkspace({
             element={
               <Gradebook
                 classroomId={classroom.id}
+                templateId={template.id}
                 onQuotaChange={onQuotaChange}
               />
             }

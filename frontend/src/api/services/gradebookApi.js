@@ -2,9 +2,10 @@ import api from "../client";
 
 export const gradebookApi = {
 
-    async get(classroomId) {
+    // One assessment's gradebook: its roster and only its own scans.
+    async getForTemplate(templateId) {
         const { data } = await api.get(
-            `/scans/classroom/${classroomId}`
+            `/scans/template/${templateId}/gradebook`
         );
 
         return data;

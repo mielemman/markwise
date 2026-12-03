@@ -39,7 +39,7 @@ import {
 import { useNavigate } from "react-router-dom";
 import { useConfirm } from "../../components/common/confirmContext";
 
-export default function Gradebook({ classroomId, onQuotaChange }) {
+export default function Gradebook({ classroomId, templateId, onQuotaChange }) {
   const confirm = useConfirm();
   const navigate = useNavigate();
   const [scans, setScans] = useState([]);
@@ -68,10 +68,10 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
   });
 
   async function fetchScans() {
-    if (!classroomId) return;
+    if (!templateId) return;
     setLoading(true);
     try {
-      const data = await gradebookApi.get(classroomId);
+      const data = await gradebookApi.getForTemplate(templateId);
       setSummary(data.summary);
       setScans(data.records);
     } catch (error) {
@@ -81,9 +81,9 @@ export default function Gradebook({ classroomId, onQuotaChange }) {
   }
 
   useEffect(() => {
-    if (!classroomId) return;
+    if (!templateId) return;
     fetchScans();
-  }, [classroomId]);
+  }, [templateId]);
 
   // --- SEAMLESS DELETION METHODS ---
   const handleDeleteRecord = async (scanId) => {

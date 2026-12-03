@@ -4,6 +4,7 @@ import os
 import tempfile
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException, Depends, Request
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
 import json
 from app.services.coordinate_generator import CoordinateGenerator
@@ -20,6 +21,8 @@ from app.models.schema import User, Classroom
 from app.security.dependencies import get_current_user
 from app.services.cloudinary_service import CloudinaryService
 from app.security.limiter import limiter
+from app.services.storage_service import get_image_usage_count, get_record_usage_count
+from app.config import settings
 
 router = APIRouter(prefix="/api/scans", tags=["Scanner"])
 
@@ -126,14 +129,19 @@ async def scan_sheet(
 
 
 async def _run_scan(file, test_info, answer_key, db, current_user):
-    # 1. Parse the incoming JSON data from React
+    # 1. Parse the incoming JSON data from React. The client still sends
+    # num_items, num_choices and answer_key (the request contract is
+    # unchanged) and they are validated, but grading uses the values stored
+    # on the template so a modified request cannot change the key.
     try:
         parsed_test_info = json.loads(test_info)
-        parsed_answer_key = json.loads(answer_key)
+        json.loads(answer_key)
         template_id = parsed_test_info.get("template_id")
-        num_items = _parse_int(parsed_test_info.get("num_items", 0))
-        num_choices = _parse_int(parsed_test_info.get("num_choices", 0))
+        _parse_int(parsed_test_info.get("num_items", 0))
+        _parse_int(parsed_test_info.get("num_choices", 0))
         sensitivity = parsed_test_info.get("scan_sensitivity", "pencil")
+        if sensitivity not in ("pencil", "ink", "strict", "lenient"):
+            sensitivity = "pencil"
     except (ValueError, TypeError, AttributeError):
         raise ScanError(
             400,
@@ -157,7 +165,29 @@ async def _run_scan(file, test_info, answer_key, db, current_user):
             "It may have been deleted.",
         )
 
-    layout_info = template.layout_data.get("layout", {})
+    num_items = template.num_items
+    num_choices = template.num_choices
+    parsed_answer_key = list(template.answer_key_json or [])
+
+    if len(parsed_answer_key) < num_items or not all(parsed_answer_key[:num_items]):
+        raise ScanError(
+            409,
+            "ANSWER_KEY_MISSING",
+            "Set the full answer key for this assessment before grading papers.",
+        )
+
+    if (
+        get_image_usage_count(db, current_user.id) >= settings.STORAGE_SCAN_IMAGE_LIMIT
+        or get_record_usage_count(db, current_user.id) >= settings.STORAGE_GRADE_RECORD_LIMIT
+    ):
+        raise ScanError(
+            403,
+            "STORAGE_QUOTA_EXCEEDED",
+            "Your storage limit is reached. Delete old paper images or "
+            "records before grading more papers.",
+        )
+
+    layout_info = (template.layout_data or {}).get("layout", {})
     paper_w = int(layout_info.get("width", 595))
     paper_h = int(layout_info.get("height", 842))
 
@@ -170,10 +200,19 @@ async def _run_scan(file, test_info, answer_key, db, current_user):
     )
     if not image_bytes:
         raise decode_failed
+    if len(image_bytes) > settings.MAX_UPLOAD_BYTES:
+        raise ScanError(
+            413,
+            "FILE_TOO_LARGE",
+            f"The photo is larger than {settings.MAX_UPLOAD_BYTES // (1024 * 1024)} MB. "
+            "Upload a smaller image.",
+        )
 
     try:
         # 3. Run the Vision Engine FIRST to flatten and crop the image
-        img = VisionEngine.preprocess_image(image_bytes, paper_w, paper_h)
+        img = VisionEngine.preprocess_image(
+            image_bytes, paper_w, paper_h, require_markers=True
+        )
     except SheetAlignmentError as e:
         raise ScanError(422, "SHEET_NOT_ALIGNED", str(e))
     except ValueError:
@@ -312,46 +351,6 @@ async def _run_scan(file, test_info, answer_key, db, current_user):
     }
 
 
-@router.get("/classroom/{classroom_id}")
-def get_classroom_scans(
-    classroom_id: int,
-    db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user),
-):
-    classroom = (
-        db.query(Classroom)
-        .filter(
-            Classroom.id == classroom_id,
-            Classroom.owner_id == current_user.id,
-        )
-        .first()
-    )
-
-    if classroom is None:
-        raise HTTPException(
-            status_code=404,
-            detail="Classroom not found.",
-        )
-    
-    scans = db.query(ScanResult)\
-        .join(AnswerSheetTemplate)\
-        .filter(AnswerSheetTemplate.classroom_id == classroom_id)\
-        .order_by(ScanResult.created_at.desc())\
-        .all()
-    roster = (
-        db.query(Masterlist)
-        .filter(
-            Masterlist.classroom_id == classroom_id
-        )
-        .order_by(Masterlist.student_name)
-        .all()
-    )
-    return GradebookService.build(
-        roster,
-        scans,
-    )
-
-
 @router.get("/template/{template_id}")
 def get_scans_for_template(
     template_id: int,
@@ -449,10 +448,14 @@ def get_assignable_students(
         for student in students
     ]
 
+class AssignStudentRequest(BaseModel):
+    student_id: str
+
+
 @router.put("/{scan_id}/assign-student")
 def assign_student(
     scan_id: int,
-    payload: dict,
+    payload: AssignStudentRequest,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
@@ -474,7 +477,7 @@ def assign_student(
         db.query(Masterlist)
         .filter(
             Masterlist.classroom_id == template.classroom_id,
-            Masterlist.student_id == payload["student_id"],
+            Masterlist.student_id == payload.student_id,
         )
         .first()
     )
@@ -496,6 +499,45 @@ def assign_student(
         "status": "success",
         "message": "Student assigned successfully.",
     }
+
+
+@router.get("/template/{template_id}/gradebook")
+def get_assessment_gradebook(
+    template_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Gradebook for ONE assessment: its roster and only its own scans."""
+    template = (
+        db.query(AnswerSheetTemplate)
+        .join(Classroom, AnswerSheetTemplate.classroom_id == Classroom.id)
+        .filter(
+            AnswerSheetTemplate.id == template_id,
+            Classroom.owner_id == current_user.id,
+        )
+        .first()
+    )
+
+    if template is None:
+        raise HTTPException(status_code=404, detail="Template not found.")
+
+    roster = (
+        db.query(Masterlist)
+        .filter(Masterlist.classroom_id == template.classroom_id)
+        .order_by(Masterlist.student_name)
+        .all()
+    )
+
+    # Oldest first, so when a student has several non-review scans the
+    # newest one is kept (GradebookService keeps the last one it sees).
+    scans = (
+        db.query(ScanResult)
+        .filter(ScanResult.template_id == template_id)
+        .order_by(ScanResult.created_at.asc(), ScanResult.id.asc())
+        .all()
+    )
+
+    return GradebookService.build(roster, scans)
 
 
 @router.get("/template/{template_id}/item-analysis")
