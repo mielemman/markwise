@@ -164,6 +164,43 @@ const SECTIONS = [
       },
     ],
   },
+  {
+    id: "account",
+    title: "Your account and data",
+    summary: "Password, signing out, deleting your data.",
+    steps: [
+      {
+        title: "Change your password",
+        body: (
+          <>
+            In <strong>Settings</strong>, enter your current and new
+            password. You stay signed in here; every other device is signed
+            out. Signing out also ends your sessions on every device.
+          </>
+        ),
+      },
+      {
+        title: "Delete your account",
+        body: (
+          <>
+            In <strong>Settings</strong>, <strong>Delete account</strong>{" "}
+            permanently removes your classes, students, grades and every
+            stored paper image. Export any gradebooks you need first.
+          </>
+        ),
+      },
+      {
+        title: "Administrators",
+        body: (
+          <>
+            Admins see an <strong>Administration</strong> page where they can
+            deactivate or reactivate accounts and grant admin access. Admins
+            never see other professors' classes, students or grades.
+          </>
+        ),
+      },
+    ],
+  },
 ];
 
 export default function Help() {
