@@ -22,10 +22,19 @@ def order_points(pts):
 class VisionEngine:
     
     @staticmethod
-    def align_image(img: np.ndarray, target_w: int, target_h: int) -> np.ndarray:
+    def align_image(
+        img: np.ndarray,
+        target_w: int,
+        target_h: int,
+        require_markers: bool = False,
+    ) -> np.ndarray:
         """
         PRODUCTION OMR ALIGNMENT
         Uses Convex Hulls to ignore QR codes and Radial Sorting to survive rotation.
+
+        With require_markers=True, a photo where fewer than four corner
+        markers are found raises SheetAlignmentError instead of being graded
+        unaligned (the resize fallback reads bubbles at the wrong positions).
         """
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
         
@@ -103,6 +112,13 @@ class VisionEngine:
                 
             return warped
                 
+        if require_markers:
+            raise SheetAlignmentError(
+                "Couldn't find the four corner markers on this sheet. "
+                "Retake the photo with the whole sheet and all four black "
+                "corner squares visible."
+            )
+
         # FALLBACK
         h, w = img.shape[:2]
         scale = min(target_w / w, target_h / h)
@@ -118,13 +134,18 @@ class VisionEngine:
         return canvas
 
     @staticmethod
-    def preprocess_image(image_bytes: bytes, target_w: int, target_h: int) -> np.ndarray:
+    def preprocess_image(
+        image_bytes: bytes,
+        target_w: int,
+        target_h: int,
+        require_markers: bool = False,
+    ) -> np.ndarray:
         nparr = np.frombuffer(image_bytes, np.uint8)
         img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
         if img is None:
             raise ValueError("Could not decode image file.")
         
-        return VisionEngine.align_image(img, target_w, target_h)
+        return VisionEngine.align_image(img, target_w, target_h, require_markers)
 
     @staticmethod
     def detect_bubbles(
@@ -149,7 +170,8 @@ class VisionEngine:
             MIN_DENSITY = 80   
             MARGIN_REQ = 30   
         elif sensitivity == 'lenient':
-            MIN_DENSITY = 35  
+            MIN_DENSITY = 35
+            MARGIN_REQ = 15
         else:  
             MIN_DENSITY = 50
             MARGIN_REQ = 20
@@ -211,7 +233,7 @@ class VisionEngine:
 
         annotations = []
 
-        labels = ['A', 'B', 'C', 'D', 'E', 'F']
+        labels = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J']
 
         for question_number, (item_bubbles, student_ans, correct_ans) in enumerate(
             zip(bubble_coords, student_answers, answer_key),
