@@ -6,13 +6,9 @@ Markwise is a web application for grading multiple-choice exams. Professors desi
 
 ---
 
-## Live Deployment
+## Deployment
 
-| Service           | URL                                                                         |
-| ----------------- | --------------------------------------------------------------------------- |
-| Frontend          | https://markwise.vercel.app (to be updated after rehosting)             |
-| Backend API       | https://markwise-api.onrender.com (to be updated after rehosting)        |
-| API docs (Swagger)| https://markwise-api.onrender.com/docs (to be updated after rehosting)   |
+Markwise is not currently hosted online. It runs locally (see **Quick Start** below), with the API docs (Swagger) at <http://localhost:8000/docs>. **docs/DEPLOYMENT.md** explains how to host it on Vercel (frontend) and Render (backend).
 
 ---
 

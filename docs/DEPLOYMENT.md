@@ -13,13 +13,7 @@ This document describes how Markwise is hosted, how it is configured in producti
 | Database      | Neon PostgreSQL | Managed Postgres                                         |
 | Image storage | Cloudinary      | Graded sheet images                                      |
 
-Current addresses (to be updated after rehosting under the Markwise name):
-
-| Service          | URL                                          |
-| ---------------- | -------------------------------------------- |
-| Frontend         | https://markwise.vercel.app              |
-| Backend API      | https://markwise-api.onrender.com         |
-| API docs         | https://markwise-api.onrender.com/docs    |
+Markwise is not currently hosted online. After deploying, the frontend is served at the Vercel project URL, the API at the Render service URL, and the API docs at `<Render URL>/docs`.
 
 For local or demo use without hosting, follow **DEVELOPMENT_SETUP.md**.
 
