@@ -75,7 +75,7 @@ export default function Gradebook({ classroomId, templateId, onQuotaChange }) {
     fetchScans();
   }, [templateId]);
 
-  // --- SEAMLESS DELETION METHODS ---
+  // Deletion
   const handleDeleteRecord = async (scanId) => {
     const confirmed = await confirm({
       title: "Delete record",
@@ -167,7 +167,7 @@ export default function Gradebook({ classroomId, templateId, onQuotaChange }) {
     }
   };
 
-  // --- NEW: SPLIT-PANE WORKSPACE ACTIONS ---
+  // Review panel actions
   const handleOpenReview = async (scan) => {
     setSelectedScan(scan);
     setNewScore(scan.score !== null ? scan.score : "");
@@ -598,7 +598,7 @@ export default function Gradebook({ classroomId, templateId, onQuotaChange }) {
             : "Paper Review"
         }
         onClose={() => setSelectedScan(null)}
-        width="1100px" // Wider modal to fit both panels comfortably
+        width="1100px"
       >
         {selectedScan && (
           <div className="mt-2 grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-[2fr_1fr]">

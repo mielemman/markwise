@@ -8,10 +8,8 @@ class SheetAlignmentError(Exception):
 
 
 def order_points(pts):
-    """
-    RADIAL SORTING: Survives extreme rotation by finding the center of mass
-    and sweeping clockwise to guarantee TL, TR, BR, BL ordering.
-    """
+    """Sort four corner points by angle around their center so the order
+    stays consistent even when the photo is rotated."""
     pts = np.array(pts, dtype="float32")
     center = np.mean(pts, axis=0)
     
@@ -28,9 +26,10 @@ class VisionEngine:
         target_h: int,
         require_markers: bool = False,
     ) -> np.ndarray:
-        """
-        PRODUCTION OMR ALIGNMENT
-        Uses Convex Hulls to ignore QR codes and Radial Sorting to survive rotation.
+        """Find the four corner markers and warp the photo onto a flat page.
+
+        The convex hull of the marker candidates ignores the QR code, and the
+        angle sort keeps the corners in order when the photo is rotated.
 
         With require_markers=True, a photo where fewer than four corner
         markers are found raises SheetAlignmentError instead of being graded
@@ -98,7 +97,7 @@ class VisionEngine:
                 )
             warped = cv2.warpPerspective(img, matrix, (target_w, target_h))
             
-            # THE 180-DEGREE ORIENTATION FIX
+            # Rotate 180 degrees if the sheet was photographed upside down
             warped_gray = cv2.cvtColor(warped, cv2.COLOR_BGR2GRAY)
             
             tr_corner = warped_gray[30:180, target_w - 180:target_w - 30]
@@ -119,7 +118,7 @@ class VisionEngine:
                 "corner squares visible."
             )
 
-        # FALLBACK
+        # No usable markers: scale the photo onto a blank page
         h, w = img.shape[:2]
         scale = min(target_w / w, target_h / h)
         new_w, new_h = int(w * scale), int(h * scale)
@@ -155,10 +154,11 @@ class VisionEngine:
         sensitivity: str = 'pencil', 
         custom_labels: Optional[List[str]] = None
     ) -> List[Optional[str]]:
-        """
-        COMMERCIAL-GRADE OMR EXTRACTION
-        Uses 8-bit Grayscale Integration, Core Isolation, and Margin of Victory.
-        Replaces fragile statistical relativity with absolute density thresholds.
+        """Read one answer per row from the bubble darkness.
+
+        A bubble counts as filled when its center is dark enough and clearly
+        darker than the next darkest bubble in the row; otherwise the row is
+        blank (None) or flagged as 'Multiple Answers'.
         """
         gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) if len(img.shape) == 3 else img
         
@@ -207,7 +207,7 @@ class VisionEngine:
 
             answers_idx.append(winner_idx)
 
-        # Format output using custom labels to match the React Frontend
+        # Map choice indexes to their labels
         if custom_labels:
             choice_labels = custom_labels[:num_choices]
         else:
@@ -226,10 +226,8 @@ class VisionEngine:
     
     @staticmethod
     def annotate_image(img: np.ndarray, bubble_coords: List[List[tuple]], student_answers: List[Optional[str]], answer_key: List[str]) -> list:
-        """
-        Draws green circles for correct answers and red X's for wrong answers.
-        Returns the image as a Base64 string for instant React rendering.
-        """
+        """Return per-question marks (correct and wrong bubble positions)
+        that the frontend draws over the paper image."""
 
         annotations = []
 

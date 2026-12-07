@@ -6,11 +6,8 @@ export default function TemplateSelector({
   selectedTemplateId,
   setSelectedTemplateId,
 }) {
-  // The picker is intentionally hidden: every UI path into ScannerView
-  // (the assessment "Grade Papers" tab) passes a single template, which
-  // ScannerView auto-selects. It previously rendered nothing because the
-  // old FormField was a broken copy of Modal; `hidden` preserves that
-  // behavior and the mb-5 spacing now that FormField renders.
+  // Hidden: every path into ScannerView (the assessment "Grade Papers"
+  // tab) passes a single template, which ScannerView selects automatically.
   return (
     <div className="mb-5">
       <div hidden>

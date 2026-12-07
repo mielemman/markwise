@@ -115,7 +115,7 @@
   --border-strong: var(--stone-300);
   --border-focus: var(--primary);
 
-  /* Contrast (WCAG 2.x, checked in stage 6b): white on primary 7.0:1,
+  /* Contrast (WCAG 2.x): white on primary 7.0:1,
      primary on white 7.0:1, on paper 6.7:1, on primary-subtle 6.1:1;
      stone-600 (secondary text) on white 7.6:1, on paper 7.3:1; sidebar-text
      on sidebar-bg 10.4:1 (7.7:1 on the active row); white on every class

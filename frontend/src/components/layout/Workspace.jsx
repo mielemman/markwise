@@ -188,8 +188,7 @@ export default function Workspace({
 
   const handleCancelWizard = async () => {
     if (wizardStep === 2) {
-      // Dismissing (Escape/backdrop) resolves false = keep, matching the
-      // old window.confirm Cancel.
+      // Dismissing (Escape or backdrop click) resolves false, i.e. keep.
       const confirmDelete = await confirm({
         title: "Delete unfinished template?",
         message:

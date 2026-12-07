@@ -99,7 +99,7 @@ export default function AnswerKeyGrid({
     <div className="mt-5">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          {/* 2. Add the Back Button here */}
+          {/* Back button */}
           {onBack && (
             <button
               onClick={onBack}

@@ -129,10 +129,9 @@ async def scan_sheet(
 
 
 async def _run_scan(file, test_info, answer_key, db, current_user):
-    # 1. Parse the incoming JSON data from React. The client still sends
-    # num_items, num_choices and answer_key (the request contract is
-    # unchanged) and they are validated, but grading uses the values stored
-    # on the template so a modified request cannot change the key.
+    # The client sends num_items, num_choices and answer_key. They are
+    # validated, but grading uses the values stored on the template so a
+    # modified request cannot change the key.
     try:
         parsed_test_info = json.loads(test_info)
         json.loads(answer_key)
@@ -191,7 +190,7 @@ async def _run_scan(file, test_info, answer_key, db, current_user):
     paper_w = int(layout_info.get("width", 595))
     paper_h = int(layout_info.get("height", 842))
 
-    # 2. Read the raw image bytes
+    # Read the uploaded image
     image_bytes = await file.read()
     decode_failed = ScanError(
         400,
@@ -209,7 +208,7 @@ async def _run_scan(file, test_info, answer_key, db, current_user):
         )
 
     try:
-        # 3. Run the Vision Engine FIRST to flatten and crop the image
+        # Flatten and crop the sheet before anything is stored
         img = VisionEngine.preprocess_image(
             image_bytes, paper_w, paper_h, require_markers=True
         )
@@ -222,12 +221,12 @@ async def _run_scan(file, test_info, answer_key, db, current_user):
     temp_path = None
 
     try:
-        # 4. Save the CROPPED, flat image to a temporary file
+        # Save the aligned image to a temporary file
         with tempfile.NamedTemporaryFile(delete=False, suffix=".jpg") as temp_file:
             temp_path = temp_file.name
             cv2.imwrite(temp_file.name, img)
 
-        # 5. Upload the CROPPED image to Cloudinary
+        # Upload the aligned image to Cloudinary
         try:
             upload = CloudinaryService.upload_image(temp_path)
         except Exception:
@@ -243,15 +242,13 @@ async def _run_scan(file, test_info, answer_key, db, current_user):
             original_image_url = upload["url"]
             cloudinary_public_id = upload["public_id"]
 
-            # 6. Roster Grid Extraction (2 columns, 10 rows for 0-9)
+            # Roster number grid: 2 columns, 10 rows (digits 0-9)
             roster_coords = CoordinateGenerator.roster_grid(template.layout_data)
 
-            # Detect roster digits using custom numeric labels 0-9
             roster_digits = VisionEngine.detect_bubbles(
                 img, roster_coords, 10, sensitivity, custom_labels=[str(d) for d in range(10)]
             )
 
-            # Process the extracted digit tokens into a coherent identifier string
             roster_num_str = "".join([str(d) for d in roster_digits if d is not None])
             student = StudentMatchingService.match_student(
                 db=db,
@@ -261,14 +258,14 @@ async def _run_scan(file, test_info, answer_key, db, current_user):
             matched_student_name = student["student_name"]
             matched_student_id = student["student_id"]
 
-            # 7. Main Answer Grid Coordinates
+            # Answer grid
             bubble_coords = CoordinateGenerator.answer_grid(
                 template.layout_data,
                 num_items,
                 num_choices,
             )
 
-            # 8. Execute OMR Engine & Grade Test
+            # Read the bubbles and grade
             answers = VisionEngine.detect_bubbles(img, bubble_coords, num_choices, sensitivity)
 
             grading = GradingService.grade(
@@ -327,7 +324,7 @@ async def _run_scan(file, test_info, answer_key, db, current_user):
 
         except Exception:
             # Undo the upload and any pending DB work, then re-raise the
-            # ORIGINAL error (scan_sheet logs it and returns PROCESSING_FAILED).
+            # original error (scan_sheet logs it and returns PROCESSING_FAILED).
             _undo_failed_scan(db, upload)
             raise
 
@@ -337,7 +334,6 @@ async def _run_scan(file, test_info, answer_key, db, current_user):
 
     db.refresh(db_scan)
 
-    # 10. Return payload matching frontend data models exactly
     return {
         "scan_id": db_scan.id,
         "file_name": file.filename,
@@ -507,7 +503,7 @@ def get_assessment_gradebook(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    """Gradebook for ONE assessment: its roster and only its own scans."""
+    """Gradebook for one assessment: its roster and only its own scans."""
     template = (
         db.query(AnswerSheetTemplate)
         .join(Classroom, AnswerSheetTemplate.classroom_id == Classroom.id)

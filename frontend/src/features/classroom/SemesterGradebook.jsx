@@ -50,7 +50,7 @@ export default function SemesterGradebook({ classroomId }) {
       gradebook.assessments.forEach((a) => {
         const assessmentRecord = student.assessments[a.id];
         if (assessmentRecord) {
-          row.push(assessmentRecord.score); // <--- Just the raw number
+          row.push(assessmentRecord.score);
         } else {
           row.push("—");
         }

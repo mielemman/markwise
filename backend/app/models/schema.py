@@ -186,22 +186,19 @@ class ScanResult(Base):
         ),
     )
 
-    # Snapshotted Student Data
+    # Student details captured at scan time
     raw_ocr_name = Column(String(255))
     matched_student_name = Column(String(255))
     raw_ocr_section = Column(String(100))
     detected_student_id = Column(String(50))
 
-    # Grade Information
+    # Grade
     score = Column(Integer, nullable=False)
     total_items = Column(Integer, nullable=False)
 
     student_answers_json = Column(JSON, default=list)
     item_results_json = Column(JSON, default=list)
 
-    # Phase 5:
-    # This will later become original_image_url once Cloudflare R2
-    # is introduced. We intentionally leave it unchanged for now.
     original_image_url = Column(String, nullable=True)
 
     cloudinary_public_id = Column(String, nullable=True)

@@ -13,7 +13,7 @@ export default function ScannerDropzone({
   handleDrop,
   handleChange,
   handleGradeSubmission,
-  quotaExceeded = false, // NEW: Quota check prop
+  quotaExceeded = false,
 }) {
   // Phones: a second picker that opens the rear camera directly. It feeds
   // the same handleChange as the regular picker (which still offers the
@@ -23,7 +23,7 @@ export default function ScannerDropzone({
 
   return (
     <>
-      {/* NEW: Quota Exceeded Warning Banner */}
+      {/* Storage quota warning */}
       {quotaExceeded && (
         <div className="mb-3 flex items-center gap-2 rounded-control border border-danger-line bg-danger-subtle p-3 text-xs text-danger-emphasis">
           <AlertTriangle size={16} className="text-danger shrink-0" />

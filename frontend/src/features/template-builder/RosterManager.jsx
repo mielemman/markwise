@@ -87,7 +87,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
       await api.post(`/roster/class/${classroomId}`, formData);
       setFormData({ student_name: "", student_id: "" });
       await syncRoster();
-      toast.success("Student added successfully!"); // Optional: Success feedback
+      toast.success("Student added successfully!");
     } catch {
       // Error toast handled globally by the Axios interceptor.
     } finally {
@@ -218,7 +218,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
       await syncRoster();
       toast.success("Student removed.");
     } catch {
-      // Handle error
+      // Error toast handled globally by the Axios interceptor.
     }
   }
 
@@ -257,7 +257,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
       await syncRoster();
       toast.success("Student updated.");
     } catch {
-      // Handle error
+      // Error toast handled globally by the Axios interceptor.
     }
   }
 
@@ -293,7 +293,6 @@ export default function RosterManager({ classroomId, onRosterChange }) {
     </>
   );
 
-  // Same handlers as the old Edit / Remove text buttons.
   const rowActions = (student) => [
     {
       label: "Edit student",

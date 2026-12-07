@@ -19,7 +19,7 @@ export default function AnnotationViewer({ imageUrl, annotations }) {
       const ctx = canvas.getContext("2d");
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      // Note: If you start using custom paper sizes, you can pass these as props!
+      // A4 at 72 dpi, the size the sheets are generated at.
       const PDF_WIDTH = 595;
       const PDF_HEIGHT = 842;
 

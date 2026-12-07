@@ -125,7 +125,7 @@ export const useBuilderState = () => {
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [selectedId, removeElement, undo, elements]); // Added 'elements' to dependency array for safety
+  }, [selectedId, removeElement, undo, elements]);
 
   return {
     paperType,

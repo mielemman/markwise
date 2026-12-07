@@ -144,7 +144,6 @@ def _assert_error(res, status, code):
     return body
 
 
-# 1
 def test_normal_path_returns_success_shape_and_saves_one_row(client, seeded, cloud, vision):
     res = _post(client, seeded["template"])
 
@@ -162,7 +161,6 @@ def test_normal_path_returns_success_shape_and_saves_one_row(client, seeded, clo
     cloud.delete_image.assert_not_called()
 
 
-# 2
 def test_cloudinary_down_returns_502_and_saves_nothing(client, seeded, cloud, vision):
     cloud.upload_image.side_effect = ConnectionError("cloudinary unreachable")
 
@@ -174,7 +172,6 @@ def test_cloudinary_down_returns_502_and_saves_nothing(client, seeded, cloud, vi
     cloud.delete_image.assert_not_called()
 
 
-# 3
 def test_later_step_failure_returns_500_and_removes_upload(client, seeded, cloud, vision, caplog):
     with patch(f"{SCANS}.GradingService.grade", side_effect=RuntimeError("secret internal boom")):
         with caplog.at_level(logging.ERROR, logger=scans_route.__name__):
@@ -201,7 +198,6 @@ def test_cleanup_failure_still_returns_original_error(client, seeded, cloud, vis
     cloud.delete_image.assert_called_once()
 
 
-# 4
 def test_non_image_bytes_returns_400_and_skips_cloudinary(client, seeded, cloud):
     res = _post(client, seeded["template"], image=b"this is not an image")
 
@@ -217,7 +213,6 @@ def test_empty_file_returns_400_and_skips_cloudinary(client, seeded, cloud):
     cloud.upload_image.assert_not_called()
 
 
-# 5
 def test_unknown_template_returns_404(client, seeded, cloud):
     res = _post(client, seeded["template"] + 999)
 
@@ -225,7 +220,7 @@ def test_unknown_template_returns_404(client, seeded, cloud):
     cloud.upload_image.assert_not_called()
 
 
-# 6 (real VisionEngine, real image)
+# Uses the real VisionEngine on a real image
 def test_alignment_failure_returns_422_and_skips_cloudinary(client, seeded, cloud):
     res = _post(client, seeded["template"], image=misaligned_sheet_png())
 
@@ -234,7 +229,6 @@ def test_alignment_failure_returns_422_and_skips_cloudinary(client, seeded, clou
     assert _scan_count() == 0
 
 
-# 7
 @pytest.mark.parametrize(
     "test_info, answer_key",
     [
@@ -253,7 +247,6 @@ def test_malformed_payload_returns_400(client, seeded, cloud, test_info, answer_
     cloud.upload_image.assert_not_called()
 
 
-# Unchanged behavior
 def test_missing_auth_still_rejected(seeded):
     with TestClient(app, raise_server_exceptions=False) as c:
         res = _post(c, seeded["template"])

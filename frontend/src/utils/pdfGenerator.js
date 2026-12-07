@@ -1,4 +1,4 @@
-import html2canvas from "html2canvas-pro"; // The upgraded library to fix the oklch crash!
+import html2canvas from "html2canvas-pro"; // supports Tailwind v4 oklch colors
 import { jsPDF } from "jspdf";
 import QRCode from "qrcode";
 import toast from "react-hot-toast";

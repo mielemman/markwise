@@ -41,7 +41,7 @@ export default function ItemAnalysis({ templateId }) {
     fetchAnalysis();
   }, [templateId]);
 
-  // --- EXPORT FUNCTION ---
+  // CSV export
   const handleExport = () => {
     if (!analysis) return;
     const headers = [
@@ -112,7 +112,7 @@ export default function ItemAnalysis({ templateId }) {
     (i) => i.correct_percentage < 50,
   ).length;
 
-  // Mathematically correct total success rate
+  // Overall success rate across all items
   const totalCorrectAnswers = sortedItems.reduce(
     (acc, curr) => acc + curr.correct_count,
     0,

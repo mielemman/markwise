@@ -1,7 +1,7 @@
 import { AlertTriangle, ChevronDown } from "lucide-react";
 
 // Collapsible quick-start guide. Native <details> keeps it keyboard and
-// screen-reader friendly without extra state. Copy reflects the current UI.
+// screen-reader friendly without extra state.
 const SECTIONS = [
   {
     id: "setup",

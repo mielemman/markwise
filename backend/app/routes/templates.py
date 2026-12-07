@@ -106,7 +106,7 @@ def create_template(
         exam_type=template.examType,
         num_items=template.numItems,
         num_choices=template.numChoices,
-        layout_data=template.layout_data, # NEW
+        layout_data=template.layout_data,
         answer_key_json=[],
     )
 

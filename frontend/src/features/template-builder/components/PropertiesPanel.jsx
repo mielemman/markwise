@@ -24,7 +24,7 @@ export default function PropertiesPanel({
         <div className="flex flex-col gap-3">
           {selectedElement.type === "header_block" && (
             <>
-              {/* Existing Field/Line Inputs... */}
+              {/* Field and line inputs */}
               <div className="grid grid-cols-2 gap-2">
                 <label className="type-label">
                   Field 1{" "}
@@ -106,7 +106,7 @@ export default function PropertiesPanel({
                 </label>
               </div>
 
-              {/* THE FIX: Font properties added to the Header Block */}
+              {/* Header font properties */}
               <div className="border-t border-stone-100 pt-3 mt-1">
                 <label className="type-label">
                   Font{" "}

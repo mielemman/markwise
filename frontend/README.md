@@ -34,6 +34,6 @@ The value is read at build time; rebuild after changing it.
 | `src/utils/`       | PDF and CSV export, helpers                                              |
 | `src/styles/`      | Design tokens (`variables.css`), mapped to Tailwind in `src/index.css`   |
 
-The template builder files listed in the repository's CLAUDE.md define where bubbles print; change them only with care (see "OMR coordinate contract").
+The template builder files (PreviewBlocks, HiddenCanvas, CanvasArea, DraggableElement, useBuilderState and utils/pdfGenerator.js) must match backend/app/services/coordinate_generator.py, which defines where bubbles are read; change them only with care, and print and grade a test sheet after any change.
 
 See **../docs/DEVELOPMENT_SETUP.md** and **../docs/ARCHITECTURE.md** for more.
