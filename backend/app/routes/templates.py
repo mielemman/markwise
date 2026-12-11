@@ -1,6 +1,9 @@
+import logging
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
+from app.services.cloudinary_service import CloudinaryService
 from app.services.grading_service import GradingService
 from app.security.dependencies import get_current_user
 
@@ -18,6 +21,8 @@ from app.models.schemas import (
     AnswerKeyUpdate,
     CHOICE_LABELS,
 )
+
+logger = logging.getLogger(__name__)
 
 router = APIRouter(
     prefix="/templates",
@@ -234,18 +239,39 @@ def delete_template(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
+    """Permanently delete an assessment, its graded papers and their images."""
     template = get_owned_template(
         template_id,
         current_user,
         db,
     )
 
-    template.is_active = False
+    scans = db.query(ScanResult).filter(ScanResult.template_id == template_id).all()
 
+    images_deleted = 0
+    images_failed = 0
+    for scan in scans:
+        if scan.cloudinary_public_id:
+            try:
+                CloudinaryService.delete_image(scan.cloudinary_public_id)
+                images_deleted += 1
+            except Exception:
+                images_failed += 1
+                logger.exception(
+                    "Could not delete image %s while deleting template %s",
+                    scan.cloudinary_public_id,
+                    template_id,
+                )
+        db.delete(scan)
+
+    db.delete(template)
     db.commit()
 
     return {
-        "message": "Template archived successfully."
+        "message": "Assessment deleted.",
+        "papers_deleted": len(scans),
+        "images_deleted": images_deleted,
+        "images_failed": images_failed,
     }
 
 @router.get("/{template_id}/summary")

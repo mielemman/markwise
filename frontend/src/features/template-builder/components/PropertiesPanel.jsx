@@ -311,6 +311,9 @@ export default function PropertiesPanel({
                 }
                 onChange={(e) => handleNumberChange("digits", e.target.value)}
               />
+              <span className="mt-1 block text-xs font-normal text-stone-600">
+                Use as many digits as the longest student ID on the roster.
+              </span>
             </label>
           )}
 

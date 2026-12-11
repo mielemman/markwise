@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Markwise. Dates are commit dates on the `markwise` branch.
+All notable changes to Markwise, by release.
 
 ## [1.1.0] - 2026-12-03
 
@@ -16,13 +16,15 @@ Correctness, security and data-privacy release.
 - `APP_ENV=production` refuses to start with a weak `SECRET_KEY`; `TRUST_PROXY_HEADERS` for per-user rate limits behind Render.
 - Security headers on every API response.
 - `users.last_login_at`, shown to admins.
-- 40 traceable test cases (TC-001 to TC-040) covering every feature.
+- 41 traceable test cases (TC-001 to TC-041) covering every feature.
 - Documentation: SECURITY.md, TESTING.md and this changelog; all docs updated to the current system.
 
 ### Fixed
 - The assessment gradebook showed papers from other assessments in the same class.
 - Photos where the four corner markers weren't found were graded unaligned (wrong scores); they are now refused with a retake message.
 - Grading used the answer key sent by the browser; it now always uses the stored key.
+- Deleting an assessment only hid it, although the confirmation said its results were deleted; its papers and images stayed stored and counted toward the quota. It is now deleted with its papers and images (TC-041).
+- Photo uploads failed with "Must supply api_key" when CLOUDINARY_URL came only from backend/.env: the SDK ignores `config(cloudinary_url=...)`. The URL is now split into cloud name, key and secret, with a regression test.
 - Student IDs with leading zeros (e.g. `0123`) never matched the bubbled ID.
 - The "lenient" sensitivity setting crashed.
 - Correct/wrong marks were drawn only for choices A–F.

@@ -19,7 +19,7 @@ Thumbs.db
 
 # Backend
 backend/temp_uploads/
-backend/markwise.db
+backend/*.db
 
 # Environment files
 **/.env

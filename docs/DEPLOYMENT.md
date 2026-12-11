@@ -115,11 +115,11 @@ Set these in the Render dashboard. Never commit real values.
 
 # Release Procedure
 
-1. On the `markwise` branch, run `pytest`, `npm run lint` and `npm run build`; all must pass.
+1. On the `main` branch, run `pytest`, `npm run lint` and `npm run build`; all must pass.
 2. If the release adds a migration, back up the database first:
    `pg_dump "$DATABASE_URL" --format=custom --file=markwise-YYYYMMDD.dump`.
 3. Update **CHANGELOG.md** and tag the release, e.g. `git tag v1.1.0`.
-4. Merge into the production branch (`master`) and push. Render and Vercel deploy automatically; Render runs `alembic upgrade head` before starting the new version.
+4. Push `main` together with the tag (`git push origin main v1.1.0`). Render and Vercel deploy automatically; Render runs `alembic upgrade head` before starting the new version.
 5. Run the verification checks below.
 
 # Installation Verification

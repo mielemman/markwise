@@ -114,3 +114,11 @@ def test_tc034_answer_grid_coordinates_follow_layout():
     assert grid[0][3] == (141 + 3 * 22, 213, 9)
     assert grid[1][0] == (141, 213 + 26, 9)
     assert grid[2] == []  # item 3 is not on the sheet
+
+
+def test_cloudinary_credentials_are_read_from_url():
+    from app.services.cloudinary_service import credentials_from_url
+
+    creds = credentials_from_url("cloudinary://123456:s3cr%2Ft@DemoCloud")
+    assert creds == {"cloud_name": "DemoCloud", "api_key": "123456", "api_secret": "s3cr/t", "secure": True}
+    assert credentials_from_url("") == {}

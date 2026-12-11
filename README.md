@@ -31,7 +31,7 @@ Markwise is not currently hosted online. It runs locally (see **Quick Start** be
 | F-04 | Student roster             | Add/edit/delete students, CSV import with duplicate detection                                    |
 | F-05 | Templates and answer keys  | Drag-and-drop answer sheet builder, printable sheets, answer keys with regrading                 |
 | F-06 | Scanning and OMR grading   | Batch photo upload from phone or computer, sheet alignment, bubble reading, automatic scoring    |
-| F-07 | Gradebook and review       | Per-assessment gradebook, review queue for unidentified papers, score override, CSV/PDF export  |
+| F-07 | Gradebook and review       | Per-assessment gradebook, review queue for unidentified papers, score override, CSV export      |
 | F-08 | Analytics                  | Assessment overview, item analysis, semester gradebook                                           |
 | F-09 | Storage and privacy        | Storage quotas, delete paper images while keeping grades, delete account and all data            |
 

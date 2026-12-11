@@ -31,7 +31,7 @@ cd Markwise
 git checkout markwise
 ```
 
-Or copy the project folder. Development happens on the `markwise` branch.
+Or copy the project folder. Development happens on the `main` branch.
 
 ---
 
@@ -50,7 +50,7 @@ Copy `backend/.env.example` to `backend/.env` and fill it in.
 | Variable                   | Required | Example / default                                   | Purpose                                     |
 | -------------------------- | :------: | --------------------------------------------------- | ------------------------------------------- |
 | APP_ENV                    |    No    | `development`                                       | `production` enforces a strong SECRET_KEY   |
-| DATABASE_URL               |    No    | `sqlite:///./markwise.db`                       | PostgreSQL connection string for Neon       |
+| DATABASE_URL               |    No    | `sqlite:///./markwise.db`                          | PostgreSQL connection string for Neon       |
 | SECRET_KEY                 |   Yes    | `<random string, 32+ characters>`                   | Signs login tokens                          |
 | CLOUDINARY_URL             |   Yes    | `cloudinary://<key>:<secret>@<cloud-name>`          | Image storage                               |
 | BACKEND_CORS_ORIGINS       |    No    | `http://localhost:5173,http://127.0.0.1:5173`       | Frontend addresses allowed to call the API  |

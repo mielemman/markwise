@@ -82,7 +82,7 @@ Markwise collects no student contact details, photos of faces, or sensitive pers
 | Legitimate purpose, proportionality   | Only the fields needed to grade papers are stored. Admins see counts, not student data.                         |
 | Security of personal information      | Argon2 hashes, HTTPS, owner-only access, revocable sessions, secrets outside the code, rate limits.             |
 | Right to erasure                      | Professors can delete a paper image, a record, an assessment, a class, or their whole account (including archived assessments and every stored image) from the app. |
-| Right to access / data portability    | Gradebooks can be exported to CSV and PDF at any time.                                                           |
+| Right to access / data portability    | Gradebooks can be exported to CSV at any time.                                                                  |
 | Retention                             | Data is kept until the professor deletes it; storage quotas limit accumulation. Professors should delete paper images once grades are final and delete classes after the retention period their institution sets. |
 
 ## Responsibilities
@@ -96,7 +96,6 @@ The institution deploying Markwise acts as the personal information controller a
 - No password reset of any kind. An admin-issued temporary password is the recommended next step.
 - No multi-factor authentication.
 - Rate limits are kept in memory per backend instance; a multi-instance deployment needs a shared store.
-- Archived assessments keep their images until the class or account is deleted.
 
 ---
 

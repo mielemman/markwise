@@ -242,7 +242,7 @@ async def _run_scan(file, test_info, answer_key, db, current_user):
             original_image_url = upload["url"]
             cloudinary_public_id = upload["public_id"]
 
-            # Roster number grid: 2 columns, 10 rows (digits 0-9)
+            # Student ID grid: one column per ID digit, 10 rows (digits 0-9)
             roster_coords = CoordinateGenerator.roster_grid(template.layout_data)
 
             roster_digits = VisionEngine.detect_bubbles(

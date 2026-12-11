@@ -9,7 +9,7 @@ Technical documentation for Markwise. Each document covers one topic. Start with
 | **DATABASE.md**             | Storage, data model, integrity rules, backup and recovery, migrations                | Backend developers            |
 | **API.md**                  | Every endpoint, authentication, roles, error codes, rate limits                      | Frontend and backend developers |
 | **SECURITY.md**             | Authentication, access control, input handling, secrets, Data Privacy Act            | Developers, administrators    |
-| **TESTING.md**              | Test strategy, environment, test cases TC-001 to TC-040, acceptance criteria         | Developers, reviewers         |
+| **TESTING.md**              | Test strategy, environment, test cases TC-001 to TC-041, acceptance criteria         | Developers, reviewers         |
 | **DEPLOYMENT.md**           | Hosting, production configuration, release and rollback                              | Administrators, maintainers   |
 | **PRODUCTION_CHECKLIST.md** | Checks to run for every release                                                      | Maintainers                   |
 

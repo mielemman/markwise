@@ -109,6 +109,7 @@ Each automated test names its test case ID in its docstring (`TC-0xx / F-0x`). F
 | TC-038  | F-06    | Photo without corner markers (real OMR)                  | 422 `SHEET_NOT_ALIGNED`; nothing uploaded                                    | test_scan_rules.py   |
 | TC-039  | F-06    | File larger than the limit                               | 413 `FILE_TOO_LARGE`; image not processed                                    | test_scan_rules.py   |
 | TC-040  | F-07    | Gradebook with two assessments                           | Each assessment shows only its own score                                     | test_scan_rules.py   |
+| TC-041  | F-05    | Delete an assessment with graded papers                  | Another user gets 404; assessment, its 2 papers and 1 image removed; others kept | test_api.py          |
 
 ## Regression suites
 
@@ -128,7 +129,7 @@ Run on the deployed or local app before a release, with a printed sheet.
 3. Build a template, print it, and save an answer key.
 4. Fill in two sheets by hand (one with a roster ID, one with an unknown ID); photograph them with a phone and upload them in one batch.
 5. Check the scores, the review flag on the unknown paper, then assign it to a student.
-6. Open Overview, Gradebook, Item analysis and Semester gradebook; export CSV and PDF.
+6. Open Overview, Gradebook, Item analysis and Semester gradebook; export the gradebook to CSV.
 7. Delete one paper image; confirm the grade stays and storage usage drops.
 8. Change the password; confirm another signed-in browser is signed out.
 9. As an admin, deactivate a test account and confirm it can't sign in; reactivate it.
@@ -138,7 +139,7 @@ Run on the deployed or local app before a release, with a printed sheet.
 
 # Acceptance Criteria
 
-- All automated tests pass (`pytest`), including TC-001 to TC-040.
+- All automated tests pass (`pytest`), including TC-001 to TC-041.
 - `npm run lint` reports no errors and `npm run build` succeeds.
 - Every item of the end-to-end checklist works on the target deployment, including on a phone.
 - A printed sheet still grades correctly after the release (the OMR coordinate contract is unchanged).

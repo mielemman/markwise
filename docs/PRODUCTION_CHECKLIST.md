@@ -10,7 +10,7 @@ Use this checklist for every production release. Tick each box on the deployed s
 | -------------- | -------------------------------------------- |
 | Project        | Markwise                                     |
 | Version        | 1.1.0                                        |
-| Branch         | `markwise` (merged into `master` to deploy)  |
+| Branch         | `main`                                       |
 | Frontend       | Vercel                                       |
 | Backend        | Render                                       |
 | Database       | Neon PostgreSQL                              |
@@ -20,7 +20,7 @@ Use this checklist for every production release. Tick each box on the deployed s
 
 # Before Deploying
 
-- [ ] `pytest -v` passes (TC-001 to TC-040 and the regression suites)
+- [ ] `pytest -v` passes (TC-001 to TC-041 and the regression suites)
 - [ ] `npm run lint` shows no errors
 - [ ] `npm run build` succeeds
 - [ ] CHANGELOG.md updated and release tagged
@@ -76,7 +76,7 @@ Use this checklist for every production release. Tick each box on the deployed s
 
 - [ ] Assessment gradebook shows only that assessment's papers
 - [ ] Assign a review paper to a student; override a score
-- [ ] Export CSV and PDF
+- [ ] Export the gradebook to CSV
 
 ## Analytics (F-08)
 
@@ -113,7 +113,6 @@ Use this checklist for every production release. Tick each box on the deployed s
 - **Batch scanning:** papers are graded one request at a time from the browser; large batches take a while.
 - **Template builder on phones:** the builder asks for a larger screen; everything else works on phones.
 - **Rate limits** are stored in memory per backend instance.
-- **Archived assessments** keep their images until the class or account is deleted.
 - **Image backups:** Cloudinary images are not backed up (grades don't depend on them).
 - **Monitoring:** no centralized logging or error tracking yet.
 
@@ -121,7 +120,7 @@ Use this checklist for every production release. Tick each box on the deployed s
 
 - Admin-issued temporary passwords for account recovery
 - Background job queue for large scanning batches
-- Purging images of archived assessments
+- A scan sensitivity setting in the Grade papers screen (the API already supports pencil, ink, strict and lenient)
 - Multi-factor authentication
 - Shared rate-limit store (Redis) for multiple backend instances
 - Centralized logging and error tracking

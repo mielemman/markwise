@@ -138,7 +138,7 @@ Faculty and administrator accounts; the root of all ownership.
 | num_choices     | integer            | 2–10; locked once papers are graded                                |
 | answer_key_json | JSON               | List of letters, one per item, e.g. `["A","C","B"]`                |
 | layout_data     | JSON               | Template Builder layout; bubble positions are computed from it     |
-| is_active       | boolean            | False = archived (hidden from lists, data and images kept)         |
+| is_active       | boolean            | False = archived by an earlier version (hidden; removed with the class or account) |
 | created_at      | timestamp          |                                                                    |
 
 ## scan_results (graded papers)
@@ -201,7 +201,7 @@ Graded papers store a snapshot (student name, ID, answers, score, item count) in
 | ------------------------------- | --------------------------------------------------------------------------- |
 | Delete paper image              | Image removed from Cloudinary; grade kept                                   |
 | Delete record / clear assessment| Grade rows and their images removed                                         |
-| Archive assessment              | Hidden; data and images kept until the class or account is deleted          |
+| Delete assessment               | Assessment, its grades and their images removed                             |
 | Delete class                    | Class, roster, assessments, grades and images removed                      |
 | Delete account                  | Everything owned by the account removed, including archived assessments and all images |
 

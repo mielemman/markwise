@@ -154,7 +154,7 @@ Student IDs are compared without non-digits and leading zeros, so `0123`, `123` 
 | POST   | `/api/templates/`                | User | `{name, examType, numItems (1–500), numChoices (2–10), classroom_id, layout_data}` → 200 template; 404 class |
 | PUT    | `/api/templates/{id}`            | User | same body → 200; 409 when items or choices change after papers are graded                            |
 | PUT    | `/api/templates/{id}/answer_key` | User | `{answer_key: [...], confirmed?, regrade?}` → 200, or `{requires_confirmation, scan_count}` when papers exist; 400 wrong length or invalid choice |
-| DELETE | `/api/templates/{id}`            | User | → 200; archives the template (hidden, data kept)                                                     |
+| DELETE | `/api/templates/{id}`            | User | → 200 {message, papers_deleted, images_deleted, images_failed}; assessment, papers and images removed |
 | GET    | `/api/templates/{id}/summary`    | User | → 200 `{average, highest, lowest, total_scans}`                                                      |
 
 ## Scanner and Gradebook (F-06, F-07, F-08, F-09)

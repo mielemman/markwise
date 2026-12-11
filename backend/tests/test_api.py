@@ -510,7 +510,13 @@ def test_tc027_delete_account_removes_all_data(client):
     )
     add_scan(tid, image_id="markwise/scans/a")
     add_scan(tid, student_id="2", image_id="markwise/scans/b")
-    client.delete(f"/api/templates/{tid}", headers=headers)  # archived, still holds images
+    # An assessment archived by an earlier version still holds images.
+    db = SessionLocal()
+    try:
+        db.query(AnswerSheetTemplate).filter(AnswerSheetTemplate.id == tid).update({"is_active": False})
+        db.commit()
+    finally:
+        db.close()
 
     with patch("app.auth.service.CloudinaryService") as cloud:
         wrong = client.request(
@@ -528,6 +534,32 @@ def test_tc027_delete_account_removes_all_data(client):
     for model in (User, Classroom, AnswerSheetTemplate, Masterlist, ScanResult):
         assert count(model) == 0, model.__name__
     assert client.get("/api/auth/me", headers=headers).status_code == 401
+
+
+def test_tc041_delete_assessment_removes_papers_and_images(client):
+    """TC-041 / F-05: deleting an assessment removes it, its papers and their images."""
+    headers = signed_in(client)
+    cid = make_classroom(client, headers)
+    tid = make_template(client, headers, cid)
+    keep = make_template(client, headers, cid)
+    add_scan(tid, image_id="markwise/scans/a")
+    add_scan(tid, student_id="2")
+    add_scan(keep, image_id="markwise/scans/keep")
+
+    other = signed_in(client, email="other@school.edu.ph")
+    assert client.delete(f"/api/templates/{tid}", headers=other).status_code == 404
+
+    with patch("app.routes.templates.CloudinaryService") as cloud:
+        res = client.delete(f"/api/templates/{tid}", headers=headers)
+    assert res.status_code == 200, res.text
+    assert res.json()["papers_deleted"] == 2
+    assert res.json()["images_deleted"] == 1
+    cloud.delete_image.assert_called_once_with("markwise/scans/a")
+
+    assert count(AnswerSheetTemplate) == 1
+    assert count(ScanResult) == 1
+    assert client.get(f"/api/scans/template/{tid}/gradebook", headers=headers).status_code == 404
+    assert client.get("/api/storage/usage", headers=headers).json()["scans"]["current"] == 1
 
 
 # ------------------------------------------------------ cross-cutting security

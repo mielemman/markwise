@@ -360,7 +360,7 @@ export default function RosterManager({ classroomId, onRosterChange }) {
             hint="Papers are matched to students by the ID bubbled on the answer sheet."
           >
             <Input
-              placeholder="e.g. 2024001"
+              placeholder="e.g. 240001"
               value={formData.student_id}
               onChange={(e) =>
                 setFormData({ ...formData, student_id: e.target.value })
